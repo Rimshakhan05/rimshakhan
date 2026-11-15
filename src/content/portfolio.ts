@@ -12,6 +12,7 @@ export const featuredRole = {
   role: "Assistant Cheffe de Publicité",
   period: "Current",
   location: "Paris",
+  pop: "yellow" as Pop,
   overview:
     "Managing multi-channel global campaigns and driving strategic communication touchpoints for major automotive ranges.",
   stats: [

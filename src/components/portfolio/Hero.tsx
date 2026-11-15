@@ -5,7 +5,7 @@ import { HeroMotion } from "./HeroMotion";
 export function Hero() {
   const [paused, setPaused] = useState(false);
   return (
-    <section id="top" className="relative h-[100svh] min-h-[560px] w-full overflow-hidden">
+    <section id="top" data-cursor="text" className="relative h-[100svh] min-h-[560px] w-full overflow-hidden">
       <HeroMotion paused={paused} />
       <div className="pointer-events-none absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-background via-background/60 to-transparent" />
 

@@ -14,7 +14,7 @@ export function BeyondTheBrief() {
       <div className="grid gap-px bg-border md:grid-cols-12">
         {/* Newspaper feature */}
         <Reveal className="group relative overflow-hidden bg-background md:col-span-7 md:row-span-2">
-          <figure className="h-full">
+          <figure data-cursor="card" data-cursor-color="red" data-cursor-label="READ THE STORY" className="h-full">
             <div className="relative aspect-[6/5] overflow-hidden md:aspect-auto md:h-full md:min-h-[640px]">
               <img
                 src={newspaper.url}

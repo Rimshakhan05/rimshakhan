@@ -307,3 +307,37 @@
 @utility ease-expo {
   transition-timing-function: var(--ease-out-expo);
 }
+
+/* ---------- Custom cursor ---------- */
+:root {
+  --cursor-glow: 0 0 24px 2px oklch(1 0 0 / 14%);
+  --cursor-glow-strong: 0 0 60px 8px oklch(1 0 0 / 22%);
+}
+@media (hover: hover) and (pointer: fine) {
+  html.custom-cursor,
+  html.custom-cursor * {
+    cursor: none !important;
+  }
+}
+.cursor-ring-default {
+  border: 1px solid oklch(1 0 0 / 45%);
+  background: oklch(1 0 0 / 4%);
+  box-shadow: var(--cursor-glow);
+  backdrop-filter: blur(1px);
+}
+.cursor-ring-link {
+  border: 1px solid var(--foreground);
+  background: oklch(1 0 0 / 10%);
+  box-shadow: var(--cursor-glow-strong);
+}
+/* Spotlight: a solid white disc in difference mode inverts the heading beneath it. */
+.cursor-ring-text {
+  background: var(--foreground);
+  mix-blend-mode: difference;
+}
+.cursor-ring-card {
+  box-shadow: 0 12px 40px -8px oklch(0 0 0 / 60%);
+}
+.cursor-dot {
+  mix-blend-mode: difference;
+}
