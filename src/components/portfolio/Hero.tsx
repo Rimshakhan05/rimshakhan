@@ -10,9 +10,9 @@ export function Hero() {
       <div className="pointer-events-none absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-background via-background/60 to-transparent" />
 
       <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-8 px-6 pb-8 md:px-10 md:pb-10">
-        <div className="max-w-md">
+        <div className="max-w-2xl">
           <p className="eyebrow mb-3">Portfolio — Paris</p>
-          <h1 className="text-lg leading-snug text-foreground md:text-2xl">
+          <h1 className="text-2xl font-semibold leading-[1.15] tracking-tight text-foreground sm:text-3xl md:text-4xl lg:text-5xl">
             Communications Professional &amp; Brand Strategist shaping global narratives.
           </h1>
         </div>
