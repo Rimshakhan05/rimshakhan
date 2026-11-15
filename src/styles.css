@@ -99,6 +99,19 @@
   }
 }
 
+/* Light island: re-scopes the semantic tokens so a section renders white with dark type. */
+.theme-light {
+  --background: oklch(1 0 0); /* #ffffff */
+  --foreground: oklch(0.145 0 0);
+  --card: oklch(0.97 0 0);
+  --card-foreground: oklch(0.145 0 0);
+  --muted: oklch(0.96 0 0);
+  --muted-foreground: oklch(0.45 0 0);
+  --border: oklch(0 0 0 / 12%);
+  --hairline: oklch(0 0 0 / 6%);
+  color-scheme: light;
+}
+
 /* ---------- Typography ---------- */
 @utility font-heavy {
   font-family: var(--font-display);
@@ -319,7 +332,9 @@
     cursor: none !important;
   }
 }
+/* Difference blending keeps the ring visible over both dark and light sections. */
 .cursor-ring-default {
+  mix-blend-mode: difference;
   border: 1px solid oklch(1 0 0 / 45%);
   background: oklch(1 0 0 / 4%);
   box-shadow: var(--cursor-glow);

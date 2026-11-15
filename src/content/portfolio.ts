@@ -1,3 +1,6 @@
+import nescafeCampaign from "@/assets/nescafe_gold_campaign.png.asset.json";
+import womensForumPhoto from "@/assets/womens_forum_global_meeting.png.asset.json";
+
 export const contact = {
   email: "rimsha05khan@gmail.com",
   linkedin: "https://www.linkedin.com/in/rimsha-khan-/",
@@ -49,6 +52,13 @@ export const workIndex: {
   place: string;
   pop: Pop;
   points: string[];
+  media?: {
+    src: string;
+    alt: string;
+    caption: string;
+    label: string;
+    orientation: "landscape" | "portrait";
+  };
 }[] = [
   {
     client: "Nestlé Europe & Global Zones",
@@ -64,6 +74,13 @@ export const workIndex: {
       "Analyzed 2 A/B testing phases, driving data-led optimizations to improve ROI.",
       "Consolidated 25+ market projects into Asana, giving global stakeholders full visibility.",
     ],
+    media: {
+      src: nescafeCampaign.url,
+      alt: "Nescafé Gold campaign film still — a woman climbing a giant Nescafé Gold jar in a sunlit kitchen",
+      caption: "Nescafé Gold — European campaign",
+      label: "NESCAFÉ GOLD",
+      orientation: "landscape",
+    },
   },
   {
     client: "Women's Forum",
@@ -77,6 +94,13 @@ export const workIndex: {
       "Produced photo and short-form video content for social and internal channels.",
       "Managed VVIP speaker schedules and movements in a high-pressure luxury environment.",
     ],
+    media: {
+      src: womensForumPhoto.url,
+      alt: "Rimsha on site at the Women's Forum Global Meeting 2025, in front of the “Courage — Bold Moves for a Better World” backdrop",
+      caption: "Women's Forum Global Meeting 2025 — Paris",
+      label: "GLOBAL MEETING 2025",
+      orientation: "portrait",
+    },
   },
   {
     client: "Ketto",
