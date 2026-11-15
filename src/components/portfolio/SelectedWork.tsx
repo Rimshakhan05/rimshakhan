@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Plus } from "lucide-react";
 import { featuredRole, workIndex, popBg } from "@/content/portfolio";
+import renaultCampaign from "@/assets/renault_twingo_coty_campaign.png.asset.json";
 import { cn } from "@/lib/utils";
 import { Reveal, SplitText } from "./Reveal";
 

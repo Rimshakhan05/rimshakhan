@@ -22,12 +22,22 @@ export const featuredRole = {
     { value: "3", label: "Competitive benchmark presentations", pop: "red" as Pop },
   ],
   missions: [
-    "Managed 3+ international 360° campaign toolkits for Renault's new Twingo and LCV ranges from briefing to final delivery.",
-    "Coordinated 4+ cross-functional teams (Creative, Digital, CRM, and internal stakeholders) to seamlessly develop integrated campaign assets.",
-    "Contributed to the Car of the Year 2027 campaign, supporting Renault Twingo's finalist nomination through communication asset development.",
-    "Delivered 3 competitive benchmarking presentations, analyzing automotive and cross-industry trends to inform brand communications.",
-    "Supported multiple Dacia campaigns, coordinating asset development and client-facing toolkit delivery.",
-    "Coordinated POSM asset development to ensure consistent brand communication across retail touchpoints.",
+    {
+      title: "360° Toolkits",
+      text: "Managed 3+ international 360° campaign toolkits for the new Twingo and LCV ranges, from briefing to final delivery.",
+    },
+    {
+      title: "Cross-Functional Leadership",
+      text: "Coordinated 4+ cross-functional teams (Creative, Digital, CRM) to deliver integrated campaign assets.",
+    },
+    {
+      title: "Car of the Year 2027",
+      text: "Contributed to the Car of the Year 2027 campaign, supporting Renault Twingo's finalist nomination asset development.",
+    },
+    {
+      title: "Competitive Benchmarking",
+      text: "Delivered 3 strategic benchmarking presentations analyzing automotive and cross-industry trends.",
+    },
   ],
 };
 
