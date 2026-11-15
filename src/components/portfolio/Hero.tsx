@@ -7,7 +7,7 @@ export function Hero() {
   return (
     <section id="top" className="relative h-[100svh] min-h-[560px] w-full overflow-hidden">
       <HeroMotion paused={paused} />
-      <div className="pointer-events-none absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-background via-background/70 to-transparent" />
+      <div className="pointer-events-none absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-background via-background/60 to-transparent" />
 
       <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-8 px-6 pb-8 md:px-10 md:pb-10">
         <div className="max-w-md">

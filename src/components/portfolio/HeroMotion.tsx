@@ -101,7 +101,7 @@ export function HeroMotion({ paused }: { paused: boolean }) {
 
       {/* Scene 3 — final line + badge */}
       <div className="absolute inset-0 flex flex-col items-center justify-center gap-[5vh] px-6 text-center">
-        <p className="hero-final display-xl max-w-[14ch] text-foreground">
+        <p className="hero-final display-xl max-w-[16ch] uppercase text-foreground">
           The part you don’t see in the brief
         </p>
         <svg viewBox="0 0 120 120" className="h-[14vh] w-[14vh]">
