@@ -97,9 +97,24 @@ export const workIndex: {
 ];
 
 export const education = [
-  { school: "ISCOM Paris", degree: "MBA International Communication — Luxury & Brand Management", period: "2026 — 2027" },
-  { school: "KEDGE Business School", degree: "MSc Arts & Creative Industries Management", period: "2023 —" },
-  { school: "Mithibai College, Mumbai", degree: "BA Multimedia & Mass Communications", period: "2020 — 2023" },
+  {
+    degree: "MBA - International Communication (Luxury & Brand Management) - Alternance Track",
+    school: "ISCOM",
+    place: "Paris, France",
+    period: "September 2026 – September 2027",
+  },
+  {
+    degree: "MSc Arts and Creative Industries Management (Master 1 & 2)",
+    school: "KEDGE Business School",
+    place: "Paris, France",
+    period: "Since September 2023",
+  },
+  {
+    degree: "Bachelors of Arts in Multimedia and Mass Communications",
+    school: "Mithibai College of Arts and Commerce",
+    place: "Mumbai, MH, India",
+    period: "September 2020 – April 2023",
+  },
 ];
 
 export const tools = [

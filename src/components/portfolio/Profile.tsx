@@ -29,29 +29,22 @@ export function Profile() {
             className="display-lg max-w-[18ch]"
             text="Turning briefs into campaigns that travel across markets, teams and cultures."
           />
-          <div className="grid gap-10 sm:grid-cols-2">
-            <Reveal delay={150}>
-              <p className="text-base leading-relaxed text-muted-foreground md:text-lg">
-                Communications professional pursuing an MBA in International Communication
-                (Luxury &amp; Brand Management) at ISCOM, with hands-on experience at
-                Publicis Conseil in global campaign management, account coordination and
-                integrated strategy.
-              </p>
-            </Reveal>
-            <Reveal delay={250}>
-              <ul className="divide-y divide-border border-y border-border">
-                {education.map((e) => (
-                  <li key={e.school} className="py-4">
-                    <div className="flex items-baseline justify-between gap-4">
-                      <span className="font-medium text-foreground">{e.school}</span>
-                      <span className="font-mono text-xs text-muted-foreground">{e.period}</span>
-                    </div>
-                    <p className="mt-1 text-sm text-muted-foreground">{e.degree}</p>
-                  </li>
-                ))}
-              </ul>
-            </Reveal>
-          </div>
+          <Reveal delay={150}>
+            <p className="eyebrow mb-4">Education</p>
+            <ul className="divide-y divide-border border-y border-border">
+              {education.map((e) => (
+                <li key={e.school} className="grid gap-2 py-5 md:grid-cols-[1fr_auto] md:gap-8">
+                  <div>
+                    <p className="text-base font-medium leading-snug text-foreground md:text-lg">{e.degree}</p>
+                    <p className="mt-1 text-sm text-muted-foreground">
+                      {e.school} · {e.place}
+                    </p>
+                  </div>
+                  <span className="font-mono text-xs text-muted-foreground md:pt-1 md:text-right">{e.period}</span>
+                </li>
+              ))}
+            </ul>
+          </Reveal>
         </div>
       </div>
     </section>
