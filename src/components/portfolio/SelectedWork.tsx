@@ -82,6 +82,36 @@ function Featured() {
   );
 }
 
+type Media = NonNullable<(typeof workIndex)[number]["media"]>;
+
+function ProjectMedia({ media, pop }: { media: Media; pop: (typeof workIndex)[number]["pop"] }) {
+  const portrait = media.orientation === "portrait";
+  return (
+    <figure
+      data-cursor="card"
+      data-cursor-color={pop}
+      data-cursor-label={media.label}
+      className={cn("group/media w-full", portrait && "max-w-sm md:justify-self-start")}
+    >
+      <div className="relative overflow-hidden border border-border bg-card">
+        <img
+          src={media.src}
+          alt={media.alt}
+          loading="lazy"
+          className={cn(
+            "w-full object-cover transition-transform duration-1000 ease-expo group-hover/media:scale-105",
+            portrait ? "aspect-[4/5] object-[50%_55%]" : "aspect-video",
+          )}
+        />
+        <span className={cn("absolute right-3 top-3 h-3 w-3 rounded-full transition-transform duration-500 group-hover/media:scale-150", popBg[pop])} />
+      </div>
+      <figcaption className="mt-3 font-mono text-[0.65rem] uppercase tracking-[0.16em] text-muted-foreground">
+        {media.caption}
+      </figcaption>
+    </figure>
+  );
+}
+
 function IndexRow({ item, index }: { item: (typeof workIndex)[number]; index: number }) {
   const [open, setOpen] = useState(false);
   return (
@@ -107,6 +137,11 @@ function IndexRow({ item, index }: { item: (typeof workIndex)[number]; index: nu
           <span className="font-heavy text-2xl transition-transform duration-700 ease-expo group-hover:translate-x-1 md:text-4xl">
             {item.client}
           </span>
+          {item.media && (
+            <span className="hidden shrink-0 rounded-full border border-border px-2.5 py-1 font-mono text-[0.6rem] uppercase tracking-[0.16em] text-muted-foreground lg:inline-block">
+              + Visual
+            </span>
+          )}
         </span>
         <span className="hidden text-sm text-muted-foreground md:block">
           {item.role}
@@ -122,20 +157,23 @@ function IndexRow({ item, index }: { item: (typeof workIndex)[number]; index: nu
       </button>
       <div className={cn("grid transition-[grid-template-rows] duration-700 ease-expo", open ? "grid-rows-[1fr]" : "grid-rows-[0fr]")}>
         <div className="overflow-hidden">
-          <div className="grid gap-4 pb-8 md:grid-cols-[4rem_1.4fr_1fr_8rem_3rem]">
+          <div className="grid gap-6 pb-10 md:grid-cols-[4rem_1fr_1fr] md:gap-8">
             <span className="hidden md:block" />
-            <div className="md:hidden">
-              <p className="text-sm text-muted-foreground">{item.role} — {item.org}</p>
-              <p className="mt-1 font-mono text-xs text-muted-foreground">{item.period} · {item.place}</p>
+            <div className={cn("space-y-4", !item.media && "md:col-span-2")}>
+              <div className="md:hidden">
+                <p className="text-sm text-muted-foreground">{item.role} — {item.org}</p>
+                <p className="mt-1 font-mono text-xs text-muted-foreground">{item.period} · {item.place}</p>
+              </div>
+              <ul className="space-y-3">
+                {item.points.map((p) => (
+                  <li key={p} className="flex gap-3 text-sm leading-relaxed text-foreground/85">
+                    <span className={cn("mt-2 h-1.5 w-1.5 shrink-0 rounded-full", popBg[item.pop])} />
+                    {p}
+                  </li>
+                ))}
+              </ul>
             </div>
-            <ul className="space-y-3 md:col-span-2">
-              {item.points.map((p) => (
-                <li key={p} className="flex gap-3 text-sm leading-relaxed text-foreground/85">
-                  <span className={cn("mt-2 h-1.5 w-1.5 shrink-0 rounded-full", popBg[item.pop])} />
-                  {p}
-                </li>
-              ))}
-            </ul>
+            {item.media && <ProjectMedia media={item.media} pop={item.pop} />}
           </div>
         </div>
       </div>
