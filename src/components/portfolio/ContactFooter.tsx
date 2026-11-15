@@ -8,7 +8,7 @@ export function ContactFooter() {
       <Reveal>
         <p className="eyebrow mb-8">05 — Contact</p>
       </Reveal>
-      <SplitText as="h2" className="display-hero max-w-[11ch]" text="Let's build something iconic." />
+      <SplitText as="h2" className="display-hero max-w-[11ch]" text="Let’s build something iconic." />
 
       <div className="mt-16 grid gap-10 md:mt-24 md:grid-cols-12">
         <Reveal className="md:col-span-8">
