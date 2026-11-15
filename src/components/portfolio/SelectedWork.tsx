@@ -42,7 +42,7 @@ function Featured() {
           </div>
 
           {/* decorative motif */}
-          <div className="pointer-events-none absolute -right-16 -top-16 h-56 w-56 rounded-full bg-pop-blue opacity-0 blur-0 transition-all duration-1000 ease-expo group-hover:opacity-100 md:h-72 md:w-72" />
+          <div className="pointer-events-none absolute -right-16 -top-16 h-56 w-56 rounded-full bg-pop-yellow opacity-0 blur-0 transition-all duration-1000 ease-expo group-hover:opacity-100 md:h-72 md:w-72" />
         </div>
 
         <div className="p-6 md:col-span-5 md:p-10">
