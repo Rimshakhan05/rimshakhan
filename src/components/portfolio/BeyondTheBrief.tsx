@@ -22,12 +22,12 @@ export function BeyondTheBrief() {
                 loading="lazy"
                 className="absolute inset-0 h-full w-full object-cover transition-transform duration-[1400ms] ease-expo group-hover:scale-[1.06]"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-background via-background/20 to-transparent" />
+              <div className="absolute inset-0 hidden bg-gradient-to-t from-background via-background/20 to-transparent md:block" />
               <span className="absolute left-5 top-5 rounded-full bg-pop-red px-3 py-1 font-mono text-[0.68rem] uppercase tracking-[0.16em] text-foreground">
                 In the press · Japan
               </span>
             </div>
-            <figcaption className="absolute inset-x-0 bottom-0 p-6 md:p-8">
+            <figcaption className="p-6 md:absolute md:inset-x-0 md:bottom-0 md:p-8">
               <p className="font-heavy text-2xl md:text-3xl">国際交流が良い刺激に</p>
               <p className="mt-2 max-w-md text-sm text-muted-foreground">
                 “International exchange, a great stimulus” — a newspaper feature on Rimsha
