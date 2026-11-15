@@ -1,0 +1,180 @@
+import { useEffect, useRef, useState } from "react";
+import { motion, useMotionValue, useSpring, type MotionValue } from "framer-motion";
+import { cn } from "@/lib/utils";
+import type { Pop } from "@/content/portfolio";
+
+/**
+ * Two-part cursor: an instant centre dot + a spring-lagged ring.
+ * Modes are driven by data attributes on the hovered element:
+ *   data-cursor="text"                       → inverting spotlight
+ *   data-cursor="card" data-cursor-color=pop → tinted pill with label
+ *   data-cursor-label="…"                    → pill label (default VIEW PROJECT)
+ * Links and buttons get a compact "link" mode automatically.
+ */
+type Mode = "default" | "text" | "card" | "link";
+
+const pillBg: Record<Pop, string> = {
+  pink: "bg-pop-pink text-background",
+  blue: "bg-pop-blue text-foreground",
+  yellow: "bg-pop-yellow text-background",
+  red: "bg-pop-red text-foreground",
+};
+
+const SIZES: Record<Mode, { w: number; h: number }> = {
+  default: { w: 36, h: 36 },
+  link: { w: 56, h: 56 },
+  text: { w: 140, h: 140 },
+  card: { w: 148, h: 48 },
+};
+
+const POPS: Pop[] = ["pink", "blue", "yellow", "red"];
+
+// translate3d keeps the follower on the compositor; -50% centres it on the pointer.
+const centred = ({ x, y, scale }: { x?: unknown; y?: unknown; scale?: unknown }) =>
+  `translate3d(${x}, ${y}, 0) translate(-50%, -50%) scale(${scale ?? 1})`;
+
+function useFinePointer() {
+  const [fine, setFine] = useState(false);
+  useEffect(() => {
+    const mq = window.matchMedia("(hover: hover) and (pointer: fine)");
+    const update = () => setFine(mq.matches);
+    update();
+    mq.addEventListener("change", update);
+    return () => mq.removeEventListener("change", update);
+  }, []);
+  return fine;
+}
+
+export function CustomCursor() {
+  const enabled = useFinePointer();
+  if (!enabled) return null;
+  return <CursorLayer />;
+}
+
+function CursorLayer() {
+  const x = useMotionValue(-100);
+  const y = useMotionValue(-100);
+  const ringX = useSpring(x, { stiffness: 380, damping: 32, mass: 0.6 });
+  const ringY = useSpring(y, { stiffness: 380, damping: 32, mass: 0.6 });
+
+  const [mode, setMode] = useState<Mode>("default");
+  const [label, setLabel] = useState("VIEW PROJECT");
+  const [pop, setPop] = useState<Pop>("pink");
+  const [visible, setVisible] = useState(false);
+  const [pressed, setPressed] = useState(false);
+  const lastEl = useRef<Element | null>(null);
+
+  useEffect(() => {
+    document.documentElement.classList.add("custom-cursor");
+
+    const resolve = (target: EventTarget | null) => {
+      const el = target instanceof Element ? target.closest("[data-cursor], a, button") : null;
+      if (el === lastEl.current) return;
+      lastEl.current = el;
+      if (!el) return setMode("default");
+      const kind = el.getAttribute("data-cursor");
+      if (kind === "text") return setMode("text");
+      if (kind === "card") {
+        const c = el.getAttribute("data-cursor-color") as Pop | null;
+        setPop(c && POPS.includes(c) ? c : "pink");
+        setLabel(el.getAttribute("data-cursor-label") ?? "VIEW PROJECT");
+        return setMode("card");
+      }
+      setMode("link");
+    };
+
+    const move = (e: PointerEvent) => {
+      if (e.pointerType !== "mouse") return;
+      x.set(e.clientX);
+      y.set(e.clientY);
+      setVisible(true);
+      resolve(e.target);
+    };
+    // Content can scroll under a still pointer; re-check what sits beneath it.
+    const onScroll = () => resolve(document.elementFromPoint(x.get(), y.get()));
+    const leave = () => setVisible(false);
+    const down = () => setPressed(true);
+    const up = () => setPressed(false);
+
+    window.addEventListener("pointermove", move, { passive: true });
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("pointerdown", down);
+    window.addEventListener("pointerup", up);
+    document.documentElement.addEventListener("mouseleave", leave);
+    return () => {
+      document.documentElement.classList.remove("custom-cursor");
+      window.removeEventListener("pointermove", move);
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("pointerdown", down);
+      window.removeEventListener("pointerup", up);
+      document.documentElement.removeEventListener("mouseleave", leave);
+    };
+  }, [x, y]);
+
+  const size = SIZES[mode];
+
+  return (
+    <div aria-hidden="true" className="pointer-events-none fixed inset-0 z-[100]">
+      <Ring x={ringX} y={ringY} mode={mode} pop={pop} label={label} size={size} visible={visible} pressed={pressed} />
+      <motion.div
+        className={cn(
+          "cursor-dot fixed left-0 top-0 h-1.5 w-1.5 rounded-full bg-foreground will-change-transform",
+          (mode === "card" || !visible) && "opacity-0",
+        )}
+        style={{ x, y }}
+        transformTemplate={centred}
+      />
+    </div>
+  );
+}
+
+function Ring({
+  x,
+  y,
+  mode,
+  pop,
+  label,
+  size,
+  visible,
+  pressed,
+}: {
+  x: MotionValue<number>;
+  y: MotionValue<number>;
+  mode: Mode;
+  pop: Pop;
+  label: string;
+  size: { w: number; h: number };
+  visible: boolean;
+  pressed: boolean;
+}) {
+  return (
+    <motion.div
+      className={cn(
+        "fixed left-0 top-0 flex items-center justify-center overflow-hidden rounded-full will-change-transform",
+        mode === "default" && "cursor-ring-default",
+        mode === "link" && "cursor-ring-link",
+        mode === "text" && "cursor-ring-text",
+        mode === "card" && cn("cursor-ring-card", pillBg[pop]),
+      )}
+      style={{ x, y }}
+      transformTemplate={centred}
+      initial={false}
+      animate={{
+        width: size.w,
+        height: size.h,
+        opacity: visible ? 1 : 0,
+        scale: pressed ? 0.82 : 1,
+      }}
+      transition={{ type: "spring", stiffness: 420, damping: 34, mass: 0.7, opacity: { duration: 0.2 } }}
+    >
+      <motion.span
+        className="whitespace-nowrap font-mono text-[0.68rem] font-medium tracking-[0.18em]"
+        initial={false}
+        animate={{ opacity: mode === "card" ? 1 : 0, y: mode === "card" ? 0 : 6 }}
+        transition={{ duration: 0.25, delay: mode === "card" ? 0.08 : 0 }}
+      >
+        {label}
+      </motion.span>
+    </motion.div>
+  );
+}
