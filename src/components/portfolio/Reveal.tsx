@@ -63,6 +63,7 @@ export function SplitText({
     <Tag
       ref={ref}
       aria-label={text}
+      data-cursor="text"
       className={cn(visible && "is-visible", className)}
       style={{ "--reveal-delay": `${delay}ms` } as CSSProperties}
     >

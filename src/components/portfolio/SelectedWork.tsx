@@ -7,7 +7,11 @@ import { Reveal, SplitText } from "./Reveal";
 function Featured() {
   const f = featuredRole;
   return (
-    <article className="group border border-border bg-card">
+    <article
+      data-cursor="card"
+      data-cursor-color={f.pop}
+      className="group border border-border bg-card"
+    >
       <div className="grid md:grid-cols-12">
         <div className="relative flex flex-col justify-between gap-10 overflow-hidden border-b border-border p-6 md:col-span-7 md:border-b-0 md:border-r md:p-10">
           <div className="flex flex-wrap items-center gap-3">
@@ -65,6 +69,9 @@ function IndexRow({ item, index }: { item: (typeof workIndex)[number]; index: nu
         type="button"
         onClick={() => setOpen((o) => !o)}
         aria-expanded={open}
+        data-cursor="card"
+        data-cursor-color={item.pop}
+        data-cursor-label={open ? "CLOSE PROJECT" : "VIEW PROJECT"}
         className="grid w-full grid-cols-[2.5rem_1fr_auto] items-center gap-4 py-6 text-left md:grid-cols-[4rem_1.4fr_1fr_8rem_3rem] md:py-8"
       >
         <span className="font-mono text-xs text-muted-foreground">{String(index + 2).padStart(2, "0")}</span>

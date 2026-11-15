@@ -114,17 +114,18 @@ function CursorLayer() {
   const size = SIZES[mode];
 
   return (
-    <div aria-hidden="true" className="pointer-events-none fixed inset-0 z-[100]">
+    <>
       <Ring x={ringX} y={ringY} mode={mode} pop={pop} label={label} size={size} visible={visible} pressed={pressed} />
       <motion.div
+        aria-hidden="true"
         className={cn(
-          "cursor-dot fixed left-0 top-0 h-1.5 w-1.5 rounded-full bg-foreground will-change-transform",
+          "cursor-dot pointer-events-none fixed left-0 top-0 z-[101] h-1.5 w-1.5 rounded-full bg-foreground will-change-transform",
           (mode === "card" || !visible) && "opacity-0",
         )}
         style={{ x, y }}
         transformTemplate={centred}
       />
-    </div>
+    </>
   );
 }
 
@@ -149,8 +150,9 @@ function Ring({
 }) {
   return (
     <motion.div
+      aria-hidden="true"
       className={cn(
-        "fixed left-0 top-0 flex items-center justify-center overflow-hidden rounded-full will-change-transform",
+        "pointer-events-none fixed left-0 top-0 z-[100] flex items-center justify-center overflow-hidden rounded-full will-change-transform",
         mode === "default" && "cursor-ring-default",
         mode === "link" && "cursor-ring-link",
         mode === "text" && "cursor-ring-text",
