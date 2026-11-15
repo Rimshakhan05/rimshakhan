@@ -28,3 +28,7 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+- Portfolio copy lives in `src/content/portfolio.ts`; section components in `src/components/portfolio/` only render it — keeps text edits in one place.
+- The hero "video" is a code-rendered CSS keyframe loop (`HeroMotion.tsx` + `.hero-*` keyframes in `src/styles.css`) sharing one `--hero-cycle` duration — keeps scenes in sync without a heavy video file.
