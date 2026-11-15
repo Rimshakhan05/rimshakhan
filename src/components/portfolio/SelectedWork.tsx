@@ -46,16 +46,36 @@ function Featured() {
           <div className="pointer-events-none absolute -right-16 -top-16 h-56 w-56 rounded-full bg-pop-yellow opacity-0 blur-0 transition-all duration-1000 ease-expo group-hover:opacity-100 md:h-72 md:w-72" />
         </div>
 
-        <div className="p-6 md:col-span-5 md:p-10">
-          <p className="eyebrow mb-6">Key missions</p>
-          <ol className="space-y-5">
-            {f.missions.map((m, i) => (
-              <li key={i} className="grid grid-cols-[2.25rem_1fr] gap-2 border-b border-hairline pb-5 last:border-0">
-                <span className="font-mono text-xs text-muted-foreground">{String(i + 1).padStart(2, "0")}</span>
-                <span className="text-sm leading-relaxed text-foreground/90 md:text-[0.95rem]">{m}</span>
-              </li>
-            ))}
-          </ol>
+        <div className="flex flex-col md:col-span-5">
+          <div
+            data-cursor="card"
+            data-cursor-color={f.pop}
+            data-cursor-label="CAR OF THE YEAR 2027"
+            className="group/media relative overflow-hidden border-b border-border"
+          >
+            <img
+              src={renaultCampaign.url}
+              alt="Renault Twingo — Car of the Year 2027 finalist campaign visual"
+              loading="lazy"
+              className="aspect-[4/3] w-full object-cover object-top transition-transform duration-1000 ease-expo group-hover/media:scale-105"
+            />
+            <span className="absolute bottom-3 left-3 rounded-full bg-background/80 px-3 py-1 font-mono text-[0.62rem] uppercase tracking-[0.16em] text-foreground backdrop-blur-sm">
+              Twingo — Car of the Year 2027 finalist
+            </span>
+          </div>
+          <div className="p-6 md:p-10">
+            <p className="eyebrow mb-6">Key missions</p>
+            <ol className="space-y-5">
+              {f.missions.map((m, i) => (
+                <li key={i} className="grid grid-cols-[2.25rem_1fr] gap-2 border-b border-hairline pb-5 last:border-0">
+                  <span className="font-mono text-xs text-muted-foreground">{String(i + 1).padStart(2, "0")}</span>
+                  <span className="text-sm leading-relaxed text-foreground/90 md:text-[0.95rem]">
+                    <strong className="font-semibold text-foreground">{m.title}:</strong> {m.text}
+                  </span>
+                </li>
+              ))}
+            </ol>
+          </div>
         </div>
       </div>
     </article>
