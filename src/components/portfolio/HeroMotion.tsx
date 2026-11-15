@@ -57,7 +57,7 @@ export function HeroMotion({ paused }: { paused: boolean }) {
             style={{ "--dir": r % 2 === 0 ? 1 : -1 } as CSSProperties}
           >
             {Array.from({ length: COLS }).map((_, c) => {
-              const kind = ORDER[(r + c * 3) % 4];
+              const kind = ORDER[(r + c * 3) % 4] as Pop;
               return (
                 <div key={c} className="aspect-square w-[12.5vmax] p-[1.4vmax]">
                   <div

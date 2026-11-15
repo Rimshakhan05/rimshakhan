@@ -18,7 +18,7 @@ export function Skills() {
           {[...tools, ...tools].map((t, i) => (
             <span key={i} className="flex items-center gap-12 font-heavy text-4xl md:text-6xl">
               {t}
-              <span className={cn("h-3 w-3 rounded-full", popBg[(["pink", "blue", "yellow", "red"] as const)[i % 4]])} />
+              <span className={cn("h-3 w-3 rounded-full", popBg[(["pink", "blue", "yellow", "red"] as const)[i % 4] ?? "pink"])} />
             </span>
           ))}
         </div>
