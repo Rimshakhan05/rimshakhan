@@ -192,3 +192,12 @@ export const popText: Record<Pop, string> = {
   yellow: "text-pop-yellow",
   red: "text-pop-red",
 };
+
+export const beyondTheBrief = {
+  tableTennis: [
+    "I have pursued competitive table tennis for nine years, representing my school, city and country. Awarded a prestigious Japanese Government Scholarship, I spent a year in Japan studying, training and competing alongside elite players. My journey culminated in a bronze medal at a Japanese championship.",
+    "Beyond sport, this journey shaped the way I approach my professional life today, instilling in me the discipline, resilience, adaptability and cross-cultural mindset to thrive in international environments and perform under pressure.",
+  ],
+  hulaHoop:
+    "Ten hours. One hula hoop. Countless moments of wanting to stop. Breaking an India Book of Records title in 2012 taught me an early lesson in endurance. Today, the same persistence helps me navigate long creative processes, complex campaigns, and ambitious goals.",
+};

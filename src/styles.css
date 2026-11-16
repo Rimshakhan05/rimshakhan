@@ -44,6 +44,7 @@
   --color-pop-yellow: var(--pop-yellow);
   --color-pop-red: var(--pop-red);
   --color-hairline: var(--hairline);
+  --color-electric: var(--electric);
 }
 
 :root {
@@ -73,6 +74,7 @@
   --pop-blue: oklch(0.58 0.21 258);
   --pop-yellow: oklch(0.88 0.17 92);
   --pop-red: oklch(0.62 0.235 29);
+  --electric: oklch(0.533 0.26 262.6); /* #0055FF */
 
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
   --hero-cycle: 15s;
@@ -110,6 +112,28 @@
   --border: oklch(0 0 0 / 12%);
   --hairline: oklch(0 0 0 / 6%);
   color-scheme: light;
+}
+
+/* Stone island: warm off-white (#F4F4F6) variant of the light island. */
+.theme-stone {
+  --background: oklch(0.968 0.003 286.4); /* #F4F4F6 */
+  --foreground: oklch(0.145 0 0);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.145 0 0);
+  --muted: oklch(0.93 0.003 286);
+  --muted-foreground: oklch(0.45 0 0);
+  --border: oklch(0 0 0 / 12%);
+  --hairline: oklch(0 0 0 / 6%);
+  color-scheme: light;
+}
+
+/* Editorial frame: sharp hairline border with an offset electric-blue backdrop. */
+@utility frame-editorial {
+  position: relative;
+  border: 1px solid var(--foreground);
+  box-shadow:
+    10px 10px 0 0 var(--electric),
+    0 24px 48px -24px oklch(0 0 0 / 35%);
 }
 
 /* ---------- Typography ---------- */
