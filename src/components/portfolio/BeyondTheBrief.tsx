@@ -1,6 +1,7 @@
 import newspaper from "@/assets/japan_newspaper_feature.jpg.asset.json";
 import hulaHoop from "@/assets/hula_hoop_record_2012.png.asset.json";
 import { beyondTheBrief } from "@/content/portfolio";
+import { EditorialFrame } from "./EditorialFrame";
 import { Reveal, SplitText } from "./Reveal";
 
 export function BeyondTheBrief() {
@@ -19,15 +20,15 @@ export function BeyondTheBrief() {
       <div className="grid gap-px bg-border md:grid-cols-12">
         {/* Newspaper feature */}
         <Reveal className="group bg-background p-6 md:col-span-7 md:row-span-2 md:p-10">
-          <figure data-cursor="card" data-cursor-color="blue" data-cursor-label="READ THE STORY">
-            <div className="frame-editorial overflow-hidden bg-background transition-transform duration-700 ease-expo group-hover:-translate-x-1 group-hover:-translate-y-1">
+          <figure data-cursor="card" data-cursor-color="red" data-cursor-label="READ THE STORY">
+            <EditorialFrame index={beyondTheBrief.figures.newspaper.index} meta={beyondTheBrief.figures.newspaper.meta}>
               <img
                 src={newspaper.url}
                 alt="Japanese newspaper article featuring Rimsha with her high school table tennis teammates"
                 loading="lazy"
                 className="block h-auto w-full"
               />
-            </div>
+            </EditorialFrame>
             <figcaption className="mt-10">
               <span className="inline-block border border-signature px-3 py-1 font-mono text-[0.68rem] uppercase tracking-[0.16em] text-signature">
                 In the press · Japan
@@ -91,18 +92,22 @@ export function BeyondTheBrief() {
             </div>
             <figure
               data-cursor="card"
-              data-cursor-color="blue"
+              data-cursor-color="red"
               data-cursor-label="RECORD · 2012"
-              className="mx-auto w-60 pb-3 pr-3 md:col-span-5 md:w-80"
+              className="mx-auto w-64 md:col-span-5 md:w-80"
             >
-              <div className="frame-editorial aspect-[3/4] overflow-hidden bg-muted transition-transform duration-700 ease-expo group-hover:-translate-x-1 group-hover:-translate-y-1">
+              <EditorialFrame
+                index={beyondTheBrief.figures.hulaHoop.index}
+                meta={beyondTheBrief.figures.hulaHoop.meta}
+                frameClassName="aspect-[3/4]"
+              >
                 <img
                   src={hulaHoop.url}
                   alt="Young Rimsha hula-hooping during her ten-hour India Book of Records attempt in 2012"
                   loading="lazy"
-                  className="h-full w-full object-cover object-[50%_60%]"
+                  className="h-full w-full object-cover object-[50%_60%] transition-transform duration-1000 ease-expo group-hover/frame:scale-105"
                 />
-              </div>
+              </EditorialFrame>
             </figure>
           </div>
         </Reveal>
