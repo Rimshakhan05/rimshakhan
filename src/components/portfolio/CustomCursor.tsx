@@ -6,7 +6,7 @@ import type { Pop } from "@/content/portfolio";
 /**
  * Two-part cursor: an instant centre dot + a spring-lagged ring.
  * Modes are driven by data attributes on the hovered element:
- *   data-cursor="text"                       → inverting spotlight
+ *   data-cursor="text"                       → signature-red spotlight
  *   data-cursor="card" data-cursor-color=pop → tinted pill with label
  *   data-cursor-label="…"                    → pill label (default VIEW PROJECT)
  * Links and buttons get a compact "link" mode automatically.
@@ -15,7 +15,6 @@ type Mode = "default" | "text" | "card" | "link";
 
 const pillBg: Record<Pop, string> = {
   pink: "bg-pop-pink text-background",
-  blue: "bg-pop-blue text-foreground",
   yellow: "bg-pop-yellow text-background",
   red: "bg-pop-red text-foreground",
 };
@@ -27,7 +26,11 @@ const SIZES: Record<Mode, { w: number; h: number }> = {
   card: { w: 148, h: 48 },
 };
 
-const POPS: Pop[] = ["pink", "blue", "yellow", "red"];
+const POPS: Pop[] = ["pink", "yellow", "red"];
+
+/** Light islands (white / stone sections) flip the cursor to dark ink. */
+type Tone = "dark" | "light";
+const LIGHT_SECTIONS = ".theme-light, .theme-stone";
 
 // translate3d keeps the follower on the compositor; -50% centres it on the pointer.
 const centred = ({ x, y, scale }: { x?: unknown; y?: unknown; scale?: unknown }) =>
@@ -62,12 +65,14 @@ function CursorLayer() {
   const [pop, setPop] = useState<Pop>("pink");
   const [visible, setVisible] = useState(false);
   const [pressed, setPressed] = useState(false);
+  const [tone, setTone] = useState<Tone>("dark");
   const lastEl = useRef<Element | null>(null);
 
   useEffect(() => {
     document.documentElement.classList.add("custom-cursor");
 
     const resolve = (target: EventTarget | null) => {
+      if (target instanceof Element) setTone(target.closest(LIGHT_SECTIONS) ? "light" : "dark");
       const el = target instanceof Element ? target.closest("[data-cursor], a, button") : null;
       if (el === lastEl.current) return;
       lastEl.current = el;
@@ -115,11 +120,12 @@ function CursorLayer() {
 
   return (
     <>
-      <Ring x={ringX} y={ringY} mode={mode} pop={pop} label={label} size={size} visible={visible} pressed={pressed} />
+      <Ring x={ringX} y={ringY} mode={mode} tone={tone} pop={pop} label={label} size={size} visible={visible} pressed={pressed} />
       <motion.div
         aria-hidden="true"
         className={cn(
-          "cursor-dot pointer-events-none fixed left-0 top-0 z-[101] h-1.5 w-1.5 rounded-full bg-foreground will-change-transform",
+          "pointer-events-none fixed left-0 top-0 z-[101] h-1.5 w-1.5 rounded-full will-change-transform",
+          mode === "link" ? "bg-signature" : tone === "light" ? "bg-background" : "bg-foreground",
           (mode === "card" || !visible) && "opacity-0",
         )}
         style={{ x, y }}
@@ -133,6 +139,7 @@ function Ring({
   x,
   y,
   mode,
+  tone,
   pop,
   label,
   size,
@@ -142,6 +149,7 @@ function Ring({
   x: MotionValue<number>;
   y: MotionValue<number>;
   mode: Mode;
+  tone: Tone;
   pop: Pop;
   label: string;
   size: { w: number; h: number };
@@ -158,6 +166,7 @@ function Ring({
         mode === "text" && "cursor-ring-text",
         mode === "card" && cn("cursor-ring-card", pillBg[pop]),
       )}
+      data-tone={tone}
       style={{ x, y }}
       transformTemplate={centred}
       initial={false}
