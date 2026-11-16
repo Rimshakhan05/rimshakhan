@@ -203,7 +203,7 @@ export const popText: Record<Pop, string> = {
 
 export const beyondTheBrief = {
   figures: {
-    newspaper: { index: "FIG 01 — JAPAN", meta: "Press · 1997" },
+    newspaper: { index: "FIG 01 — JAPAN", meta: "Fukuchiyama Seibi H.S." },
     hulaHoop: { index: "FIG 02 — 2012", meta: "India Book of Records" },
   },
   tableTennis: [
