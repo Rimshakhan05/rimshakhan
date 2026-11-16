@@ -9,7 +9,7 @@ export function Profile() {
         <div className="md:col-span-4">
           <Reveal>
             <p className="eyebrow mb-6">
-              <span className="text-electric">01</span> — Profile
+              <span className="text-signature">01</span> — Profile
             </p>
           </Reveal>
           <Reveal delay={100} className="group relative aspect-[4/5] overflow-hidden bg-muted">
@@ -20,7 +20,7 @@ export function Profile() {
               loading="lazy"
               className="h-full w-full object-cover grayscale transition-all duration-1000 ease-expo group-hover:scale-105 group-hover:grayscale-0"
             />
-            <span className="absolute bottom-4 left-4 h-3 w-3 rounded-full bg-electric" />
+            <span className="absolute bottom-4 left-4 h-3 w-3 rounded-full bg-signature" />
             </div>
           </Reveal>
         </div>
@@ -33,7 +33,7 @@ export function Profile() {
           />
           <Reveal delay={150}>
             <p className="eyebrow mb-4 flex items-center gap-3">
-              <span className="h-px w-8 bg-electric" />
+              <span className="h-px w-8 bg-signature" />
               Education
             </p>
             <ul className="divide-y divide-border border-y border-border">
@@ -45,7 +45,7 @@ export function Profile() {
                       {e.school} · {e.place}
                     </p>
                   </div>
-                  <span className="font-mono text-xs text-electric md:pt-1 md:text-right">{e.period}</span>
+                  <span className="font-mono text-xs text-signature md:pt-1 md:text-right">{e.period}</span>
                 </li>
               ))}
             </ul>

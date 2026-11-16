@@ -37,7 +37,6 @@ export function ContactFooter() {
         <span>© {new Date().getFullYear()} Rimsha Khan</span>
         <span className="flex items-center gap-2">
           <span className="h-2 w-2 rounded-full bg-pop-pink" />
-          <span className="h-2 w-2 rounded-full bg-pop-blue" />
           <span className="h-2 w-2 rounded-full bg-pop-yellow" />
           <span className="h-2 w-2 rounded-full bg-pop-red" />
         </span>

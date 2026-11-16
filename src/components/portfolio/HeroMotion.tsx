@@ -4,10 +4,13 @@ import { popText, type Pop } from "@/content/portfolio";
 const LINES = ["THE WORK", "OF RIMSHA"];
 const ROWS = 8;
 const COLS = 12;
-const ORDER: Pop[] = ["pink", "blue", "yellow", "red"];
+type ShapeKind = "petal" | "ring" | "dots" | "square";
+const ORDER: ShapeKind[] = ["petal", "ring", "dots", "square"];
+// No blue anywhere: the ring takes the signature red alongside the squares.
+const SHAPE_COLOR: Record<ShapeKind, Pop> = { petal: "pink", ring: "red", dots: "yellow", square: "red" };
 
-function Shape({ kind }: { kind: Pop }) {
-  if (kind === "pink") {
+function Shape({ kind }: { kind: ShapeKind }) {
+  if (kind === "petal") {
     return (
       <svg viewBox="0 0 100 100" className="h-full w-full" aria-hidden="true">
         {[0, 60, 120].map((r) => (
@@ -17,7 +20,7 @@ function Shape({ kind }: { kind: Pop }) {
       </svg>
     );
   }
-  if (kind === "blue") {
+  if (kind === "ring") {
     return (
       <svg viewBox="0 0 100 100" className="h-full w-full" aria-hidden="true">
         <circle cx="50" cy="50" r="42" fill="currentColor" />
@@ -25,7 +28,7 @@ function Shape({ kind }: { kind: Pop }) {
       </svg>
     );
   }
-  if (kind === "yellow") {
+  if (kind === "dots") {
     return (
       <svg viewBox="0 0 100 100" className="h-full w-full" aria-hidden="true">
         {[22, 50, 78].flatMap((y) =>
@@ -57,11 +60,11 @@ export function HeroMotion({ paused }: { paused: boolean }) {
             style={{ "--dir": r % 2 === 0 ? 1 : -1 } as CSSProperties}
           >
             {Array.from({ length: COLS }).map((_, c) => {
-              const kind = ORDER[(r + c * 3) % 4] as Pop;
+              const kind = ORDER[(r + c * 3) % 4] as ShapeKind;
               return (
                 <div key={c} className="aspect-square w-[12.5vmax] p-[1.4vmax]">
                   <div
-                    className={`hero-shape h-full w-full ${popText[kind]}`}
+                    className={`hero-shape h-full w-full ${popText[SHAPE_COLOR[kind]]}`}
                     style={{ "--d": r + c } as CSSProperties}
                   >
                     <Shape kind={kind} />
@@ -107,7 +110,7 @@ export function HeroMotion({ paused }: { paused: boolean }) {
         <svg viewBox="0 0 120 120" className="h-[14vh] w-[14vh]">
           {[
             { cx: 60, cy: 26, k: "pink" as Pop },
-            { cx: 94, cy: 60, k: "blue" as Pop },
+            { cx: 94, cy: 60, k: "red" as Pop },
             { cx: 60, cy: 94, k: "yellow" as Pop },
             { cx: 26, cy: 60, k: "red" as Pop },
             { cx: 60, cy: 60, k: null },

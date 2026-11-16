@@ -3,6 +3,7 @@ import { Plus } from "lucide-react";
 import { featuredRole, workIndex, popBg } from "@/content/portfolio";
 import renaultCampaign from "@/assets/renault_twingo_coty_campaign.png.asset.json";
 import { cn } from "@/lib/utils";
+import { EditorialFrame } from "./EditorialFrame";
 import { Reveal, SplitText } from "./Reveal";
 
 function Featured() {
@@ -47,22 +48,24 @@ function Featured() {
         </div>
 
         <div className="flex flex-col md:col-span-5">
-          <div
+          <figure
             data-cursor="card"
-            data-cursor-color={f.pop}
+            data-cursor-color="red"
             data-cursor-label="CAR OF THE YEAR 2027"
-            className="group/media relative overflow-hidden border-b border-border"
+            className="px-6 pt-6 md:px-10 md:pt-10"
           >
-            <img
-              src={renaultCampaign.url}
-              alt="Renault Twingo — Car of the Year 2027 finalist campaign visual"
-              loading="lazy"
-              className="aspect-[4/3] w-full object-cover object-top transition-transform duration-1000 ease-expo group-hover/media:scale-105"
-            />
-            <span className="absolute bottom-3 left-3 rounded-full bg-background/80 px-3 py-1 font-mono text-[0.62rem] uppercase tracking-[0.16em] text-foreground backdrop-blur-sm">
-              Twingo — Car of the Year 2027 finalist
-            </span>
-          </div>
+            <EditorialFrame index={f.figure.index} meta={f.figure.meta}>
+              <img
+                src={renaultCampaign.url}
+                alt="Renault Twingo — Car of the Year 2027 finalist campaign visual"
+                loading="lazy"
+                className="aspect-[4/3] w-full object-cover object-top transition-transform duration-1000 ease-expo group-hover/frame:scale-105"
+              />
+            </EditorialFrame>
+            <figcaption className="mt-3 font-mono text-[0.62rem] uppercase tracking-[0.16em] text-muted-foreground">
+              {f.figure.caption}
+            </figcaption>
+          </figure>
           <div className="p-6 md:p-10">
             <p className="eyebrow mb-6">Key missions</p>
             <ol className="space-y-5">
@@ -91,20 +94,19 @@ function ProjectMedia({ media, pop }: { media: Media; pop: (typeof workIndex)[nu
       data-cursor="card"
       data-cursor-color={pop}
       data-cursor-label={media.label}
-      className={cn("group/media w-full", portrait && "max-w-sm md:justify-self-start")}
+      className={cn("w-full", portrait && "max-w-sm md:justify-self-start")}
     >
-      <div className="relative overflow-hidden border border-border bg-card">
+      <EditorialFrame index={media.fig} meta={media.label}>
         <img
           src={media.src}
           alt={media.alt}
           loading="lazy"
           className={cn(
-            "w-full object-cover transition-transform duration-1000 ease-expo group-hover/media:scale-105",
+            "w-full object-cover transition-transform duration-1000 ease-expo group-hover/frame:scale-105",
             portrait ? "aspect-[4/5] object-[50%_55%]" : "aspect-video",
           )}
         />
-        <span className={cn("absolute right-3 top-3 h-3 w-3 rounded-full transition-transform duration-500 group-hover/media:scale-150", popBg[pop])} />
-      </div>
+      </EditorialFrame>
       <figcaption className="mt-3 font-mono text-[0.65rem] uppercase tracking-[0.16em] text-muted-foreground">
         {media.caption}
       </figcaption>
