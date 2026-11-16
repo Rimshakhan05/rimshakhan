@@ -40,11 +40,10 @@
 
   /* Brand pops */
   --color-pop-pink: var(--pop-pink);
-  --color-pop-blue: var(--pop-blue);
   --color-pop-yellow: var(--pop-yellow);
   --color-pop-red: var(--pop-red);
   --color-hairline: var(--hairline);
-  --color-electric: var(--electric);
+  --color-signature: var(--signature);
 }
 
 :root {
@@ -71,10 +70,10 @@
   --ring: oklch(0.985 0 0 / 60%);
 
   --pop-pink: oklch(0.72 0.2 352);
-  --pop-blue: oklch(0.58 0.21 258);
   --pop-yellow: oklch(0.88 0.17 92);
   --pop-red: oklch(0.62 0.235 29);
-  --electric: oklch(0.533 0.26 262.6); /* #0055FF */
+  /* Signature red: the hero pattern's red (#F3281F); the only accent used for frames, tags and highlights. */
+  --signature: var(--pop-red);
 
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
   --hero-cycle: 15s;
@@ -125,15 +124,6 @@
   --border: oklch(0 0 0 / 12%);
   --hairline: oklch(0 0 0 / 6%);
   color-scheme: light;
-}
-
-/* Editorial frame: sharp hairline border with an offset electric-blue backdrop. */
-@utility frame-editorial {
-  position: relative;
-  border: 1px solid var(--foreground);
-  box-shadow:
-    10px 10px 0 0 var(--electric),
-    0 24px 48px -24px oklch(0 0 0 / 35%);
 }
 
 /* ---------- Typography ---------- */
@@ -356,27 +346,31 @@
     cursor: none !important;
   }
 }
-/* Difference blending keeps the ring visible over both dark and light sections. */
+/* Cursor tone follows the section beneath it (data-tone), so no colour inversion is needed. */
 .cursor-ring-default {
-  mix-blend-mode: difference;
   border: 1px solid oklch(1 0 0 / 45%);
   background: oklch(1 0 0 / 4%);
   box-shadow: var(--cursor-glow);
-  backdrop-filter: blur(1px);
+}
+.cursor-ring-default[data-tone="light"] {
+  border-color: oklch(0 0 0 / 40%);
+  background: oklch(0 0 0 / 3%);
+  box-shadow: none;
 }
 .cursor-ring-link {
-  border: 1px solid var(--foreground);
-  background: oklch(1 0 0 / 10%);
-  box-shadow: var(--cursor-glow-strong);
+  border: 1.5px solid var(--signature);
+  background: color-mix(in oklab, var(--signature) 12%, transparent);
+  box-shadow: 0 0 40px 4px color-mix(in oklab, var(--signature) 35%, transparent);
 }
-/* Spotlight: a solid white disc in difference mode inverts the heading beneath it. */
+/* Spotlight: a signature-red disc. Screen keeps light type white on dark sections;
+   multiply keeps dark type dark on light sections. */
 .cursor-ring-text {
-  background: var(--foreground);
-  mix-blend-mode: difference;
+  background: var(--signature);
+  mix-blend-mode: screen;
+}
+.cursor-ring-text[data-tone="light"] {
+  mix-blend-mode: multiply;
 }
 .cursor-ring-card {
   box-shadow: 0 12px 40px -8px oklch(0 0 0 / 60%);
-}
-.cursor-dot {
-  mix-blend-mode: difference;
 }

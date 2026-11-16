@@ -7,7 +7,8 @@ export const contact = {
   location: "Paris, France",
 };
 
-export type Pop = "pink" | "blue" | "yellow" | "red";
+/** Accent colours. Blue is intentionally excluded: the identity is black, white and signature red. */
+export type Pop = "pink" | "yellow" | "red";
 
 export const featuredRole = {
   client: "Renault",
@@ -16,13 +17,18 @@ export const featuredRole = {
   period: "Current",
   location: "Paris",
   pop: "yellow" as Pop,
+  figure: {
+    index: "FIG 01 — RENAULT",
+    meta: "Twingo · COTY 2027",
+    caption: "Twingo — Car of the Year 2027 finalist",
+  },
   overview:
     "Managing multi-channel global campaigns and driving strategic communication touchpoints for major automotive ranges.",
   stats: [
     { value: "3+", label: "International 360° campaign toolkits", pop: "pink" as Pop },
-    { value: "4+", label: "Cross-functional teams coordinated", pop: "blue" as Pop },
+    { value: "4+", label: "Cross-functional teams coordinated", pop: "red" as Pop },
     { value: "2027", label: "Car of the Year campaign", pop: "yellow" as Pop },
-    { value: "3", label: "Competitive benchmark presentations", pop: "red" as Pop },
+    { value: "3", label: "Competitive benchmark presentations", pop: "pink" as Pop },
   ],
   missions: [
     {
@@ -53,6 +59,8 @@ export const workIndex: {
   pop: Pop;
   points: string[];
   media?: {
+    /** Editorial index caption shown above the photo, e.g. "FIG 02 — NESCAFÉ". */
+    fig: string;
     src: string;
     alt: string;
     caption: string;
@@ -66,7 +74,7 @@ export const workIndex: {
     role: "Assistant Account Executive",
     period: "2025 — 2026",
     place: "Paris",
-    pop: "blue",
+    pop: "red",
     points: [
       "Led coordination of 3+ international 360° campaign toolkits across 5+ cross-functional teams, from briefing to launch.",
       "Managed communications for 20+ markets on Nestlé campaigns, ensuring brand consistency and on-time delivery.",
@@ -75,6 +83,7 @@ export const workIndex: {
       "Consolidated 25+ market projects into Asana, giving global stakeholders full visibility.",
     ],
     media: {
+      fig: "FIG 02 — NESCAFÉ",
       src: nescafeCampaign.url,
       alt: "Nescafé Gold campaign film still — a woman climbing a giant Nescafé Gold jar in a sunlit kitchen",
       caption: "Nescafé Gold — European campaign",
@@ -95,6 +104,7 @@ export const workIndex: {
       "Managed VVIP speaker schedules and movements in a high-pressure luxury environment.",
     ],
     media: {
+      fig: "FIG 03 — PARIS",
       src: womensForumPhoto.url,
       alt: "Rimsha on site at the Women's Forum Global Meeting 2025, in front of the “Courage — Bold Moves for a Better World” backdrop",
       caption: "Women's Forum Global Meeting 2025 — Paris",
@@ -174,26 +184,28 @@ export const competencies = [
 
 export const languages: { name: string; level: string; pct: number; pop: Pop }[] = [
   { name: "English", level: "Native", pct: 100, pop: "pink" },
-  { name: "Hindi", level: "Native", pct: 100, pop: "red" },
-  { name: "French", level: "DELF B2", pct: 70, pop: "blue" },
-  { name: "Japanese", level: "JLPT 100/180", pct: 56, pop: "yellow" },
+  { name: "Hindi", level: "Native", pct: 100, pop: "yellow" },
+  { name: "French", level: "DELF B2", pct: 70, pop: "red" },
+  { name: "Japanese", level: "JLPT 100/180", pct: 56, pop: "red" },
 ];
 
 export const popBg: Record<Pop, string> = {
   pink: "bg-pop-pink",
-  blue: "bg-pop-blue",
   yellow: "bg-pop-yellow",
   red: "bg-pop-red",
 };
 
 export const popText: Record<Pop, string> = {
   pink: "text-pop-pink",
-  blue: "text-pop-blue",
   yellow: "text-pop-yellow",
   red: "text-pop-red",
 };
 
 export const beyondTheBrief = {
+  figures: {
+    newspaper: { index: "FIG 01 — JAPAN", meta: "Press · 1997" },
+    hulaHoop: { index: "FIG 02 — 2012", meta: "India Book of Records" },
+  },
   tableTennis: [
     "I have pursued competitive table tennis for nine years, representing my school, city and country. Awarded a prestigious Japanese Government Scholarship, I spent a year in Japan studying, training and competing alongside elite players. My journey culminated in a bronze medal at a Japanese championship.",
     "Beyond sport, this journey shaped the way I approach my professional life today, instilling in me the discipline, resilience, adaptability and cross-cultural mindset to thrive in international environments and perform under pressure.",

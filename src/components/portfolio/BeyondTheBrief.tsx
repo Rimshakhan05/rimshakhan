@@ -9,11 +9,11 @@ export function BeyondTheBrief() {
       <div className="mb-14 md:mb-20">
         <Reveal>
           <p className="eyebrow mb-6">
-            <span className="text-electric">03</span> — Beyond the brief
+            <span className="text-signature">03</span> — Beyond the brief
           </p>
         </Reveal>
         <SplitText as="h2" className="display-xl max-w-[12ch]" text="Beyond the Brief" />
-        <div className="mt-8 h-1 w-24 bg-electric" />
+        <div className="mt-8 h-1 w-24 bg-signature" />
       </div>
 
       <div className="grid gap-px bg-border md:grid-cols-12">
@@ -29,7 +29,7 @@ export function BeyondTheBrief() {
               />
             </div>
             <figcaption className="mt-10">
-              <span className="inline-block border border-electric px-3 py-1 font-mono text-[0.68rem] uppercase tracking-[0.16em] text-electric">
+              <span className="inline-block border border-signature px-3 py-1 font-mono text-[0.68rem] uppercase tracking-[0.16em] text-signature">
                 In the press · Japan
               </span>
               <p className="mt-5 font-heavy text-2xl md:text-3xl">国際交流が良い刺激に</p>
@@ -44,10 +44,10 @@ export function BeyondTheBrief() {
         {/* Table tennis story */}
         <Reveal delay={100} className="flex flex-col justify-between gap-10 bg-background p-6 md:col-span-5 md:p-10">
           <div className="flex items-center justify-between">
-            <span className="border border-electric px-3 py-1 font-mono text-[0.68rem] uppercase tracking-[0.16em] text-electric">
+            <span className="border border-signature px-3 py-1 font-mono text-[0.68rem] uppercase tracking-[0.16em] text-signature">
               Sport
             </span>
-            <span className="relative h-10 w-10 rounded-full bg-electric">
+            <span className="relative h-10 w-10 rounded-full bg-signature">
               <span className="absolute -right-1 bottom-0 h-3 w-3 rounded-full bg-foreground" />
             </span>
           </div>
@@ -63,11 +63,11 @@ export function BeyondTheBrief() {
 
         <Reveal delay={200} className="grid grid-cols-2 gap-px bg-border md:col-span-5">
           <div className="bg-background p-6 md:p-8">
-            <p className="font-heavy text-5xl text-electric md:text-6xl">1 yr</p>
+            <p className="font-heavy text-5xl text-signature md:text-6xl">1 yr</p>
             <p className="mt-3 text-sm text-muted-foreground">Living, training &amp; competing in Japan</p>
           </div>
           <div className="bg-background p-6 md:p-8">
-            <p className="font-heavy text-5xl text-electric md:text-6xl">3</p>
+            <p className="font-heavy text-5xl text-signature md:text-6xl">3</p>
             <p className="mt-3 text-sm text-muted-foreground">Levels represented: school, city, country</p>
           </div>
         </Reveal>
@@ -76,14 +76,14 @@ export function BeyondTheBrief() {
         <Reveal className="group relative overflow-hidden bg-background p-6 md:col-span-12 md:p-12">
           <div className="grid items-center gap-12 md:grid-cols-12">
             <div className="md:col-span-7">
-              <span className="inline-flex items-center gap-3 rounded-full border border-electric py-1.5 pl-1.5 pr-4">
+              <span className="inline-flex items-center gap-3 rounded-full border border-signature py-1.5 pl-1.5 pr-4">
                 <span className="flex h-9 items-center rounded-full bg-foreground px-3 font-heavy text-lg text-background">
-                  10<span className="text-electric">h</span>
+                  10<span className="text-signature">h</span>
                 </span>
                 <span className="eyebrow">Non-stop</span>
               </span>
               <h3 className="mt-8 font-heavy text-[clamp(2.75rem,7vw,6.5rem)] leading-[0.92]">
-                India Book of Records <span className="text-electric">· 2012</span>
+                India Book of Records <span className="text-signature">· 2012</span>
               </h3>
               <p className="mt-6 max-w-lg text-lg leading-relaxed text-foreground/80">
                 {beyondTheBrief.hulaHoop}
