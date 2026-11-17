@@ -10,6 +10,14 @@ export const contact = {
 /** Accent colours. Blue is intentionally excluded: the identity is black, white and signature red. */
 export type Pop = "pink" | "yellow" | "red";
 
+/** Hero intro: "Hello" in the four languages Rimsha speaks, in order. */
+export const heroGreetings = [
+  { lang: "en", text: "Hello", label: "01 — English", font: "en" },
+  { lang: "ja", text: "こんにちは", label: "02 — 日本語", font: "ja" },
+  { lang: "hi", text: "नमस्ते", label: "03 — हिन्दी", font: "hi" },
+  { lang: "fr", text: "Bonjour", label: "04 — Français", font: "fr" },
+] as const;
+
 export const featuredRole = {
   client: "Renault",
   agency: "Publicis Conseil",
