@@ -50,7 +50,6 @@ export function EditorialFrame({
         <div
           className={cn(
             "rounded-none border-2 border-signature bg-signature p-2 transition-shadow duration-500 ease-expo group-hover/frame:shadow-[8px_8px_0_0] group-hover/frame:shadow-signature md:p-2.5",
-            className === undefined && "",
           )}
         >
           <div className={cn("overflow-hidden bg-muted", frameClassName)}>{children}</div>
