@@ -1,4 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { MotionConfig } from "framer-motion";
 import { SiteNav } from "@/components/portfolio/SiteNav";
 import { Hero } from "@/components/portfolio/Hero";
 import { Profile } from "@/components/portfolio/Profile";
@@ -27,14 +28,16 @@ export const Route = createFileRoute("/")({
 
 function Index() {
   return (
-    <main className="bg-background text-foreground">
-      <SiteNav />
-      <Hero />
-      <Profile />
-      <SelectedWork />
-      <BeyondTheBrief />
-      <Skills />
-      <ContactFooter />
-    </main>
+    <MotionConfig reducedMotion="user">
+      <main className="bg-background text-foreground">
+        <SiteNav />
+        <Hero />
+        <Profile />
+        <SelectedWork />
+        <BeyondTheBrief />
+        <Skills />
+        <ContactFooter />
+      </main>
+    </MotionConfig>
   );
 }

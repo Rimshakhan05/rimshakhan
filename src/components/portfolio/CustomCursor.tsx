@@ -120,7 +120,17 @@ function CursorLayer() {
 
   return (
     <>
-      <Ring x={ringX} y={ringY} mode={mode} tone={tone} pop={pop} label={label} size={size} visible={visible} pressed={pressed} />
+      <Ring
+        x={ringX}
+        y={ringY}
+        mode={mode}
+        tone={tone}
+        pop={pop}
+        label={label}
+        size={size}
+        visible={visible}
+        pressed={pressed}
+      />
       <motion.div
         aria-hidden="true"
         className={cn(
@@ -176,7 +186,13 @@ function Ring({
         opacity: visible ? 1 : 0,
         scale: pressed ? 0.82 : 1,
       }}
-      transition={{ type: "spring", stiffness: 420, damping: 34, mass: 0.7, opacity: { duration: 0.2 } }}
+      transition={{
+        type: "spring",
+        stiffness: 420,
+        damping: 34,
+        mass: 0.7,
+        opacity: { duration: 0.2 },
+      }}
     >
       <motion.span
         className="whitespace-nowrap font-mono text-[0.68rem] font-medium tracking-[0.18em]"

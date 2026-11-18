@@ -8,8 +8,18 @@ type ShapeKind = "petal" | "ring" | "dots" | "square";
 const ORDER: ShapeKind[] = ["petal", "ring", "dots", "square"];
 // Multicolour bloom; red is a minor accent (1 slot in 13).
 const BLOOM_COLORS = [
-  "text-pop-pink", "text-pop-yellow", "text-pop-green", "text-pop-orange", "text-pop-violet", "text-pop-cyan",
-  "text-pop-pink", "text-pop-yellow", "text-pop-green", "text-pop-orange", "text-pop-violet", "text-pop-cyan",
+  "text-pop-pink",
+  "text-pop-yellow",
+  "text-pop-green",
+  "text-pop-orange",
+  "text-pop-violet",
+  "text-pop-cyan",
+  "text-pop-pink",
+  "text-pop-yellow",
+  "text-pop-green",
+  "text-pop-orange",
+  "text-pop-violet",
+  "text-pop-cyan",
   "text-pop-red",
 ];
 const GREET_FONT: Record<(typeof heroGreetings)[number]["font"], string> = {
@@ -25,7 +35,16 @@ function Shape({ kind }: { kind: ShapeKind }) {
     return (
       <svg viewBox="0 0 100 100" className="h-full w-full" aria-hidden="true">
         {[0, 60, 120].map((r) => (
-          <ellipse key={r} cx="50" cy="50" rx="17" ry="44" fill="currentColor" transform={`rotate(${r} 50 50)`} opacity="0.92" />
+          <ellipse
+            key={r}
+            cx="50"
+            cy="50"
+            rx="17"
+            ry="44"
+            fill="currentColor"
+            transform={`rotate(${r} 50 50)`}
+            opacity="0.92"
+          />
         ))}
         <circle cx="50" cy="50" r="11" className="text-background" fill="currentColor" />
       </svg>
@@ -43,7 +62,9 @@ function Shape({ kind }: { kind: ShapeKind }) {
     return (
       <svg viewBox="0 0 100 100" className="h-full w-full" aria-hidden="true">
         {[22, 50, 78].flatMap((y) =>
-          [22, 50, 78].map((x) => <circle key={`${x}-${y}`} cx={x} cy={y} r="10" fill="currentColor" />),
+          [22, 50, 78].map((x) => (
+            <circle key={`${x}-${y}`} cx={x} cy={y} r="10" fill="currentColor" />
+          )),
         )}
       </svg>
     );
@@ -67,11 +88,18 @@ export function HeroMotion({ paused }: { paused: boolean }) {
         {heroGreetings.map((g, i) => (
           <div key={g.lang} className="flex flex-col items-center [grid-area:1/1]">
             <div className="overflow-hidden px-[0.12em] py-[0.08em]">
-              <span lang={g.lang} className={`hero-greet block ${GREET_FONT[g.font]}`} style={{ "--i": i } as CSSProperties}>
+              <span
+                lang={g.lang}
+                className={`hero-greet block ${GREET_FONT[g.font]}`}
+                style={{ "--i": i } as CSSProperties}
+              >
                 {g.text}
               </span>
             </div>
-            <span className="hero-greet-label eyebrow mt-5 flex items-center gap-2" style={{ "--i": i } as CSSProperties}>
+            <span
+              className="hero-greet-label eyebrow mt-5 flex items-center gap-2"
+              style={{ "--i": i } as CSSProperties}
+            >
               <span className={`h-1.5 w-1.5 rounded-full ${GREET_DOT[i]}`} />
               {g.label}
             </span>
@@ -150,7 +178,9 @@ export function HeroMotion({ paused }: { paused: boolean }) {
               r={d.k ? 20 : 9}
               fill="currentColor"
               className={`hero-badge-dot ${d.k ?? "text-foreground"}`}
-              style={{ "--i": i, transformBox: "fill-box", transformOrigin: "center" } as CSSProperties}
+              style={
+                { "--i": i, transformBox: "fill-box", transformOrigin: "center" } as CSSProperties
+              }
             />
           ))}
         </svg>

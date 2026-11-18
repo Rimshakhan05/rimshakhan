@@ -1,10 +1,12 @@
 import { useState } from "react";
+import { motion } from "framer-motion";
 import { Plus } from "lucide-react";
 import { featuredRole, workIndex, popBg } from "@/content/portfolio";
 import renaultCampaign from "@/assets/renault_twingo_coty_campaign.png.asset.json";
 import { cn } from "@/lib/utils";
 import { EditorialFrame } from "./EditorialFrame";
-import { Reveal, SplitText } from "./Reveal";
+import { SplitText } from "./Reveal";
+import { VIEWPORT, maskScale } from "./motion";
 
 function Featured() {
   const f = featuredRole;
@@ -20,7 +22,9 @@ function Featured() {
             <span className="inline-flex items-center gap-2 rounded-full bg-foreground px-3 py-1 font-mono text-[0.68rem] uppercase tracking-[0.16em] text-background">
               <span className="h-1.5 w-1.5 rounded-full bg-pop-red" /> {f.period}
             </span>
-            <span className="eyebrow">{f.agency} · {f.location}</span>
+            <span className="eyebrow">
+              {f.agency} · {f.location}
+            </span>
           </div>
 
           <div>
@@ -35,7 +39,12 @@ function Featured() {
             {f.stats.map((s) => (
               <div key={s.label} className="bg-card p-4 md:p-5">
                 <div className="flex items-center gap-2">
-                  <span className={cn("h-2.5 w-2.5 rounded-full transition-transform duration-500 group-hover:scale-150", popBg[s.pop])} />
+                  <span
+                    className={cn(
+                      "h-2.5 w-2.5 rounded-full transition-transform duration-500 group-hover:scale-150",
+                      popBg[s.pop],
+                    )}
+                  />
                   <span className="font-heavy text-3xl md:text-4xl">{s.value}</span>
                 </div>
                 <p className="mt-2 text-sm text-muted-foreground">{s.label}</p>
@@ -70,8 +79,13 @@ function Featured() {
             <p className="eyebrow mb-6">Key missions</p>
             <ol className="space-y-5">
               {f.missions.map((m, i) => (
-                <li key={i} className="grid grid-cols-[2.25rem_1fr] gap-2 border-b border-hairline pb-5 last:border-0">
-                  <span className="font-mono text-xs text-muted-foreground">{String(i + 1).padStart(2, "0")}</span>
+                <li
+                  key={i}
+                  className="grid grid-cols-[2.25rem_1fr] gap-2 border-b border-hairline pb-5 last:border-0"
+                >
+                  <span className="font-mono text-xs text-muted-foreground">
+                    {String(i + 1).padStart(2, "0")}
+                  </span>
                   <span className="text-sm leading-relaxed text-foreground/90 md:text-[0.95rem]">
                     <strong className="font-semibold text-foreground">{m.title}:</strong> {m.text}
                   </span>
@@ -117,7 +131,7 @@ function ProjectMedia({ media, pop }: { media: Media; pop: (typeof workIndex)[nu
 function IndexRow({ item, index }: { item: (typeof workIndex)[number]; index: number }) {
   const [open, setOpen] = useState(false);
   return (
-    <li className="group border-b border-border">
+    <motion.li variants={maskScale.item} className="group border-b border-border">
       <button
         type="button"
         onClick={() => setOpen((o) => !o)}
@@ -127,7 +141,9 @@ function IndexRow({ item, index }: { item: (typeof workIndex)[number]; index: nu
         data-cursor-label={open ? "CLOSE PROJECT" : "VIEW PROJECT"}
         className="grid w-full grid-cols-[2.5rem_1fr_auto] items-center gap-4 py-6 text-left md:grid-cols-[4rem_1.4fr_1fr_8rem_3rem] md:py-8"
       >
-        <span className="font-mono text-xs text-muted-foreground">{String(index + 2).padStart(2, "0")}</span>
+        <span className="font-mono text-xs text-muted-foreground">
+          {String(index + 2).padStart(2, "0")}
+        </span>
         <span className="flex items-center gap-4">
           <span
             className={cn(
@@ -157,19 +173,30 @@ function IndexRow({ item, index }: { item: (typeof workIndex)[number]; index: nu
           <Plus className={cn("h-4 w-4 transition-transform duration-500", open && "rotate-45")} />
         </span>
       </button>
-      <div className={cn("grid transition-[grid-template-rows] duration-700 ease-expo", open ? "grid-rows-[1fr]" : "grid-rows-[0fr]")}>
+      <div
+        className={cn(
+          "grid transition-[grid-template-rows] duration-700 ease-expo",
+          open ? "grid-rows-[1fr]" : "grid-rows-[0fr]",
+        )}
+      >
         <div className="overflow-hidden">
           <div className="grid gap-6 pb-10 md:grid-cols-[4rem_1fr_1fr] md:gap-8">
             <span className="hidden md:block" />
             <div className={cn("space-y-4", !item.media && "md:col-span-2")}>
               <div className="md:hidden">
-                <p className="text-sm text-muted-foreground">{item.role} — {item.org}</p>
-                <p className="mt-1 font-mono text-xs text-muted-foreground">{item.period} · {item.place}</p>
+                <p className="text-sm text-muted-foreground">
+                  {item.role} — {item.org}
+                </p>
+                <p className="mt-1 font-mono text-xs text-muted-foreground">
+                  {item.period} · {item.place}
+                </p>
               </div>
               <ul className="space-y-3">
                 {item.points.map((p) => (
                   <li key={p} className="flex gap-3 text-sm leading-relaxed text-foreground/85">
-                    <span className={cn("mt-2 h-1.5 w-1.5 shrink-0 rounded-full", popBg[item.pop])} />
+                    <span
+                      className={cn("mt-2 h-1.5 w-1.5 shrink-0 rounded-full", popBg[item.pop])}
+                    />
                     {p}
                   </li>
                 ))}
@@ -179,45 +206,57 @@ function IndexRow({ item, index }: { item: (typeof workIndex)[number]; index: nu
           </div>
         </div>
       </div>
-    </li>
+    </motion.li>
   );
 }
 
 export function SelectedWork() {
   return (
     <section id="work" className="border-t border-border px-6 py-24 md:px-10 md:py-36">
-      <div className="mb-14 flex flex-col justify-between gap-6 md:mb-20 md:flex-row md:items-end">
-        <div>
-          <Reveal>
+      {/* Observe the unclipped wrapper; a fully clipped element never reports as in view. */}
+      <motion.div initial="hidden" whileInView="show" viewport={VIEWPORT}>
+        <motion.div
+          variants={maskScale.header}
+          className="mb-14 flex flex-col justify-between gap-6 md:mb-20 md:flex-row md:items-end"
+        >
+          <div>
             <p className="eyebrow mb-6">02 — Selected work</p>
-          </Reveal>
-          <SplitText as="h2" className="display-xl" text="Selected Work" />
-        </div>
-        <Reveal delay={200}>
+            <SplitText as="h2" className="display-xl" text="Selected Work" />
+          </div>
           <p className="max-w-sm text-muted-foreground">
-            Global campaigns, multi-market coordination and brand communication — from brief to delivery.
+            Global campaigns, multi-market coordination and brand communication — from brief to
+            delivery.
           </p>
-        </Reveal>
-      </div>
+        </motion.div>
+      </motion.div>
 
-      <Reveal>
+      <motion.div variants={maskScale.item} initial="hidden" whileInView="show" viewport={VIEWPORT}>
         <Featured />
-      </Reveal>
+      </motion.div>
 
-      <Reveal delay={100} className="mt-16">
-        <div className="hidden grid-cols-[4rem_1.4fr_1fr_8rem_3rem] gap-4 border-b border-border pb-3 md:grid">
+      <motion.div
+        variants={maskScale.list}
+        initial="hidden"
+        whileInView="show"
+        viewport={VIEWPORT}
+        className="mt-16"
+      >
+        <motion.div
+          variants={maskScale.item}
+          className="hidden grid-cols-[4rem_1.4fr_1fr_8rem_3rem] gap-4 border-b border-border pb-3 md:grid"
+        >
           <span className="eyebrow">No.</span>
           <span className="eyebrow">Client</span>
           <span className="eyebrow">Role</span>
           <span className="eyebrow">Year</span>
           <span />
-        </div>
+        </motion.div>
         <ul>
           {workIndex.map((item, i) => (
             <IndexRow key={item.client} item={item} index={i} />
           ))}
         </ul>
-      </Reveal>
+      </motion.div>
     </section>
   );
 }

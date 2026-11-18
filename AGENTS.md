@@ -33,3 +33,4 @@ use the editor.
 - Portfolio copy lives in `src/content/portfolio.ts`; section components in `src/components/portfolio/` only render it — keeps text edits in one place.
 - The hero "video" is a code-rendered CSS keyframe loop (`HeroMotion.tsx` + `.hero-*` keyframes in `src/styles.css`) sharing one `--hero-cycle` duration — keeps scenes in sync without a heavy video file.
 - Cursor modes are opt-in via `data-cursor="text|card"` (+ `data-cursor-color`, `data-cursor-label`) on elements; `CustomCursor` resolves the nearest of those or a link/button — add attributes rather than editing the cursor.
+- Scroll reveals use framer-motion variants from `src/components/portfolio/motion.ts`, one transition style per section; put `whileInView` on an unclipped wrapper when the animated element uses clip-path — a fully clipped element never reports as in view.

@@ -14,7 +14,10 @@ export function SiteNav() {
         </a>
         <ul className="flex gap-5 text-xs uppercase tracking-[0.16em] md:gap-8 md:text-sm">
           {links.map((l) => (
-            <li key={l.href} className={l.href === "#beyond" || l.href === "#skills" ? "hidden sm:block" : ""}>
+            <li
+              key={l.href}
+              className={l.href === "#beyond" || l.href === "#skills" ? "hidden sm:block" : ""}
+            >
               <a href={l.href} className="link-underline">
                 {l.label}
               </a>
