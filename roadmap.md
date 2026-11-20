@@ -6,3 +6,5 @@
 - [x] Remove Contact location/availability; preserve headline, email and links.
 - [x] Verify desktop/mobile flows and save changes.
 - [x] Stabilize the Profile-to-Work boundary and verify immediate, replaying Work entrances.
+- [x] Remove hero entry prompts while preserving continuous playback.
+- [x] Add immediate, replaying Work typography and mission cascades; verify desktop and phone.

@@ -53,6 +53,29 @@ export const workEntrance = {
   } satisfies Variants,
 };
 
+/** Typography observes each visible text block, independent of tall project shells. */
+export const WORK_TEXT_VIEWPORT = { once: false, amount: 0.05 } as const;
+export const workTypography = {
+  heading: stagger(0.04),
+  word: {
+    hidden: { y: "110%", rotate: 4, opacity: 0 },
+    show: { y: "0%", rotate: 0, opacity: 1, transition: { ...WORK_TRANSITION, duration: 0.5 } },
+  } satisfies Variants,
+  headline: {
+    hidden: { x: -24, opacity: 0 },
+    show: { x: 0, opacity: 1, transition: WORK_TRANSITION },
+  } satisfies Variants,
+  rule: {
+    hidden: { scaleX: 0 },
+    show: { scaleX: 1, transition: WORK_TRANSITION },
+  } satisfies Variants,
+  bullets: stagger(0.06),
+  bullet: {
+    hidden: { y: 16, opacity: 0 },
+    show: { y: 0, opacity: 1, transition: WORK_TRANSITION },
+  } satisfies Variants,
+};
+
 /** Selected Work → Beyond the Brief: scroll-linked centre-out iris + opposing photo flights. */
 export const iris = {
   fromLeft: {

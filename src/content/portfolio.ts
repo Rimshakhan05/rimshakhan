@@ -230,12 +230,6 @@ export const beyondTheBrief = {
     "Ten hours. One hula hoop. Countless moments of wanting to stop. Breaking an India Book of Records title in 2012 taught me an early lesson in endurance. Today, the same persistence helps me navigate long creative processes, complex campaigns, and ambitious goals.",
 };
 
-export const heroIntro = {
-  playing: "MOTION LOOP · SCROLL OR CLICK TO ENTER ↓",
-  paused: "MOTION PAUSED · SCROLL OR CLICK TO ENTER ↓",
-  enter: "Enter",
-};
-
 export const storyCopy = {
   back: "Back to Beyond the Brief",
   japan: { title: "Elite table tennis", stat: "1 YR", levels: "3 LEVELS", detail: "School, City, Country" },
