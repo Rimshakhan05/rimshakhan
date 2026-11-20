@@ -6,16 +6,11 @@ import { VIEWPORT, curtain } from "./motion";
 
 export function Profile() {
   return (
-    <motion.section
+    <section
       id="profile"
-      variants={curtain.section}
-      initial="hidden"
-      whileInView="show"
-      viewport={VIEWPORT}
-      style={{ transformPerspective: 1200, transformOrigin: "50% 0%" }}
-      className="theme-stone bg-background px-6 py-24 text-foreground md:px-10 md:py-36"
+      className="theme-stone relative z-0 overflow-x-clip bg-background px-6 py-24 text-foreground md:px-10 md:py-36"
     >
-      <div className="grid gap-12 md:grid-cols-12 md:gap-10">
+      <motion.div variants={curtain.section} initial="hidden" whileInView="show" viewport={VIEWPORT} className="grid gap-12 md:grid-cols-12 md:gap-10">
         <div className="md:col-span-4">
           <motion.p variants={curtain.item} className="eyebrow mb-6">
             <span className="text-foreground">01</span> — Profile
@@ -78,7 +73,7 @@ export function Profile() {
             </motion.ul>
           </motion.div>
         </div>
-      </div>
-    </motion.section>
+      </motion.div>
+    </section>
   );
 }

@@ -34,4 +34,5 @@ use the editor.
 - The hero "video" is a code-rendered CSS keyframe loop (`HeroMotion.tsx` + `.hero-*` keyframes in `src/styles.css`) sharing one `--hero-cycle` duration — keeps scenes in sync without a heavy video file.
 - Cursor modes are opt-in via `data-cursor="default|text|card"` (+ `data-cursor-color`, `data-cursor-label`) on elements; explicit default overrides a parent's hover mode — add attributes rather than editing the cursor.
 - Scroll reveals use framer-motion variants from `src/components/portfolio/motion.ts`, one transition style per section; put `whileInView` on an unclipped wrapper when the animated element uses clip-path — a fully clipped element never reports as in view.
+- Profile and Work section shells stay stationary in normal flow with separate stacking layers; animate only interior content with no perspective or polygon shutter at their shared boundary to avoid observer jitter.
 - Story views use a controlled Radix dialog with an AnimatePresence curtain in `StoryView.tsx`; this keeps scroll locking, keyboard dismissal and focus trapping alongside the editorial transition.

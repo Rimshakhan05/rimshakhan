@@ -4,6 +4,9 @@ import type { Transition, Variants } from "framer-motion";
 export const VIEWPORT = { once: false, amount: 0.2 } as const;
 /** Tall full-section wrappers need a smaller threshold so they fire as soon as they enter. */
 export const SECTION_VIEWPORT = { once: false, amount: 0.02 } as const;
+/** Work starts at the viewport edge, with no delayed second heading observer. */
+export const WORK_VIEWPORT = { once: false, amount: 0.02, margin: "0px 0px -50px 0px" } as const;
+export const WORK_TRANSITION: Transition = { duration: 0.45, delay: 0, ease: [0.22, 1, 0.36, 1] };
 
 export const EASE_EXPO = [0.16, 1, 0.3, 1] as const;
 const expo = (duration: number, delay = 0): Transition => ({ duration, delay, ease: EASE_EXPO });
@@ -16,14 +19,12 @@ const stagger = (each: number, delayChildren = 0): Variants => ({
   show: { transition: { staggerChildren: each, delayChildren } },
 });
 
-/** Hero → Profile: 3D perspective curtain lift that snaps flat; rows slice in from the left. */
+/** Profile content rises inside a stationary section; no perspective at the Work boundary. */
 export const curtain = {
   section: {
-    hidden: { rotateX: 8, y: 90, scale: 0.95, opacity: 0 },
+    hidden: { y: 30, opacity: 0 },
     show: {
-      rotateX: 0,
       y: 0,
-      scale: 1,
       opacity: 1,
       transition: { ...expo(1.2), staggerChildren: 0.12, delayChildren: 0.3 },
     },
@@ -39,27 +40,15 @@ export const curtain = {
   } satisfies Variants,
 };
 
-/** Profile → Selected Work: diagonal split-shutter (red blade leads the content) + spring cards. */
-export const shutter = {
-  blade: {
-    hidden: { clipPath: "polygon(0% 0%, 0% 0%, -35% 100%, -35% 100%)" },
-    show: { clipPath: "polygon(0% 0%, 135% 0%, 100% 100%, 0% 100%)", transition: expo(1.1) },
-  } satisfies Variants,
-  content: {
-    hidden: { clipPath: "polygon(0% 0%, 0% 0%, -35% 100%, -35% 100%)" },
-    show: {
-      clipPath: "polygon(0% 0%, 135% 0%, 100% 100%, 0% 100%)",
-      transition: expo(1.25, 0.18),
-    },
-  } satisfies Variants,
-  list: stagger(0.1),
+/** Work uses one transform per content block, never a clipped/transformed section shell. */
+export const workEntrance = {
+  list: stagger(0.06),
   card: {
-    hidden: { y: 80, rotate: -1.5, opacity: 0 },
+    hidden: { y: 30, opacity: 0, transition: WORK_TRANSITION },
     show: {
       y: 0,
-      rotate: 0,
       opacity: 1,
-      transition: { type: "spring", stiffness: 110, damping: 16 },
+      transition: WORK_TRANSITION,
     },
   } satisfies Variants,
 };
