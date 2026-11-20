@@ -2,9 +2,7 @@ import newspaper from "@/assets/japan_newspaper_feature.jpg.asset.json";
 import hulaHoop from "@/assets/hula_hoop_record_2012.png.asset.json";
 import { beyondTheBrief, storyCopy } from "@/content/portfolio";
 import { EditorialFrame } from "./EditorialFrame";
-import { Button } from "@/components/ui/button";
-import { StoryView, type StoryId } from "./StoryView";
-import { useRef, useState, type ReactNode } from "react";
+import { useRef, type ReactNode } from "react";
 import {
   motion,
   useReducedMotion,
@@ -92,7 +90,6 @@ function useIris(entry: MotionValue<number>, exit: MotionValue<number>, ref: { c
 export function BeyondTheBrief() {
   const ref = useRef<HTMLElement>(null);
   const reduce = useReducedMotion();
-  const [story, setStory] = useState<StoryId | null>(null);
   const { scrollYProgress: entry } = useScroll({ target: ref, offset: ["start end", "start start"] });
   const { scrollYProgress: exit } = useScroll({ target: ref, offset: ["end end", "end start"] });
   const clipPath = useIris(entry, exit, ref);
@@ -112,40 +109,64 @@ export function BeyondTheBrief() {
         </div>
 
         <div className="grid gap-px bg-border">
+          {/* Item 1 — Table tennis & Japan: photo, stats and full story, all on the page. */}
           <div className="grid items-center gap-10 bg-background py-10 md:grid-cols-12 md:gap-16">
             <Glide from="left" className="md:col-span-7">
-              <Button variant="ghost" onClick={() => setStory("japan")} aria-label="View table tennis story" data-cursor="card" data-cursor-color="red" data-cursor-label="VIEW STORY" className="group block h-auto w-full whitespace-normal rounded-none p-0 text-left hover:bg-transparent">
-                <EditorialFrame index={beyondTheBrief.figures.newspaper.index} meta={beyondTheBrief.figures.newspaper.meta}>
-                  <img src={newspaper.url} alt="Japanese newspaper article featuring Rimsha with her high school table tennis teammates" loading="lazy" className="block h-auto w-full transition-transform duration-700 group-hover:scale-[1.02]" />
-                </EditorialFrame>
-              </Button>
+              <EditorialFrame index={beyondTheBrief.figures.newspaper.index} meta={beyondTheBrief.figures.newspaper.meta}>
+                <img
+                  src={newspaper.url}
+                  alt="Japanese newspaper article featuring Rimsha with her high school table tennis teammates"
+                  loading="lazy"
+                  className="block h-auto w-full"
+                />
+              </EditorialFrame>
             </Glide>
-            <Rise className="grid grid-cols-2 gap-6 md:col-span-5 md:grid-cols-1 md:gap-12">
-              <div>
+            <div className="grid min-w-0 grid-cols-2 gap-6 md:col-span-5 md:grid-cols-1 md:gap-12">
+              <Rise>
                 <p className="font-heavy text-4xl text-signature sm:text-5xl lg:text-6xl">{storyCopy.japan.stat}</p>
-              </div>
-              <div>
+              </Rise>
+              <Rise delay={0.08}>
                 <p className="font-heavy text-4xl text-signature sm:text-5xl lg:text-6xl">{storyCopy.japan.levels}</p>
                 <p className="mt-4 text-sm text-muted-foreground">{storyCopy.japan.detail}</p>
-              </div>
-            </Rise>
+              </Rise>
+              <Rise delay={0.16} className="col-span-2 md:col-span-1">
+                <div className="space-y-5">
+                  {beyondTheBrief.tableTennis.map((paragraph) => (
+                    <p key={paragraph} className="max-w-xl text-base leading-relaxed text-foreground/90 md:text-lg">
+                      {paragraph}
+                    </p>
+                  ))}
+                </div>
+              </Rise>
+            </div>
           </div>
+
+          {/* Item 2 — Hula hoop record: heading, badge, full story and photo, all on the page. */}
           <div className="grid items-center gap-10 bg-background py-12 md:grid-cols-12 md:gap-16">
-            <Rise className="md:col-span-7">
-              <p className="mb-8 font-heavy text-3xl text-signature">{storyCopy.record.stat}</p>
-              <h3 className="font-heavy text-4xl leading-tight sm:text-5xl lg:text-6xl">{storyCopy.record.title}</h3>
-            </Rise>
+            <div className="min-w-0 md:col-span-7">
+              <Rise>
+                <p className="mb-8 font-heavy text-3xl text-signature">{storyCopy.record.stat}</p>
+                <h3 className="font-heavy text-4xl leading-tight sm:text-5xl lg:text-6xl">{storyCopy.record.title}</h3>
+              </Rise>
+              <Rise delay={0.12} className="mt-8">
+                <p className="max-w-xl text-base leading-relaxed text-foreground/90 md:text-lg">
+                  {beyondTheBrief.hulaHoop}
+                </p>
+              </Rise>
+            </div>
             <Glide from="right" className="mx-auto w-full max-w-sm md:col-span-5">
-              <Button variant="ghost" onClick={() => setStory("record")} aria-label="View hula hoop story" data-cursor="card" data-cursor-color="red" data-cursor-label="VIEW STORY" className="group block h-auto w-full whitespace-normal rounded-none p-0 text-left hover:bg-transparent">
-                <EditorialFrame index={beyondTheBrief.figures.hulaHoop.index} meta={beyondTheBrief.figures.hulaHoop.meta} frameClassName="aspect-[3/4]">
-                  <img src={hulaHoop.url} alt="Young Rimsha hula-hooping during her ten-hour India Book of Records attempt in 2012" loading="lazy" className="h-full w-full object-cover object-[50%_60%] transition-transform duration-700 group-hover:scale-[1.02]" />
-                </EditorialFrame>
-              </Button>
+              <EditorialFrame index={beyondTheBrief.figures.hulaHoop.index} meta={beyondTheBrief.figures.hulaHoop.meta} frameClassName="aspect-[3/4]">
+                <img
+                  src={hulaHoop.url}
+                  alt="Young Rimsha hula-hooping during her ten-hour India Book of Records attempt in 2012"
+                  loading="lazy"
+                  className="h-full w-full object-cover object-[50%_60%]"
+                />
+              </EditorialFrame>
             </Glide>
           </div>
         </div>
       </motion.div>
-      <StoryView story={story} onClose={() => setStory(null)} />
     </section>
   );
 }
