@@ -16,3 +16,4 @@
 - [x] Verify stacking, reverse scrolling, details, and mobile layout.
 - [x] Autoplay only the active visible Renault/Nescafé preview and preserve click-to-open details.
 - [x] Verify preview switching, cursor, and playback shutdown on desktop and phone.
+- [x] Remove the Renault poster from both views; verify the sole YouTube visual, cursor, and return.

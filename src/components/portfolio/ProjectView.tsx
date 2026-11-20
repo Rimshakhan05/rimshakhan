@@ -5,6 +5,7 @@ import { projectCopy, type VisualProject } from "@/content/portfolio";
 import { Button } from "@/components/ui/button";
 import { EditorialView } from "./EditorialView";
 import { WORK_TEXT_VIEWPORT, workTypography } from "./motion";
+import { previewVideoUrl } from "./preview-video";
 
 export function ProjectView({ project, onClose, onReturnFocus }: {
   project: VisualProject | null;
@@ -26,7 +27,7 @@ export function ProjectView({ project, onClose, onReturnFocus }: {
             ) : project.videoId ? (
               <div className="space-y-3" data-cursor="default">
                 <iframe
-                  src={`https://www.youtube.com/embed/${project.videoId}?rel=0&playsinline=1`}
+                  src={project.id === "renault" ? previewVideoUrl(project.videoId) : `https://www.youtube.com/embed/${project.videoId}?rel=0&playsinline=1`}
                   title={`${project.title} campaign video`}
                   allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
                   referrerPolicy="strict-origin-when-cross-origin"

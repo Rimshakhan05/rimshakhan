@@ -46,7 +46,7 @@ function FlashCard({ project, index, progress, active, reduced, playbackEnabled,
             </span>
           </span>
         ) : (
-          <span className={cn("work-flash-media", project.id === "renault" && "work-flash-renault")}>
+          <span className="work-flash-media">
             <span className="relative block min-h-0 min-w-0 overflow-hidden">
               <img src={project.preview} alt={project.alt} loading="eager" className="h-full w-full object-contain" />
               {project.videoId && active && playbackEnabled && (
@@ -58,7 +58,6 @@ function FlashCard({ project, index, progress, active, reduced, playbackEnabled,
               )}
               <span className="pointer-events-auto absolute inset-0 cursor-none" aria-hidden="true" />
             </span>
-            {project.id === "renault" && project.campaign && <img src={project.campaign.src} alt={project.campaign.caption} className="h-full min-h-0 w-full object-contain" />}
           </span>
         )}
         <span className="flex shrink-0 items-center justify-between gap-4 border-t border-border pt-3 font-mono text-[0.65rem] uppercase text-muted-foreground">
