@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { motion, useMotionValue, useSpring, type MotionValue } from "framer-motion";
 import { cn } from "@/lib/utils";
 import type { Pop } from "@/content/portfolio";
@@ -23,8 +23,11 @@ const SIZES: Record<Mode, { w: number; h: number }> = {
   default: { w: 36, h: 36 },
   link: { w: 56, h: 56 },
   text: { w: 140, h: 140 },
-  card: { w: 148, h: 48 },
+  card: { w: 148, h: 40 },
 };
+/** Pill padding: 16px either side of the measured label (px-4), min width keeps short labels round-ish. */
+const PILL_PAD_X = 32;
+const PILL_MIN_W = 96;
 
 const POPS: Pop[] = ["pink", "yellow", "red"];
 
@@ -166,6 +169,13 @@ function Ring({
   visible: boolean;
   pressed: boolean;
 }) {
+  const labelRef = useRef<HTMLSpanElement>(null);
+  const [labelW, setLabelW] = useState(0);
+  // The pill grows to fit its label, so long labels never clip or wrap.
+  useLayoutEffect(() => {
+    if (labelRef.current) setLabelW(labelRef.current.offsetWidth);
+  }, [label]);
+  const box = mode === "card" ? { w: Math.max(PILL_MIN_W, labelW + PILL_PAD_X), h: size.h } : size;
   return (
     <motion.div
       aria-hidden="true"
@@ -181,8 +191,8 @@ function Ring({
       transformTemplate={centred}
       initial={false}
       animate={{
-        width: size.w,
-        height: size.h,
+        width: box.w,
+        height: box.h,
         opacity: visible ? 1 : 0,
         scale: pressed ? 0.82 : 1,
       }}
@@ -195,7 +205,8 @@ function Ring({
       }}
     >
       <motion.span
-        className="whitespace-nowrap font-mono text-[0.68rem] font-medium tracking-[0.18em]"
+        ref={labelRef}
+        className="inline-flex shrink-0 items-center justify-center whitespace-nowrap font-mono text-[0.68rem] font-medium leading-none tracking-[0.18em] pl-[0.18em]"
         initial={false}
         animate={{ opacity: mode === "card" ? 1 : 0, y: mode === "card" ? 0 : 6 }}
         transition={{ duration: 0.25, delay: mode === "card" ? 0.08 : 0 }}

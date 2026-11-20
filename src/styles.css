@@ -374,6 +374,19 @@
   .hero-final, .hero-badge-dot { opacity: 1; transform: none; }
 }
 
+/* ---------- Intro progress bar (same clock as the hero keyframes) ---------- */
+@keyframes intro-progress {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+.intro-progress {
+  transform: scaleX(0);
+  animation: intro-progress 6.72s linear forwards;
+}
+.intro-progress[data-paused="true"] {
+  animation-play-state: paused;
+}
+
 /* ---------- Misc motion ---------- */
 @keyframes scroll-cue {
   0% { transform: scaleY(0); transform-origin: top; }

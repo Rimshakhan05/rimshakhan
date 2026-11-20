@@ -12,6 +12,7 @@ export function Profile() {
       initial="hidden"
       whileInView="show"
       viewport={VIEWPORT}
+      style={{ transformPerspective: 1200, transformOrigin: "50% 0%" }}
       className="theme-stone bg-background px-6 py-24 text-foreground md:px-10 md:py-36"
     >
       <div className="grid gap-12 md:grid-cols-12 md:gap-10">
@@ -58,7 +59,7 @@ export function Profile() {
               {education.map((e) => (
                 <motion.li
                   key={e.school}
-                  variants={curtain.item}
+                  variants={curtain.row}
                   className="grid gap-2 py-5 md:grid-cols-[1fr_auto] md:gap-8"
                 >
                   <div>

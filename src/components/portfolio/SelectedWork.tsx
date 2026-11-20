@@ -6,7 +6,7 @@ import renaultCampaign from "@/assets/renault_twingo_coty_campaign.png.asset.jso
 import { cn } from "@/lib/utils";
 import { EditorialFrame } from "./EditorialFrame";
 import { SplitText } from "./Reveal";
-import { VIEWPORT, maskScale } from "./motion";
+import { SECTION_VIEWPORT, VIEWPORT, shutter } from "./motion";
 
 function Featured() {
   const f = featuredRole;
@@ -68,7 +68,8 @@ function Featured() {
                 src={renaultCampaign.url}
                 alt="Renault Twingo — Car of the Year 2027 finalist campaign visual"
                 loading="lazy"
-                className="aspect-[4/3] w-full object-cover object-top transition-transform duration-1000 ease-expo group-hover/frame:scale-105"
+                // Full poster, uncropped: natural 3:4 ratio, no zoom inside the frame.
+                className="block h-auto w-full object-contain"
               />
             </EditorialFrame>
             <figcaption className="mt-3 font-mono text-[0.62rem] uppercase tracking-[0.16em] text-muted-foreground">
@@ -131,7 +132,7 @@ function ProjectMedia({ media, pop }: { media: Media; pop: (typeof workIndex)[nu
 function IndexRow({ item, index }: { item: (typeof workIndex)[number]; index: number }) {
   const [open, setOpen] = useState(false);
   return (
-    <motion.li variants={maskScale.item} className="group border-b border-border">
+    <motion.li variants={shutter.card} className="group border-b border-border">
       <button
         type="button"
         onClick={() => setOpen((o) => !o)}
@@ -212,51 +213,63 @@ function IndexRow({ item, index }: { item: (typeof workIndex)[number]; index: nu
 
 export function SelectedWork() {
   return (
-    <section id="work" className="border-t border-border px-6 py-24 md:px-10 md:py-36">
-      {/* Observe the unclipped wrapper; a fully clipped element never reports as in view. */}
-      <motion.div initial="hidden" whileInView="show" viewport={VIEWPORT}>
-        <motion.div
-          variants={maskScale.header}
-          className="mb-14 flex flex-col justify-between gap-6 md:mb-20 md:flex-row md:items-end"
-        >
+    // The observer sits on the unclipped section; the shutter animates the clipped layers inside it.
+    <motion.section
+      id="work"
+      initial="hidden"
+      whileInView="show"
+      viewport={SECTION_VIEWPORT}
+      className="relative border-t border-border"
+    >
+      {/* Signature-red blade that leads the diagonal shutter. */}
+      <motion.div
+        aria-hidden="true"
+        variants={shutter.blade}
+        className="pointer-events-none absolute inset-0 bg-signature"
+      />
+      <motion.div
+        variants={shutter.content}
+        className="relative bg-background px-6 py-24 md:px-10 md:py-36"
+      >
+        <div className="mb-14 flex flex-col justify-between gap-6 md:mb-20 md:flex-row md:items-end">
           <div>
             <p className="eyebrow mb-6">02 — Selected work</p>
-            <SplitText as="h2" className="display-xl" text="Selected Work" />
+            <SplitText as="h2" className="display-xl" text="Selected Work" delay={350} />
           </div>
           <p className="max-w-sm text-muted-foreground">
             Global campaigns, multi-market coordination and brand communication — from brief to
             delivery.
           </p>
+        </div>
+
+        <motion.div variants={shutter.card} initial="hidden" whileInView="show" viewport={VIEWPORT}>
+          <Featured />
         </motion.div>
-      </motion.div>
 
-      <motion.div variants={maskScale.item} initial="hidden" whileInView="show" viewport={VIEWPORT}>
-        <Featured />
-      </motion.div>
-
-      <motion.div
-        variants={maskScale.list}
-        initial="hidden"
-        whileInView="show"
-        viewport={VIEWPORT}
-        className="mt-16"
-      >
         <motion.div
-          variants={maskScale.item}
-          className="hidden grid-cols-[4rem_1.4fr_1fr_8rem_3rem] gap-4 border-b border-border pb-3 md:grid"
+          variants={shutter.list}
+          initial="hidden"
+          whileInView="show"
+          viewport={VIEWPORT}
+          className="mt-16"
         >
-          <span className="eyebrow">No.</span>
-          <span className="eyebrow">Client</span>
-          <span className="eyebrow">Role</span>
-          <span className="eyebrow">Year</span>
-          <span />
+          <motion.div
+            variants={shutter.card}
+            className="hidden grid-cols-[4rem_1.4fr_1fr_8rem_3rem] gap-4 border-b border-border pb-3 md:grid"
+          >
+            <span className="eyebrow">No.</span>
+            <span className="eyebrow">Client</span>
+            <span className="eyebrow">Role</span>
+            <span className="eyebrow">Year</span>
+            <span />
+          </motion.div>
+          <ul>
+            {workIndex.map((item, i) => (
+              <IndexRow key={item.client} item={item} index={i} />
+            ))}
+          </ul>
         </motion.div>
-        <ul>
-          {workIndex.map((item, i) => (
-            <IndexRow key={item.client} item={item} index={i} />
-          ))}
-        </ul>
       </motion.div>
-    </section>
+    </motion.section>
   );
 }

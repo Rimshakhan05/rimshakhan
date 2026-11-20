@@ -1,10 +1,22 @@
 import nescafeCampaign from "@/assets/nescafe_gold_campaign.png.asset.json";
 import womensForumPhoto from "@/assets/womens_forum_global_meeting.png.asset.json";
+import cvFile from "@/assets/Rimsha_Khan_CV.pdf.asset.json";
 
 export const contact = {
   email: "rimsha05khan@gmail.com",
   linkedin: "https://www.linkedin.com/in/rimsha-khan-/",
+  cv: cvFile.url,
   location: "Paris, France",
+  status: {
+    based: "Based in Paris, France",
+    open: "Open to opportunities (Sept 2026)",
+  },
+  /** Oversized stacked statement; each line ends in a coloured full stop. */
+  statement: [
+    { text: "Say Bonjour", pop: "pink" },
+    { text: "Bring the brief", pop: "yellow" },
+    { text: "I’ll bring the strategy", pop: "red" },
+  ] as { text: string; pop: Pop }[],
 };
 
 /** Accent colours. Blue is intentionally excluded: the identity is black, white and signature red. */

@@ -3,9 +3,16 @@ import hulaHoop from "@/assets/hula_hoop_record_2012.png.asset.json";
 import { beyondTheBrief } from "@/content/portfolio";
 import { EditorialFrame } from "./EditorialFrame";
 import { useRef, type ReactNode } from "react";
-import { motion, useScroll, useTransform, type Variants } from "framer-motion";
+import {
+  motion,
+  useReducedMotion,
+  useScroll,
+  useTransform,
+  type MotionValue,
+  type Variants,
+} from "framer-motion";
 import { SplitText } from "./Reveal";
-import { EASE_EXPO, SECTION_VIEWPORT, VIEWPORT, wipe } from "./motion";
+import { EASE_EXPO, VIEWPORT, iris } from "./motion";
 
 /** Glides in from one side, then drifts vertically against the scroll (opposite per side). */
 function Glide({
@@ -23,7 +30,7 @@ function Glide({
   return (
     <motion.div
       ref={ref}
-      variants={from === "left" ? wipe.fromLeft : wipe.fromRight}
+      variants={from === "left" ? iris.fromLeft : iris.fromRight}
       initial="hidden"
       whileInView="show"
       viewport={VIEWPORT}
@@ -44,7 +51,7 @@ function Rise({
   delay?: number;
 }) {
   const variants: Variants = {
-    hidden: wipe.rise.hidden,
+    hidden: iris.rise.hidden,
     show: { y: 0, opacity: 1, transition: { duration: 0.9, delay: 0.15 + delay, ease: EASE_EXPO } },
   };
   return (
@@ -60,17 +67,36 @@ function Rise({
   );
 }
 
+/**
+ * Centre-out iris tied to scroll: as the section's top travels from the bottom of the
+ * screen to the top, a white circle centred on the screen grows until it covers it.
+ */
+function useIris(progress: MotionValue<number>) {
+  return useTransform(progress, (p) => {
+    // p = 0 renders identically on the server and the first client paint.
+    if (typeof window === "undefined" || p <= 0) return "circle(0px at 50% 0px)";
+    if (p >= 0.999) return "none";
+    const vh = window.innerHeight;
+    const diag = Math.hypot(window.innerWidth, vh);
+    const eased = 1 - Math.pow(1 - p, 2.2);
+    // Screen centre, measured from the section's top edge.
+    const cy = vh * (p - 0.5);
+    return `circle(${(eased * diag * 0.75).toFixed(1)}px at 50% ${cy.toFixed(1)}px)`;
+  });
+}
+
 export function BeyondTheBrief() {
+  const ref = useRef<HTMLElement>(null);
+  const reduce = useReducedMotion();
+  const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "start start"] });
+  const clipPath = useIris(scrollYProgress);
   return (
-    // The observer sits on the unclipped section; a fully clipped element never reports as in view.
-    <motion.section
-      id="beyond"
-      initial="hidden"
-      whileInView="show"
-      viewport={SECTION_VIEWPORT}
-      className="theme-light text-foreground"
-    >
-      <motion.div variants={wipe.section} className="bg-background px-6 py-24 md:px-10 md:py-36">
+    // The outer section stays unclipped (page black shows around the iris); only the white layer is clipped.
+    <section ref={ref} id="beyond" className="theme-light relative text-foreground">
+      <motion.div
+        style={reduce ? {} : { clipPath }}
+        className="bg-background px-6 py-24 md:px-10 md:py-36"
+      >
         <div className="mb-14 md:mb-20">
           <p className="eyebrow mb-6">
             <span className="text-signature">03</span> — Beyond the brief
@@ -189,6 +215,6 @@ export function BeyondTheBrief() {
           </div>
         </div>
       </motion.div>
-    </motion.section>
+    </section>
   );
 }
