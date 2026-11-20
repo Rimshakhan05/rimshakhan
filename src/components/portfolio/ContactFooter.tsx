@@ -174,7 +174,7 @@ export function ContactFooter() {
 
         <motion.div {...reveal} variants={stage.cascade} className="flex flex-col gap-6 pt-6 sm:flex-row sm:items-center sm:justify-between">
           <motion.div variants={stage.cascade} viewport={CONTACT_VIEWPORT} className="flex flex-wrap items-center gap-x-8 gap-y-3">
-            <motion.a variants={reduce ? still : stage.item} viewport={CONTACT_VIEWPORT} href={contact.linkedin} target="_blank" rel="noreferrer" className={footerLink}>
+            <motion.a variants={reduce ? still : stage.item} viewport={CONTACT_VIEWPORT} href={contact.linkedin} target="_blank" rel="noopener noreferrer" className={footerLink}>
               LinkedIn <ArrowUpRight className="h-3.5 w-3.5" />
             </motion.a>
             <motion.a variants={reduce ? still : stage.item} viewport={CONTACT_VIEWPORT} href={contact.cv} target="_blank" rel="noreferrer" className={footerLink}>
