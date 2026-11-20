@@ -1,15 +1,16 @@
 import { useEffect, useRef, useState } from "react";
-import { motion, useMotionValueEvent, useScroll, useTransform, type MotionValue } from "framer-motion";
-import { ArrowUpRight, Play } from "lucide-react";
+import { motion, useInView, useMotionValueEvent, useScroll, useTransform, type MotionValue } from "framer-motion";
+import { ArrowUpRight } from "lucide-react";
 import { stackedProjects, type VisualProject } from "@/content/portfolio";
 import { Button } from "@/components/ui/button";
 import { ProjectView } from "./ProjectView";
 import { activeDeckIndex, deckWindow } from "./deck";
 import { cn } from "@/lib/utils";
+import { previewVideoUrl, shouldPlayPreview } from "./preview-video";
 
-function FlashCard({ project, index, progress, active, reduced, onOpen }: {
+function FlashCard({ project, index, progress, active, reduced, playbackEnabled, onOpen }: {
   project: VisualProject; index: number; progress: MotionValue<number>; active: boolean;
-  reduced: boolean; onOpen: (project: VisualProject, trigger: HTMLButtonElement) => void;
+  reduced: boolean; playbackEnabled: boolean; onOpen: (project: VisualProject, trigger: HTMLButtonElement) => void;
 }) {
   const count = stackedProjects.length;
   const window = deckWindow(index, count);
@@ -48,7 +49,14 @@ function FlashCard({ project, index, progress, active, reduced, onOpen }: {
           <span className={cn("work-flash-media", project.id === "renault" && "work-flash-renault")}>
             <span className="relative block min-h-0 min-w-0 overflow-hidden">
               <img src={project.preview} alt={project.alt} loading="eager" className="h-full w-full object-contain" />
-              {project.videoId && <span className="absolute left-1/2 top-1/2 flex h-10 w-10 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-background/80 text-foreground" aria-hidden="true"><Play className="h-4 w-4" /></span>}
+              {project.videoId && active && playbackEnabled && (
+                <span className="pointer-events-none absolute inset-0 flex items-center justify-center" aria-hidden="true">
+                  <iframe src={previewVideoUrl(project.videoId)} title={`${project.title} autoplay preview`}
+                    allow="autoplay; encrypted-media" referrerPolicy="strict-origin-when-cross-origin" tabIndex={-1}
+                    className="pointer-events-none aspect-video w-full max-h-full border-0" />
+                </span>
+              )}
+              <span className="pointer-events-auto absolute inset-0 cursor-none" aria-hidden="true" />
             </span>
             {project.id === "renault" && project.campaign && <img src={project.campaign.src} alt={project.campaign.caption} className="h-full min-h-0 w-full object-contain" />}
           </span>
@@ -63,10 +71,19 @@ function FlashCard({ project, index, progress, active, reduced, onOpen }: {
 
 export function SelectedWork() {
   const trackRef = useRef<HTMLElement | null>(null);
+  const stageRef = useRef<HTMLDivElement | null>(null);
+  const onScreen = useInView(stageRef, { amount: 0.25 });
   const triggerRef = useRef<HTMLButtonElement | null>(null);
   const [project, setProject] = useState<VisualProject | null>(null);
   const [active, setActive] = useState(0);
   const [reduced, setReduced] = useState(false);
+  const [pageVisible, setPageVisible] = useState(true);
+  useEffect(() => {
+    const update = () => setPageVisible(document.visibilityState === "visible");
+    update();
+    document.addEventListener("visibilitychange", update);
+    return () => document.removeEventListener("visibilitychange", update);
+  }, []);
   useEffect(() => {
     const preference = window.matchMedia("(prefers-reduced-motion: reduce)");
     const update = () => setReduced(preference.matches);
@@ -78,14 +95,16 @@ export function SelectedWork() {
   useMotionValueEvent(scrollYProgress, "change", (value) => setActive(activeDeckIndex(value, stackedProjects.length)));
   return (
     <section id="work" ref={trackRef} className="work-scroll-track relative z-10 border-t border-border bg-background" data-reduced={reduced}>
-      <div className="work-sticky-stage">
+      <div ref={stageRef} className="work-sticky-stage">
         <div className="work-stage-heading flex items-end justify-between gap-4">
           <h2 className="font-heavy text-3xl leading-none tracking-normal sm:text-4xl lg:text-5xl" data-cursor="text">Selected Work</h2>
           <span className="shrink-0 font-mono text-xs text-muted-foreground" aria-label="Current project" aria-live="polite">{String(active + 1).padStart(2, "0")} / 05</span>
         </div>
         <div className="work-deck-stage">
           {stackedProjects.map((item, index) => <FlashCard key={item.id} project={item} index={index} progress={scrollYProgress}
-            active={active === index} reduced={reduced} onOpen={(selected, trigger) => { triggerRef.current = trigger; setProject(selected); }} />)}
+            active={active === index} reduced={reduced}
+            playbackEnabled={shouldPlayPreview(true, onScreen && !reduced, project !== null, pageVisible)}
+            onOpen={(selected, trigger) => { triggerRef.current = trigger; setProject(selected); }} />)}
         </div>
         <motion.div style={{ scaleX: scrollYProgress }} className="work-deck-progress h-px origin-left bg-signature" aria-hidden="true" />
       </div>

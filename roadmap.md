@@ -14,3 +14,5 @@
 - [x] Build the five-project sticky deck in Renault, Nescafé, Women's Forum, Ketto, Nestlé Asia order.
 - [x] Connect uploaded films and all five detail panels, preserving deck position and cursor behavior.
 - [x] Verify stacking, reverse scrolling, details, and mobile layout.
+- [x] Autoplay only the active visible Renault/Nescafé preview and preserve click-to-open details.
+- [x] Verify preview switching, cursor, and playback shutdown on desktop and phone.
