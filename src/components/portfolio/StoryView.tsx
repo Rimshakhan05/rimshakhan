@@ -1,7 +1,6 @@
 import * as Dialog from "@radix-ui/react-dialog";
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
-import { ArrowLeft } from "lucide-react";
-import { Button } from "@/components/ui/button";
+import { motion, useReducedMotion } from "framer-motion";
+import { EditorialView } from "./EditorialView";
 import { beyondTheBrief, storyCopy } from "@/content/portfolio";
 import newspaper from "@/assets/japan_newspaper_feature.jpg.asset.json";
 import hulaHoop from "@/assets/hula_hoop_record_2012.png.asset.json";
@@ -16,24 +15,7 @@ export function StoryView({ story, onClose }: { story: StoryId | null; onClose: 
   const copy = japan ? storyCopy.japan : storyCopy.record;
   const paragraphs = japan ? beyondTheBrief.tableTennis : [beyondTheBrief.hulaHoop];
   return (
-    <Dialog.Root open={story !== null} onOpenChange={(open) => { if (!open) onClose(); }}>
-      <Dialog.Portal forceMount>
-        <AnimatePresence>
-          {story && (
-            <Dialog.Content forceMount asChild aria-describedby="story-paragraphs">
-              <motion.div
-                key={story}
-                initial={reduce ? false : { x: "100%" }}
-                animate={{ x: 0 }}
-                exit={{ x: reduce ? 0 : "100%", opacity: reduce ? 0 : 1 }}
-                transition={{ duration: reduce ? 0 : 0.7, ease: EASE_EXPO }}
-                className="theme-light fixed inset-0 z-[80] overflow-y-auto bg-background px-6 pb-12 pt-6 text-foreground outline-none md:px-10 md:py-10"
-              >
-                <Dialog.Close asChild>
-                  <Button variant="ghost" className="mb-10 h-auto max-w-full justify-start whitespace-normal rounded-none px-0 py-3 text-left font-mono text-xs uppercase hover:bg-transparent hover:text-signature">
-                    <ArrowLeft />{storyCopy.back}
-                  </Button>
-                </Dialog.Close>
+    <EditorialView viewKey={story} onClose={onClose} back={storyCopy.back} describedBy="story-paragraphs">
                 <div className="grid min-w-0 items-start gap-10 lg:grid-cols-2 lg:gap-16">
                   <img
                     src={japan ? newspaper.url : hulaHoop.url}
@@ -55,11 +37,6 @@ export function StoryView({ story, onClose }: { story: StoryId | null; onClose: 
                     </div>
                   </motion.div>
                 </div>
-              </motion.div>
-            </Dialog.Content>
-          )}
-        </AnimatePresence>
-      </Dialog.Portal>
-    </Dialog.Root>
+    </EditorialView>
   );
 }

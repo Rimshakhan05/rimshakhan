@@ -8,3 +8,6 @@
 - [x] Stabilize the Profile-to-Work boundary and verify immediate, replaying Work entrances.
 - [x] Remove hero entry prompts while preserving continuous playback.
 - [x] Add immediate, replaying Work typography and mission cascades; verify desktop and phone.
+- [x] Present Nescafé, Renault, and Women's Forum as visual-first projects in that order.
+- [x] Open project details with the shared story curtain and accessible animated return.
+- [x] Preserve the final two experience rows; verify media, details, and return on desktop/mobile.

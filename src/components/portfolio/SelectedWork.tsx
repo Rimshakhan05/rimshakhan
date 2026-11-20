@@ -1,101 +1,33 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { motion } from "framer-motion";
-import { Plus } from "lucide-react";
-import { featuredRole, workIndex, popBg } from "@/content/portfolio";
-import renaultCampaign from "@/assets/renault_twingo_coty_campaign.png.asset.json";
+import { Plus, Play, ArrowUpRight } from "lucide-react";
+import { visualProjects, workIndex, popBg, type VisualProject } from "@/content/portfolio";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 import { EditorialFrame } from "./EditorialFrame";
+import { ProjectView } from "./ProjectView";
 import { WORK_VIEWPORT, WORK_TEXT_VIEWPORT, workEntrance, workTypography } from "./motion";
 
-function Featured() {
-  const f = featuredRole;
+function VisualCard({ project, index, onOpen }: { project: VisualProject; index: number; onOpen: (project: VisualProject, trigger: HTMLButtonElement) => void }) {
   return (
-    <article
-      data-cursor="default"
-      className="group border border-border bg-card"
-    >
-      <div className="grid md:grid-cols-12">
-        <div className="relative flex flex-col justify-between gap-10 overflow-hidden border-b border-border p-6 md:col-span-7 md:border-b-0 md:border-r md:p-10">
-          <div className="flex flex-wrap items-center gap-3">
-            <span className="inline-flex items-center gap-2 rounded-full bg-foreground px-3 py-1 font-mono text-[0.68rem] uppercase tracking-[0.16em] text-background">
-              <span className="h-1.5 w-1.5 rounded-full bg-pop-red" /> {f.period}
-            </span>
-            <motion.span initial="hidden" whileInView="show" viewport={WORK_TEXT_VIEWPORT} variants={workTypography.headline} className="eyebrow">
-              {f.agency} · {f.location}
-            </motion.span>
-          </div>
-
-          <motion.div initial="hidden" whileInView="show" viewport={WORK_TEXT_VIEWPORT}>
-            <motion.h3 variants={workTypography.headline} className="display-xl">
-              {f.client}
-            </motion.h3>
-            <motion.p variants={workTypography.headline} className="mt-4 text-xl text-foreground md:text-2xl">{f.role}</motion.p>
-            <motion.span variants={workTypography.rule} aria-hidden="true" className="mt-5 block h-px w-full origin-left bg-border" />
-            <motion.p variants={workTypography.bullet} className="mt-4 max-w-lg leading-relaxed text-muted-foreground">{f.overview}</motion.p>
-          </motion.div>
-
-          <div className="grid grid-cols-2 gap-px bg-border">
-            {f.stats.map((s) => (
-              <div key={s.label} className="bg-card p-4 md:p-5">
-                <div className="flex items-center gap-2">
-                  <span
-                    className={cn(
-                      "h-2.5 w-2.5 rounded-full transition-transform duration-500 group-hover:scale-150",
-                      popBg[s.pop],
-                    )}
-                  />
-                  <span className="font-heavy text-3xl md:text-4xl">{s.value}</span>
-                </div>
-                <p className="mt-2 text-sm text-muted-foreground">{s.label}</p>
-              </div>
-            ))}
-          </div>
-
-          {/* decorative motif */}
-          <div className="pointer-events-none absolute -right-16 -top-16 h-56 w-56 rounded-full bg-pop-yellow opacity-0 blur-0 transition-all duration-1000 ease-expo group-hover:opacity-100 md:h-72 md:w-72" />
-        </div>
-
-        <div className="flex flex-col md:col-span-5">
-          <figure
-            data-cursor="default"
-            className="px-6 pt-6 md:px-10 md:pt-10"
-          >
-            <EditorialFrame index={f.figure.index} meta={f.figure.meta}>
-              <img
-                src={renaultCampaign.url}
-                alt="Renault Twingo — Car of the Year 2027 finalist campaign visual"
-                loading="lazy"
-                // Full poster, uncropped: natural 3:4 ratio, no zoom inside the frame.
-                className="block h-auto w-full object-contain"
-              />
-            </EditorialFrame>
-            <figcaption className="mt-3 font-mono text-[0.62rem] uppercase tracking-[0.16em] text-muted-foreground">
-              {f.figure.caption}
-            </figcaption>
-          </figure>
-          <div className="p-6 md:p-10">
-            <p className="eyebrow mb-6">Key missions</p>
-            <motion.ol initial="hidden" whileInView="show" viewport={WORK_TEXT_VIEWPORT} variants={workTypography.bullets} className="space-y-5">
-              {f.missions.map((m, i) => (
-                <motion.li
-                  variants={workTypography.bullet}
-                  key={i}
-                  className="grid grid-cols-[2.25rem_1fr] gap-2 border-b border-hairline pb-5 last:border-0"
-                >
-                  <span className="font-mono text-xs text-muted-foreground">
-                    {String(i + 1).padStart(2, "0")}
-                  </span>
-                  <span className="text-sm leading-relaxed text-foreground/90 md:text-[0.95rem]">
-                    <strong className="font-semibold text-foreground">{m.title}:</strong> {m.text}
-                  </span>
-                </motion.li>
-              ))}
-            </motion.ol>
-          </div>
-        </div>
-      </div>
-    </article>
+    <motion.article initial="hidden" whileInView="show" viewport={WORK_TEXT_VIEWPORT} variants={workEntrance.card} className={cn("min-w-0", index === 0 && "md:col-span-2")}>
+      <Button variant="ghost" type="button" onClick={(event) => onOpen(project, event.currentTarget)}
+        aria-label={`View ${project.title} project`} aria-haspopup="dialog"
+        data-cursor="card" data-cursor-color="red" data-cursor-label="VIEW PROJECT"
+        className="group block h-auto w-full whitespace-normal rounded-none p-0 text-left hover:bg-transparent hover:text-foreground">
+        <span className="relative block aspect-video overflow-hidden bg-card">
+          <img src={project.preview} alt={project.alt} loading="lazy" className="h-full w-full object-cover object-[50%_35%] transition-transform duration-700 ease-expo group-hover:scale-[1.02]" />
+          {project.videoId && <span aria-hidden="true" className="absolute bottom-5 left-5 flex h-12 w-12 items-center justify-center rounded-full bg-background/80 text-foreground"><Play className="h-5 w-5" /></span>}
+        </span>
+        <span className="flex min-w-0 items-start justify-between gap-4 py-5">
+          <span className="min-w-0">
+            <motion.span variants={workTypography.headline} className="block font-heavy text-3xl leading-tight md:text-4xl">{project.title}</motion.span>
+            <span className="mt-2 block font-mono text-xs uppercase text-muted-foreground">{project.client}</span>
+          </span>
+          <ArrowUpRight aria-hidden="true" className="mt-2 shrink-0 text-muted-foreground transition-transform group-hover:-translate-y-1 group-hover:translate-x-1" />
+        </span>
+      </Button>
+    </motion.article>
   );
 }
 
@@ -213,6 +145,8 @@ function IndexRow({ item, index }: { item: (typeof workIndex)[number]; index: nu
 }
 
 export function SelectedWork() {
+  const [project, setProject] = useState<VisualProject | null>(null);
+  const triggerRef = useRef<HTMLButtonElement | null>(null);
   return (
     // Stationary section shell keeps the Profile boundary and scroll measurements stable.
     <motion.section
@@ -250,9 +184,14 @@ export function SelectedWork() {
           </p>
         </motion.div>
 
-        <motion.div variants={workEntrance.card}>
-          <Featured />
-        </motion.div>
+        <div className="grid gap-x-8 gap-y-10 md:grid-cols-2 md:gap-y-14">
+          {visualProjects.map((item, index) => (
+            <VisualCard key={item.id} project={item} index={index} onOpen={(selected, trigger) => {
+              triggerRef.current = trigger;
+              setProject(selected);
+            }} />
+          ))}
+        </div>
 
         <motion.div
           variants={workEntrance.list}
@@ -272,12 +211,13 @@ export function SelectedWork() {
             <span />
           </motion.div>
           <ul>
-            {workIndex.map((item, i) => (
+            {workIndex.map((item, i) => !item.media && (
               <IndexRow key={item.client} item={item} index={i} />
             ))}
           </ul>
         </motion.div>
       </div>
+      <ProjectView project={project} onClose={() => setProject(null)} onReturnFocus={() => triggerRef.current?.focus({ preventScroll: true })} />
     </motion.section>
   );
 }

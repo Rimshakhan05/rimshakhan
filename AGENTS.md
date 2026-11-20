@@ -36,4 +36,5 @@ use the editor.
 - Scroll reveals use framer-motion variants from `src/components/portfolio/motion.ts`, one transition style per section; put `whileInView` on an unclipped wrapper when the animated element uses clip-path — a fully clipped element never reports as in view.
 - Profile and Work section shells stay stationary in normal flow with separate stacking layers; animate only interior content with no perspective or polygon shutter at their shared boundary to avoid observer jitter.
 - Work typography uses shared variants with independent 5%-visibility observers on text blocks and expanded bullet lists — ensures immediate bidirectional replay even inside tall projects.
-- Story views use a controlled Radix dialog with an AnimatePresence curtain in `StoryView.tsx`; this keeps scroll locking, keyboard dismissal and focus trapping alongside the editorial transition.
+- Story and project views share the controlled Radix dialog and AnimatePresence curtain in `EditorialView.tsx` — keeps their transitions identical, with scroll locking, keyboard dismissal and focus trapping.
+- Visual project previews use locally hosted YouTube thumbnails; interactive players mount only inside project dialogs — avoids iframe click trapping and background playback.

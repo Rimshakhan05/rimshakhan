@@ -1,6 +1,9 @@
 import nescafeCampaign from "@/assets/nescafe_gold_campaign.png.asset.json";
 import womensForumPhoto from "@/assets/womens_forum_global_meeting.png.asset.json";
 import cvFile from "@/assets/Rimsha_Khan_CV.pdf.asset.json";
+import nescafeVideo from "@/assets/nescafe_video.jpg.asset.json";
+import renaultVideo from "@/assets/renault_video.jpg.asset.json";
+import renaultCampaign from "@/assets/renault_twingo_coty_campaign.png.asset.json";
 
 export const contact = {
   email: "rimsha05khan@gmail.com",
@@ -155,6 +158,49 @@ export const workIndex: {
     ],
   },
 ];
+
+export type VisualProject = {
+  id: string;
+  title: string;
+  client: string;
+  org: string;
+  role: string;
+  period: string;
+  place: string;
+  preview: string;
+  alt: string;
+  videoId?: string;
+  overview?: string;
+  missions: { title?: string; text: string }[];
+  campaign?: { src: string; caption: string };
+};
+
+const nestleEurope = workIndex.find((item) => item.client === "Nestlé Europe & Global Zones");
+const womensForum = workIndex.find((item) => item.client === "Women's Forum");
+export const visualProjects: VisualProject[] = [
+  ...(nestleEurope ? [{
+    id: "nescafe", title: "Nescafé Gold", client: nestleEurope.client,
+    org: nestleEurope.org, role: nestleEurope.role, period: nestleEurope.period, place: nestleEurope.place,
+    preview: nescafeVideo.url, alt: "Nescafé Gold campaign video", videoId: "qClSSSAgbNM",
+    missions: nestleEurope.points.map((text) => ({ text })),
+    campaign: { src: nescafeCampaign.url, caption: "Nescafé Gold — European campaign" },
+  }] : []),
+  {
+    id: "renault", title: featuredRole.client, client: featuredRole.agency,
+    org: featuredRole.agency, role: featuredRole.role, period: featuredRole.period, place: featuredRole.location,
+    preview: renaultVideo.url, alt: "Renault campaign video", videoId: "HCYpmvGe4PU",
+    overview: featuredRole.overview, missions: featuredRole.missions,
+    campaign: { src: renaultCampaign.url, caption: featuredRole.figure.caption },
+  },
+  ...(womensForum ? [{
+    id: "womens-forum", title: womensForum.client, client: "Global Meeting 2025",
+    org: womensForum.org, role: womensForum.role, period: womensForum.period, place: womensForum.place,
+    preview: womensForumPhoto.url, alt: womensForum.media?.alt ?? womensForum.client,
+    missions: womensForum.points.map((text) => ({ text })),
+  }] : []),
+];
+
+export const projectCopy = { back: "Back to Selected Work", missions: "Key missions", watch: "Watch on YouTube" };
 
 export const education = [
   {
