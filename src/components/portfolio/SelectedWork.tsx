@@ -6,12 +6,19 @@ import { Button } from "@/components/ui/button";
 import { ProjectView } from "./ProjectView";
 import { activeDeckIndex, deckWindow } from "./deck";
 import { cn } from "@/lib/utils";
-import { previewVideoUrl, shouldPlayPreview } from "./preview-video";
+import { controlPreview, shouldPlayPreview } from "./preview-video";
 
 function FlashCard({ project, index, progress, active, reduced, playbackEnabled, onOpen }: {
   project: VisualProject; index: number; progress: MotionValue<number>; active: boolean;
   reduced: boolean; playbackEnabled: boolean; onOpen: (project: VisualProject, trigger: HTMLButtonElement) => void;
 }) {
+  const videoRef = useRef<HTMLVideoElement | null>(null);
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!video) return;
+    controlPreview(video, active && playbackEnabled);
+    return () => video.pause();
+  }, [active, playbackEnabled, project.videoSrc]);
   const count = stackedProjects.length;
   const window = deckWindow(index, count);
   // The first card is already seated as the stage enters the viewport.
@@ -48,14 +55,10 @@ function FlashCard({ project, index, progress, active, reduced, playbackEnabled,
         ) : (
           <span className="work-flash-media">
             <span className="relative block min-h-0 min-w-0 overflow-hidden">
-              <img src={project.preview} alt={project.alt} loading="eager" className="h-full w-full object-contain" />
-              {project.videoId && active && playbackEnabled && (
-                <span className="pointer-events-none absolute inset-0 flex items-center justify-center" aria-hidden="true">
-                  <iframe src={previewVideoUrl(project.videoId)} title={`${project.title} autoplay preview`}
-                    allow="autoplay; encrypted-media" referrerPolicy="strict-origin-when-cross-origin" tabIndex={-1}
-                    className="pointer-events-none aspect-video w-full max-h-full border-0" />
-                </span>
-              )}
+              {project.videoSrc ? (
+                <video ref={videoRef} src={project.videoSrc} poster={project.preview} muted loop playsInline preload="auto" controls={false}
+                  aria-hidden="true" tabIndex={-1} className="pointer-events-none h-full w-full border-0 object-cover" />
+              ) : <img src={project.preview} alt={project.alt} loading="eager" className="h-full w-full object-contain" />}
               <span className="pointer-events-auto absolute inset-0 cursor-none" aria-hidden="true" />
             </span>
           </span>

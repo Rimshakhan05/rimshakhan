@@ -4,6 +4,7 @@ import cvFile from "@/assets/Rimsha_Khan_CV.pdf.asset.json";
 import nescafeVideo from "@/assets/nescafe_video.jpg.asset.json";
 import renaultVideo from "@/assets/renault_video.jpg.asset.json";
 import nescafeFilm from "@/assets/nescafe_gold_campaign.mp4.asset.json";
+import renaultFilm from "@/assets/renault_twingo_campaign.mp4.asset.json";
 
 export const contact = {
   email: "rimsha05khan@gmail.com",
@@ -189,7 +190,7 @@ export const visualProjects: VisualProject[] = [
   {
     id: "renault", title: featuredRole.client, client: featuredRole.agency,
     org: featuredRole.agency, role: featuredRole.role, period: featuredRole.period, place: featuredRole.location,
-    preview: renaultVideo.url, alt: "Renault campaign video", videoId: "HCYpmvGe4PU",
+    preview: renaultVideo.url, alt: "Renault campaign video", videoId: "HCYpmvGe4PU", videoSrc: renaultFilm.url,
     overview: featuredRole.overview, missions: featuredRole.missions,
   },
   ...(womensForum ? [{

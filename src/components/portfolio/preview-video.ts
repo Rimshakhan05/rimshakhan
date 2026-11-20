@@ -2,6 +2,13 @@ export function shouldPlayPreview(active: boolean, onScreen: boolean, detailsOpe
   return active && onScreen && !detailsOpen && pageVisible;
 }
 
-export function previewVideoUrl(videoId: string) {
-  return `https://www.youtube.com/embed/${videoId}?autoplay=1&mute=1&loop=1&playlist=${videoId}&controls=0&modestbranding=1&rel=0&playsinline=1`;
+export function controlPreview(video: Pick<HTMLVideoElement, "pause" | "play" | "currentTime" | "muted">, enabled: boolean) {
+  if (!enabled) {
+    video.pause();
+    return;
+  }
+  video.muted = true;
+  video.currentTime = 0;
+  // Autoplay may be refused by power-saving policies; leave the poster visible.
+  void video.play().catch(() => {});
 }
