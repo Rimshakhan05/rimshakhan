@@ -4,6 +4,8 @@ import cvFile from "@/assets/Rimsha_Khan_CV.pdf.asset.json";
 import nescafeVideo from "@/assets/nescafe_video.jpg.asset.json";
 import renaultVideo from "@/assets/renault_video.jpg.asset.json";
 import renaultCampaign from "@/assets/renault_twingo_coty_campaign.png.asset.json";
+import nescafeFilm from "@/assets/nescafe_gold_campaign.mp4.asset.json";
+import renaultFilm from "@/assets/renault_twingo_campaign.mp4.asset.json";
 
 export const contact = {
   email: "rimsha05khan@gmail.com",
@@ -170,6 +172,8 @@ export type VisualProject = {
   preview: string;
   alt: string;
   videoId?: string;
+  videoSrc?: string;
+  editorial?: boolean;
   overview?: string;
   missions: { title?: string; text: string }[];
   campaign?: { src: string; caption: string };
@@ -181,14 +185,14 @@ export const visualProjects: VisualProject[] = [
   ...(nestleEurope ? [{
     id: "nescafe", title: "Nescafé Gold", client: nestleEurope.client,
     org: nestleEurope.org, role: nestleEurope.role, period: nestleEurope.period, place: nestleEurope.place,
-    preview: nescafeVideo.url, alt: "Nescafé Gold campaign video", videoId: "qClSSSAgbNM",
+    preview: nescafeVideo.url, alt: "Nescafé Gold campaign video", videoId: "qClSSSAgbNM", videoSrc: nescafeFilm.url,
     missions: nestleEurope.points.map((text) => ({ text })),
     campaign: { src: nescafeCampaign.url, caption: "Nescafé Gold — European campaign" },
   }] : []),
   {
     id: "renault", title: featuredRole.client, client: featuredRole.agency,
     org: featuredRole.agency, role: featuredRole.role, period: featuredRole.period, place: featuredRole.location,
-    preview: renaultVideo.url, alt: "Renault campaign video", videoId: "HCYpmvGe4PU",
+    preview: renaultVideo.url, alt: "Renault campaign video", videoId: "HCYpmvGe4PU", videoSrc: renaultFilm.url,
     overview: featuredRole.overview, missions: featuredRole.missions,
     campaign: { src: renaultCampaign.url, caption: featuredRole.figure.caption },
   },
@@ -198,6 +202,23 @@ export const visualProjects: VisualProject[] = [
     preview: womensForumPhoto.url, alt: womensForum.media?.alt ?? womensForum.client,
     missions: womensForum.points.map((text) => ({ text })),
   }] : []),
+];
+
+/** One canonical sequence for the scroll deck and its detail panels. */
+export const stackedProjects: VisualProject[] = [
+  ...["renault", "nescafe", "womens-forum"].flatMap((id) => {
+    const project = visualProjects.find((item) => item.id === id);
+    return project ? [project] : [];
+  }),
+  ...["Ketto", "Nestlé Asia"].flatMap((client) => {
+    const item = workIndex.find((entry) => entry.client === client);
+    return item ? [{
+      id: client === "Ketto" ? "ketto" : "nestle-asia",
+      title: item.client, client: item.client, org: item.org, role: item.role,
+      period: item.period, place: item.place, preview: "", alt: "", editorial: true,
+      missions: item.points.map((text) => ({ text })),
+    }] : [];
+  }),
 ];
 
 export const projectCopy = { back: "Back to Selected Work", missions: "Key missions", watch: "Watch on YouTube" };

@@ -11,3 +11,6 @@
 - [x] Present Nescafé, Renault, and Women's Forum as visual-first projects in that order.
 - [x] Open project details with the shared story curtain and accessible animated return.
 - [x] Preserve the final two experience rows; verify media, details, and return on desktop/mobile.
+- [x] Build the five-project sticky deck in Renault, Nescafé, Women's Forum, Ketto, Nestlé Asia order.
+- [x] Connect uploaded films and all five detail panels, preserving deck position and cursor behavior.
+- [x] Verify stacking, reverse scrolling, details, and mobile layout.

@@ -14,9 +14,16 @@ export function ProjectView({ project, onClose, onReturnFocus }: {
   return (
     <EditorialView viewKey={project?.id ?? null} onClose={onClose} onReturnFocus={onReturnFocus} back={projectCopy.back} describedBy="project-role">
       {project && (
-        <div className="grid min-w-0 items-start gap-10 lg:grid-cols-2 lg:gap-16">
-          <div className="min-w-0 space-y-8">
-            {project.videoId ? (
+        <div className={project.editorial ? "mx-auto max-w-4xl" : "grid min-w-0 items-start gap-10 lg:grid-cols-2 lg:gap-16"}>
+          {!project.editorial && <div className="min-w-0 space-y-8">
+            {project.videoSrc ? (
+              <div className="space-y-3" data-cursor="default">
+                <video src={project.videoSrc} poster={project.preview} controls playsInline preload="metadata" aria-label={`${project.title} campaign video`} className="aspect-video w-full object-contain" />
+                {project.videoId && <Button asChild variant="link" className="h-auto whitespace-normal px-0 text-xs text-muted-foreground">
+                  <a href={`https://www.youtube.com/watch?v=${project.videoId}`} target="_blank" rel="noopener noreferrer"><ExternalLink />{projectCopy.watch}</a>
+                </Button>}
+              </div>
+            ) : project.videoId ? (
               <div className="space-y-3" data-cursor="default">
                 <iframe
                   src={`https://www.youtube.com/embed/${project.videoId}?rel=0&playsinline=1`}
@@ -39,7 +46,7 @@ export function ProjectView({ project, onClose, onReturnFocus }: {
                 <figcaption className="mt-3 font-mono text-xs uppercase text-muted-foreground">{project.campaign.caption}</figcaption>
               </figure>
             )}
-          </div>
+          </div>}
           <motion.div initial="hidden" animate="show" className="min-w-0">
             <motion.p variants={workTypography.headline} className="eyebrow mb-6">{project.org} · {project.place}</motion.p>
             <Dialog.Title asChild>

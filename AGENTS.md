@@ -35,6 +35,6 @@ use the editor.
 - Cursor modes are opt-in via `data-cursor="default|text|card"` (+ `data-cursor-color`, `data-cursor-label`) on elements; explicit default overrides a parent's hover mode — add attributes rather than editing the cursor.
 - Scroll reveals use framer-motion variants from `src/components/portfolio/motion.ts`, one transition style per section; put `whileInView` on an unclipped wrapper when the animated element uses clip-path — a fully clipped element never reports as in view.
 - Profile and Work section shells stay stationary in normal flow with separate stacking layers; animate only interior content with no perspective or polygon shutter at their shared boundary to avoid observer jitter.
-- Work typography uses shared variants with independent 5%-visibility observers on text blocks and expanded bullet lists — ensures immediate bidirectional replay even inside tall projects.
+- Selected Work uses the canonical `stackedProjects` sequence and a sticky viewport driven directly by `useScroll`/`useTransform`; only the active card is interactive, and reduced motion becomes a normal-flow list — keeps reverse scrolling deterministic and keyboard focus out of hidden cards.
 - Story and project views share the controlled Radix dialog and AnimatePresence curtain in `EditorialView.tsx` — keeps their transitions identical, with scroll locking, keyboard dismissal and focus trapping.
-- Visual project previews use locally hosted YouTube thumbnails; interactive players mount only inside project dialogs — avoids iframe click trapping and background playback.
+- Campaign previews use hosted stills, and uploaded native campaign players mount only inside project dialogs with YouTube fallback links — avoids click trapping and background playback.

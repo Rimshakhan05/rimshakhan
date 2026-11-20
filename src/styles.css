@@ -388,6 +388,37 @@
 }
 
 /* ---------- Misc motion ---------- */
+/* Full-stage deck: the track owns scroll distance; only interior cards transform. */
+.work-scroll-track { height: 600svh; }
+.work-sticky-stage {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  padding: 5rem 1.5rem 1.25rem;
+  gap: 1.25rem;
+}
+.work-stage-heading { flex: 0 0 auto; }
+.work-deck-stage { position: relative; flex: 1; min-height: 0; overflow: hidden; }
+.work-flash-card { position: absolute; inset: 0; transform-origin: center top; will-change: transform, opacity; }
+.work-flash-media { display: grid; flex: 1; min-height: 0; overflow: hidden; }
+.work-flash-renault { grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); gap: 1rem; }
+.work-editorial-body { display: block; margin-block: auto; padding-block: 1rem; }
+.work-deck-progress { flex-shrink: 0; }
+@media (min-width: 768px) {
+  .work-sticky-stage { padding: 5.5rem 2.5rem 1.5rem; gap: 1.5rem; }
+}
+@media (max-width: 639px) {
+  .work-flash-renault { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) minmax(0, 1fr); gap: 0.75rem; }
+}
+/* Reduced motion keeps all five projects accessible without a long pinned sequence. */
+.work-scroll-track[data-reduced="true"] { height: auto; }
+.work-scroll-track[data-reduced="true"] .work-sticky-stage { position: relative; height: auto; overflow: visible; }
+.work-scroll-track[data-reduced="true"] .work-deck-stage { display: grid; gap: 3rem; overflow: visible; }
+.work-scroll-track[data-reduced="true"] .work-flash-card { position: relative; height: 75svh; will-change: auto; }
+
 @keyframes scroll-cue {
   0% { transform: scaleY(0); transform-origin: top; }
   45% { transform: scaleY(1); transform-origin: top; }
