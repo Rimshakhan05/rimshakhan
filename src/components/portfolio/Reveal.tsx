@@ -16,10 +16,7 @@ function useInView<T extends Element>(threshold = 0.15) {
     if (!el) return;
     const io = new IntersectionObserver(
       ([entry]) => {
-        if (entry?.isIntersecting) {
-          setVisible(true);
-          io.disconnect();
-        }
+        setVisible(Boolean(entry?.isIntersecting && entry.intersectionRatio >= threshold));
       },
       { threshold, rootMargin: "0px 0px -8% 0px" },
     );

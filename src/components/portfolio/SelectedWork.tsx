@@ -12,8 +12,7 @@ function Featured() {
   const f = featuredRole;
   return (
     <article
-      data-cursor="card"
-      data-cursor-color={f.pop}
+      data-cursor="default"
       className="group border border-border bg-card"
     >
       <div className="grid md:grid-cols-12">
@@ -58,9 +57,7 @@ function Featured() {
 
         <div className="flex flex-col md:col-span-5">
           <figure
-            data-cursor="card"
-            data-cursor-color="red"
-            data-cursor-label="CAR OF THE YEAR 2027"
+            data-cursor="default"
             className="px-6 pt-6 md:px-10 md:pt-10"
           >
             <EditorialFrame index={f.figure.index} meta={f.figure.meta}>
@@ -108,7 +105,7 @@ function ProjectMedia({ media, pop }: { media: Media; pop: (typeof workIndex)[nu
     <figure
       data-cursor="card"
       data-cursor-color={pop}
-      data-cursor-label={media.label}
+      data-cursor-label="VIEW PROJECT"
       className={cn("w-full", portrait && "max-w-sm md:justify-self-start")}
     >
       <EditorialFrame index={media.fig} meta={media.label}>

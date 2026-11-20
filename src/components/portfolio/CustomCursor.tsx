@@ -25,8 +25,8 @@ const SIZES: Record<Mode, { w: number; h: number }> = {
   text: { w: 140, h: 140 },
   card: { w: 148, h: 40 },
 };
-/** Pill padding: 16px either side of the measured label (px-4), min width keeps short labels round-ish. */
-const PILL_PAD_X = 32;
+/** The measured label includes its px-4 padding; reserve a small rounding margin. */
+const PILL_PAD_X = 0;
 const PILL_MIN_W = 96;
 
 const POPS: Pop[] = ["pink", "yellow", "red"];
@@ -81,6 +81,7 @@ function CursorLayer() {
       lastEl.current = el;
       if (!el) return setMode("default");
       const kind = el.getAttribute("data-cursor");
+      if (kind === "default") return setMode("default");
       if (kind === "text") return setMode("text");
       if (kind === "card") {
         const c = el.getAttribute("data-cursor-color") as Pop | null;
@@ -175,7 +176,7 @@ function Ring({
   useLayoutEffect(() => {
     if (labelRef.current) setLabelW(labelRef.current.offsetWidth);
   }, [label]);
-  const box = mode === "card" ? { w: Math.max(PILL_MIN_W, labelW + PILL_PAD_X), h: size.h } : size;
+  const box = mode === "card" ? { w: Math.max(PILL_MIN_W, labelW + PILL_PAD_X + 2), h: size.h } : size;
   return (
     <motion.div
       aria-hidden="true"
@@ -206,7 +207,7 @@ function Ring({
     >
       <motion.span
         ref={labelRef}
-        className="inline-flex shrink-0 items-center justify-center whitespace-nowrap font-mono text-[0.68rem] font-medium leading-none tracking-[0.18em] pl-[0.18em]"
+        className="inline-flex w-auto min-w-fit shrink-0 items-center justify-center whitespace-nowrap px-4 py-1.5 font-mono text-[0.68rem] font-medium leading-none"
         initial={false}
         animate={{ opacity: mode === "card" ? 1 : 0, y: mode === "card" ? 0 : 6 }}
         transition={{ duration: 0.25, delay: mode === "card" ? 0.08 : 0 }}

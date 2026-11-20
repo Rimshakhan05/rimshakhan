@@ -381,7 +381,7 @@
 }
 .intro-progress {
   transform: scaleX(0);
-  animation: intro-progress 6.72s linear forwards;
+  animation: intro-progress var(--hero-cycle) linear infinite;
 }
 .intro-progress[data-paused="true"] {
   animation-play-state: paused;
@@ -454,4 +454,9 @@
 }
 .cursor-ring-card {
   box-shadow: 0 12px 40px -8px oklch(0 0 0 / 60%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .intro-progress { animation: none; transform: scaleX(1); }
+  html { scroll-behavior: auto; }
 }

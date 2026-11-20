@@ -29,7 +29,7 @@ export const Route = createFileRoute("/")({
 function Index() {
   return (
     <MotionConfig reducedMotion="user">
-      <main className="bg-background text-foreground">
+      <main className="overflow-x-clip bg-background text-foreground">
         <SiteNav />
         <Hero />
         <Profile />

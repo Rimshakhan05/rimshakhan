@@ -10,6 +10,7 @@ import {
 import { ArrowUp, ArrowUpRight, Check, Copy } from "lucide-react";
 import { contact, popText, type Pop } from "@/content/portfolio";
 import { cn } from "@/lib/utils";
+import { Button } from "@/components/ui/button";
 import { Shape, type ShapeKind } from "./GeoShape";
 import { SECTION_VIEWPORT, stage } from "./motion";
 
@@ -55,10 +56,10 @@ function KineticLine({ text, pop }: { text: string; pop: Pop }) {
         onPointerLeave={reset}
         data-cursor="text"
         style={{ x, y, rotateX, rotateY, transformPerspective: 800 }}
-        initial={{ letterSpacing: "-0.035em" }}
-        whileHover={{ letterSpacing: reduce ? "-0.035em" : "0.01em" }}
+        initial={{ letterSpacing: 0 }}
+        whileHover={{ scale: reduce ? 1 : 1.015 }}
         transition={{ type: "spring", stiffness: 200, damping: 18 }}
-        className="block font-heavy text-[clamp(2.6rem,6.4vw,7.75rem)] uppercase leading-[0.92] text-foreground"
+        className="block font-heavy text-[2.6rem] sm:text-6xl lg:text-7xl xl:text-8xl uppercase leading-[0.92] text-foreground"
       >
         {text}
         <span className={popText[pop]}>.</span>
@@ -79,7 +80,7 @@ function CopyEmail() {
     }
   };
   return (
-    <button
+    <Button variant="ghost"
       type="button"
       onClick={copy}
       aria-label={copied ? "Email copied" : "Copy email address"}
@@ -87,7 +88,7 @@ function CopyEmail() {
     >
       {copied ? <Check className="h-3 w-3" /> : <Copy className="h-3 w-3" />}
       {copied ? "Copied" : "Copy"}
-    </button>
+    </Button>
   );
 }
 
@@ -117,17 +118,6 @@ export function ContactFooter() {
         className="flex flex-col gap-4 border-b border-border pb-5 font-mono text-[0.68rem] uppercase tracking-[0.16em] md:flex-row md:items-center md:justify-between"
       >
         <span className="text-muted-foreground">05 — Contact</span>
-        <span className="flex flex-wrap items-center gap-x-4 gap-y-2 text-foreground">
-          <span className="flex items-center gap-2">
-            <span className="relative flex h-2 w-2">
-              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-pop-green opacity-70" />
-              <span className="relative inline-flex h-2 w-2 rounded-full bg-pop-green" />
-            </span>
-            {contact.status.based}
-          </span>
-          <span className="h-3 w-px bg-border" aria-hidden="true" />
-          <span>{contact.status.open}</span>
-        </span>
         <span className="flex items-center gap-1.5" aria-hidden="true">
           {MOTIF.map((m, i) => (
             <span
@@ -199,14 +189,14 @@ export function ContactFooter() {
             © {new Date().getFullYear()} Rimsha Khan
           </span>
         </div>
-        <button
+        <Button variant="ghost"
           type="button"
           onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
           className={cn(footerLink, "group self-start sm:self-auto")}
         >
           Back to the top
           <ArrowUp className="h-3.5 w-3.5 transition-transform duration-500 group-hover:-translate-y-0.5" />
-        </button>
+        </Button>
       </motion.div>
     </motion.footer>
   );

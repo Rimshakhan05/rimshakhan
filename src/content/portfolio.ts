@@ -7,10 +7,6 @@ export const contact = {
   linkedin: "https://www.linkedin.com/in/rimsha-khan-/",
   cv: cvFile.url,
   location: "Paris, France",
-  status: {
-    based: "Based in Paris, France",
-    open: "Open to opportunities (Sept 2026)",
-  },
   /** Oversized stacked statement; each line ends in a coloured full stop. */
   statement: [
     { text: "Say Bonjour", pop: "pink" },
@@ -227,9 +223,21 @@ export const beyondTheBrief = {
     hulaHoop: { index: "FIG 02 — 2012", meta: "India Book of Records" },
   },
   tableTennis: [
-    "I have pursued competitive table tennis for nine years, representing my school, city and country. Awarded a prestigious Japanese Government Scholarship, I spent a year in Japan studying, training and competing alongside elite players. My journey culminated in a bronze medal at a Japanese championship.",
+    "I have pursued competitive table tennis for nine years, representing my school, city, and country. Awarded a prestigious Japanese Government Scholarship, I spent a year in Japan studying, training, and competing alongside elite players. My journey culminated in a bronze medal at a Japanese championship.",
     "Beyond sport, this journey shaped the way I approach my professional life today, instilling in me the discipline, resilience, adaptability and cross-cultural mindset to thrive in international environments and perform under pressure.",
   ],
   hulaHoop:
     "Ten hours. One hula hoop. Countless moments of wanting to stop. Breaking an India Book of Records title in 2012 taught me an early lesson in endurance. Today, the same persistence helps me navigate long creative processes, complex campaigns, and ambitious goals.",
+};
+
+export const heroIntro = {
+  playing: "MOTION LOOP · SCROLL OR CLICK TO ENTER ↓",
+  paused: "MOTION PAUSED · SCROLL OR CLICK TO ENTER ↓",
+  enter: "Enter",
+};
+
+export const storyCopy = {
+  back: "Back to Beyond the Brief",
+  japan: { title: "Elite table tennis", stat: "1 YR", levels: "3 LEVELS", detail: "School, City, Country" },
+  record: { title: "India Book of Records · 2012", stat: "10h" },
 };

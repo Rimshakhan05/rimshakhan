@@ -16,7 +16,7 @@ export function Skills() {
       viewport={SECTION_VIEWPORT}
       className="border-t border-border"
     >
-      <motion.div variants={blind.section} className="bg-background py-24 md:py-36">
+      <motion.div variants={blind.section} style={{ transformPerspective: 1200, transformOrigin: "50% 0%" }} className="bg-background py-24 md:py-36">
         <motion.div variants={blind.block} {...inView} className="mb-14 px-6 md:mb-20 md:px-10">
           <motion.p variants={blind.pill} className="eyebrow mb-6">
             04 — Toolkit

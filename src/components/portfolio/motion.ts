@@ -1,9 +1,9 @@
 import type { Transition, Variants } from "framer-motion";
 
-/** Shared scroll-reveal settings: fire once, as soon as 15% of the block is on screen. */
-export const VIEWPORT = { once: true, amount: 0.15 } as const;
+/** Shared scroll-reveal settings: replay in both directions, as soon as 20% of the block is on screen. */
+export const VIEWPORT = { once: false, amount: 0.2 } as const;
 /** Tall full-section wrappers need a smaller threshold so they fire as soon as they enter. */
-export const SECTION_VIEWPORT = { once: true, amount: 0.02 } as const;
+export const SECTION_VIEWPORT = { once: false, amount: 0.02 } as const;
 
 export const EASE_EXPO = [0.16, 1, 0.3, 1] as const;
 const expo = (duration: number, delay = 0): Transition => ({ duration, delay, ease: EASE_EXPO });
@@ -19,7 +19,7 @@ const stagger = (each: number, delayChildren = 0): Variants => ({
 /** Hero → Profile: 3D perspective curtain lift that snaps flat; rows slice in from the left. */
 export const curtain = {
   section: {
-    hidden: { rotateX: 8, y: 100, scale: 0.95, opacity: 0 },
+    hidden: { rotateX: 8, y: 90, scale: 0.95, opacity: 0 },
     show: {
       rotateX: 0,
       y: 0,
@@ -83,8 +83,8 @@ export const iris = {
 /** Beyond the Brief → Skills: vertical blind drops top-down, then an elastic cascade. */
 export const blind = {
   section: {
-    hidden: { clipPath: "inset(0% 0% 100% 0%)", y: -40 },
-    show: { clipPath: "inset(0% 0% 0% 0%)", y: 0, transition: expo(1.1) },
+    hidden: { clipPath: "inset(0% 0% 100% 0%)", y: -40, rotateX: -8 },
+    show: { clipPath: "inset(0% 0% 0% 0%)", y: 0, rotateX: 0, transition: expo(1.1) },
   } satisfies Variants,
   block: {
     hidden: { y: -30, opacity: 0 },
@@ -103,7 +103,7 @@ export const blind = {
 /** Skills → Contact: heavy stage curtain pulling up from behind. */
 export const stage = {
   section: {
-    hidden: { y: 120, scale: 0.96, opacity: 0 },
+    hidden: { y: 110, scale: 0.96, opacity: 0 },
     show: {
       y: 0,
       scale: 1,
