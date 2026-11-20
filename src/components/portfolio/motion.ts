@@ -112,19 +112,37 @@ export const blind = {
   } satisfies Variants,
 };
 
-/** Skills → Contact: heavy stage curtain pulling up from behind. */
+export const CONTACT_VIEWPORT = { once: false, amount: 0.15 } as const;
+const contactEase: Transition = { duration: 0.7, ease: [0.22, 1, 0.36, 1] };
+
+/** Contact observers live on stationary wrappers; only their interior stage transforms. */
 export const stage = {
   section: {
-    hidden: { y: 110, scale: 0.96, opacity: 0 },
+    hidden: { y: 100, scale: 0.95, opacity: 0, transition: contactEase },
     show: {
       y: 0,
       scale: 1,
       opacity: 1,
-      transition: { ...expo(1.4), staggerChildren: 0.1, delayChildren: 0.35 },
+      transition: contactEase,
     },
   } satisfies Variants,
+  rule: {
+    hidden: { scaleX: 0, transition: contactEase },
+    show: { scaleX: 1, transition: contactEase },
+  } satisfies Variants,
+  bloom: stagger(0.08),
+  shape: {
+    hidden: { rotate: -45, scale: 0 },
+    show: { rotate: 0, scale: 1, transition: { type: "spring", stiffness: 160, damping: 14 } },
+  } satisfies Variants,
+  words: stagger(0.06),
+  word: {
+    hidden: { y: "115%", rotate: 3, opacity: 0, transition: { ...contactEase, duration: 0.4 } },
+    show: { y: "0%", rotate: 0, opacity: 1, transition: { ...contactEase, duration: 0.5 } },
+  } satisfies Variants,
+  cascade: stagger(0.08, 0.16),
   item: {
-    hidden: { y: 30, opacity: 0 },
-    show: { y: 0, opacity: 1, transition: expo(0.9) },
+    hidden: { y: 20, opacity: 0, transition: { ...contactEase, duration: 0.35 } },
+    show: { y: 0, opacity: 1, transition: { ...contactEase, duration: 0.45 } },
   } satisfies Variants,
 };

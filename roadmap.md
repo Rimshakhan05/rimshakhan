@@ -19,3 +19,5 @@
 - [x] Remove the Renault poster from both views; verify the sole YouTube visual, cursor, and return.
 - [x] Replace campaign embeds with native films; verify active-only playback, replay, details, cursor, and return.
 - [x] Show both Beyond the Brief stories fully inline with no modals, click-to-open views, or story state.
+- [x] Upgrade Contact with a reversible curtain, monochrome bloom, masked words, and footer cascade.
+- [x] Verify Contact replay, hover interactions, back-to-top, and desktop/mobile layouts.
