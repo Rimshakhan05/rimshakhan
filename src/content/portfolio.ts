@@ -12,7 +12,6 @@ export const contact = {
   location: "Paris, France",
   /** Oversized stacked statement; each line ends in a coloured full stop. */
   statement: [
-    { text: "Say Bonjour", pop: "pink" },
     { text: "Bring the brief", pop: "yellow" },
     { text: "I’ll bring the strategy", pop: "red" },
   ] as { text: string; pop: Pop }[],

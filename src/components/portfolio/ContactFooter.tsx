@@ -132,8 +132,8 @@ export function ContactFooter() {
       </motion.div>
 
       {/* Oversized statement */}
-      <motion.div variants={stage.item} className="pt-20 md:pt-32">
-        <motion.div ref={headline} style={{ scale, transformOrigin: "0% 50%" }}>
+      <motion.div variants={stage.item} className="pt-16 md:pt-24">
+        <motion.div ref={headline} style={{ scale, transformOrigin: "0% 50%" }} className="grid gap-3 md:gap-4">
           {contact.statement.map((l) => (
             <KineticLine key={l.text} text={l.text} pop={l.pop} />
           ))}
