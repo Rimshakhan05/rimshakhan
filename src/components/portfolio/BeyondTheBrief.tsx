@@ -98,7 +98,7 @@ export function BeyondTheBrief() {
     <section ref={ref} id="beyond" className="theme-light relative text-foreground">
       <motion.div
         style={reduce ? {} : { clipPath }}
-        className="bg-background px-6 py-24 md:px-10 md:py-36"
+        className="editorial-container bg-background px-5 py-24 sm:px-8 md:px-10 md:py-36"
       >
         <div className="mb-14 md:mb-20">
           <p className="eyebrow mb-6">

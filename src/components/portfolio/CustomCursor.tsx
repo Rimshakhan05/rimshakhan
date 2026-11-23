@@ -53,8 +53,46 @@ function useFinePointer() {
 
 export function CustomCursor() {
   const enabled = useFinePointer();
-  if (!enabled) return null;
-  return <CursorLayer />;
+  return <>{enabled && <CursorLayer />}<TouchIndicator /></>;
+}
+
+/** Passive touch listeners never capture gestures or prevent browser scrolling. */
+export function TouchIndicator() {
+  const x = useMotionValue(-100);
+  const y = useMotionValue(-100);
+  const [visible, setVisible] = useState(false);
+  useEffect(() => {
+    let release: ReturnType<typeof setTimeout> | undefined;
+    const move = (event: TouchEvent) => {
+      const touch = event.touches[0];
+      if (!touch) return;
+      clearTimeout(release);
+      x.set(touch.clientX);
+      y.set(touch.clientY);
+      setVisible(true);
+    };
+    const end = () => {
+      clearTimeout(release);
+      release = setTimeout(() => setVisible(false), 180);
+    };
+    window.addEventListener("touchstart", move, { passive: true });
+    window.addEventListener("touchmove", move, { passive: true });
+    window.addEventListener("touchend", end, { passive: true });
+    window.addEventListener("touchcancel", end, { passive: true });
+    return () => {
+      clearTimeout(release);
+      window.removeEventListener("touchstart", move);
+      window.removeEventListener("touchmove", move);
+      window.removeEventListener("touchend", end);
+      window.removeEventListener("touchcancel", end);
+    };
+  }, [x, y]);
+  return <motion.div aria-hidden="true" data-touch-indicator data-active={visible}
+    className="touch-indicator pointer-events-none fixed left-0 top-0 z-[102] grid h-9 w-9 place-items-center rounded-full"
+    style={{ x, y }} transformTemplate={centred} initial={false}
+    animate={{ opacity: visible ? 1 : 0, scale: visible ? 1 : 1.3 }} transition={{ duration: 0.25 }}>
+    <span className="h-1.5 w-1.5 rounded-full bg-signature" />
+  </motion.div>;
 }
 
 function CursorLayer() {

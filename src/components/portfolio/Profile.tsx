@@ -8,16 +8,16 @@ export function Profile() {
   return (
     <section
       id="profile"
-      className="theme-stone relative z-0 overflow-x-clip bg-background px-6 py-24 text-foreground md:px-10 md:py-36"
+      className="theme-stone relative z-0 overflow-x-clip bg-background px-5 py-24 text-foreground sm:px-8 md:px-10 md:py-36"
     >
-      <motion.div variants={curtain.section} initial="hidden" whileInView="show" viewport={VIEWPORT} className="grid gap-12 md:grid-cols-12 md:gap-10">
-        <div className="md:col-span-4">
+      <motion.div variants={curtain.section} initial="hidden" whileInView="show" viewport={VIEWPORT} className="grid min-w-0 gap-12 lg:grid-cols-12 lg:gap-10">
+        <div className="min-w-0 lg:col-span-4">
           <motion.p variants={curtain.item} className="eyebrow mb-6">
             <span className="text-foreground">01</span> — Profile
           </motion.p>
           <motion.div
             variants={curtain.item}
-            className="group relative aspect-[4/5] overflow-hidden bg-muted"
+            className="group relative aspect-[4/5] w-full max-w-md overflow-hidden bg-muted"
           >
             <div
               data-cursor="card"
@@ -29,14 +29,14 @@ export function Profile() {
                 src={portrait.url}
                 alt="Portrait of Rimsha Khan"
                 loading="lazy"
-                className="h-full w-full object-cover grayscale transition-all duration-1000 ease-expo group-hover:scale-105 group-hover:grayscale-0"
+                className="profile-portrait h-full w-full object-cover transition-transform duration-1000 ease-expo group-hover:scale-105"
               />
               <span className="absolute bottom-4 left-4 h-3 w-3 rounded-full bg-foreground" />
             </div>
           </motion.div>
         </div>
 
-        <div className="flex flex-col justify-between gap-16 md:col-span-8 md:pl-10">
+        <div className="flex min-w-0 flex-col justify-between gap-16 lg:col-span-8 lg:pl-10">
           <SplitText
             as="h2"
             className="display-lg max-w-[18ch]"
@@ -55,7 +55,7 @@ export function Profile() {
                 <motion.li
                   key={e.school}
                   variants={curtain.row}
-                  className="grid gap-2 py-5 md:grid-cols-[1fr_auto] md:gap-8"
+                  className="grid min-w-0 gap-2 py-5 lg:grid-cols-[minmax(0,1fr)_auto] lg:gap-8"
                 >
                   <div>
                     <p className="text-base font-medium leading-snug text-foreground md:text-lg">

@@ -36,10 +36,10 @@ function FlashCard({ project, index, progress, active, reduced, playbackEnabled,
         onClick={(event) => onOpen(project, event.currentTarget)}
         data-cursor="card" data-cursor-color="red" data-cursor-label="VIEW PROJECT"
         className="group flex h-full w-full flex-col items-stretch justify-between gap-4 whitespace-normal rounded-none border-t border-border bg-background p-0 pt-4 text-left text-foreground hover:bg-background hover:text-foreground">
-        <span className="flex shrink-0 items-start justify-between gap-4">
+        <span className="grid shrink-0 grid-cols-[minmax(0,1fr)_auto] items-start gap-4 sm:flex sm:justify-between">
           <span className="min-w-0">
             <span className="block font-mono text-[0.65rem] uppercase text-muted-foreground">{project.org} · {project.period} · {project.place}</span>
-            <span className="mt-2 block font-heavy text-3xl leading-none tracking-normal sm:text-5xl lg:text-6xl">{project.title}</span>
+            <span className="work-project-title mt-2 block font-heavy leading-none tracking-normal">{project.title}</span>
           </span>
           <ArrowUpRight className="mt-2 h-7 w-7 shrink-0 transition-transform group-hover:-translate-y-1 group-hover:translate-x-1" />
         </span>
@@ -63,8 +63,8 @@ function FlashCard({ project, index, progress, active, reduced, playbackEnabled,
             </span>
           </span>
         )}
-        <span className="flex shrink-0 items-center justify-between gap-4 border-t border-border pt-3 font-mono text-[0.65rem] uppercase text-muted-foreground">
-          <span className="min-w-0">{project.role}</span><span className="shrink-0 text-foreground">{String(index + 1).padStart(2, "0")} / 05</span>
+        <span className="grid shrink-0 grid-cols-[minmax(0,1fr)_auto] items-center gap-3 border-t border-border pt-3 font-mono text-[0.65rem] uppercase text-muted-foreground">
+          <span className="min-w-0">{project.role}<span className="touch-project-badge mt-2 items-center gap-2 text-signature">VIEW PROJECT <ArrowUpRight className="h-3 w-3" /></span></span><span className="shrink-0 text-foreground">{String(index + 1).padStart(2, "0")} / 05</span>
         </span>
       </Button>
     </motion.article>
@@ -98,8 +98,8 @@ export function SelectedWork() {
   return (
     <section id="work" ref={trackRef} className="work-scroll-track relative z-10 border-t border-border bg-background" data-reduced={reduced}>
       <div ref={stageRef} className="work-sticky-stage">
-        <div className="work-stage-heading flex items-end justify-between gap-4">
-          <h2 className="font-heavy text-3xl leading-none tracking-normal sm:text-4xl lg:text-5xl" data-cursor="text">Selected Work</h2>
+        <div className="work-stage-heading grid grid-cols-[minmax(0,1fr)_auto] items-end gap-4">
+          <h2 className="work-section-title min-w-0 font-heavy leading-none tracking-normal" data-cursor="text">Selected Work</h2>
           <span className="shrink-0 font-mono text-xs text-muted-foreground" aria-label="Current project" aria-live="polite">{String(active + 1).padStart(2, "0")} / 05</span>
         </div>
         <div className="work-deck-stage">

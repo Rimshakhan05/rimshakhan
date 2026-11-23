@@ -1,4 +1,6 @@
 # Portfolio updates
+- [x] Adapt red touch feedback, project badges, natural portrait colors, and mobile/tablet layouts.
+- [x] Verify touch scrolling, all five projects, video playback, dialogs, and footer across phone/tablet/desktop widths.
 - [x] Continuous manual-entry hero loop and playback cue.
 - [x] Bidirectional, replaying section transitions.
 - [x] Minimal Renault cursor and unclipped project/story labels.

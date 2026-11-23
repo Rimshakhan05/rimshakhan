@@ -37,6 +37,14 @@ const MOTIF: ShapeKind[] = ["petal", "ring", "dots", "square"];
 /** Separate scroll, mask and magnetic layers keep every transform independent. */
 function KineticLine({ text, drift }: { text: string; drift: MotionValue<number> }) {
   const reduce = useContactReducedMotion();
+  const [fine, setFine] = useState(false);
+  useEffect(() => {
+    const query = window.matchMedia("(hover: hover) and (pointer: fine)");
+    const update = () => setFine(query.matches);
+    update();
+    query.addEventListener("change", update);
+    return () => query.removeEventListener("change", update);
+  }, []);
   const mx = useMotionValue(0);
   const my = useMotionValue(0);
   const spring = { stiffness: 150, damping: 15, mass: 0.6 };
@@ -63,7 +71,7 @@ function KineticLine({ text, drift }: { text: string; drift: MotionValue<number>
     >
       <motion.div style={{ x: reduce ? 0 : drift }} viewport={CONTACT_VIEWPORT}>
         <motion.div
-          drag={reduce ? false : "x"}
+          drag={reduce || !fine ? false : "x"}
           dragSnapToOrigin
           dragElastic={0.2}
           dragTransition={{ bounceStiffness: 260, bounceDamping: 12 }}
@@ -74,7 +82,7 @@ function KineticLine({ text, drift }: { text: string; drift: MotionValue<number>
           whileHover={{ scale: reduce ? 1 : 1.01 }}
           viewport={CONTACT_VIEWPORT}
           transition={{ type: "spring", stiffness: 200, damping: 18 }}
-          className="flex w-fit max-w-full cursor-grab select-none flex-wrap gap-x-[0.22em] font-heavy text-[2.6rem] uppercase leading-[0.98] tracking-normal text-foreground active:cursor-grabbing sm:text-6xl lg:text-7xl xl:text-8xl"
+          className="contact-display flex w-fit max-w-full select-none flex-wrap gap-x-[0.22em] font-heavy uppercase leading-[0.98] tracking-normal text-foreground"
           aria-label={`${text}.`}
         >
           {text.split(" ").map((word, i, words) => (
@@ -128,7 +136,7 @@ export function ContactFooter() {
 
   return (
     <motion.footer ref={footer} id="contact" {...reveal}
-      className="relative overflow-hidden bg-background px-6 pb-10 pt-8 text-foreground md:px-10 md:pt-10"
+      className="editorial-container relative overflow-hidden bg-background px-5 pb-10 pt-8 text-foreground sm:px-8 md:px-10 md:pt-10"
     >
       <motion.div variants={reduce ? still : stage.section} viewport={CONTACT_VIEWPORT} className="relative origin-bottom">
         <motion.div {...reveal} className="pointer-events-none absolute -top-8 -mx-6 w-[calc(100%+3rem)] md:-top-10 md:-mx-10 md:w-[calc(100%+5rem)]" aria-hidden="true">
@@ -152,9 +160,9 @@ export function ContactFooter() {
           </div>
         </div>
 
-        <motion.div {...reveal} variants={stage.cascade} className="mt-14 flex flex-wrap items-center gap-4 md:mt-20">
+        <motion.div {...reveal} variants={stage.cascade} className="mt-14 grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3 sm:flex sm:flex-wrap md:mt-20">
           <motion.a variants={reduce ? still : stage.item} viewport={CONTACT_VIEWPORT} href={`mailto:${contact.email}`}
-            className="link-underline group inline-flex items-center gap-2 break-all text-base font-medium transition-colors hover:text-signature focus-visible:text-signature md:text-lg">
+            className="link-underline group inline-flex min-h-11 min-w-0 items-center gap-2 break-all text-base font-medium transition-colors hover:text-signature focus-visible:text-signature md:text-lg">
             {contact.email}
             <ArrowUpRight className="h-4 w-4 shrink-0 transition-transform duration-500 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
           </motion.a>
@@ -173,7 +181,7 @@ export function ContactFooter() {
         </motion.div>
 
         <motion.div {...reveal} variants={stage.cascade} className="flex flex-col gap-6 pt-6 sm:flex-row sm:items-center sm:justify-between">
-          <motion.div variants={stage.cascade} viewport={CONTACT_VIEWPORT} className="flex flex-wrap items-center gap-x-8 gap-y-3">
+          <motion.div variants={stage.cascade} viewport={CONTACT_VIEWPORT} className="grid gap-3 sm:flex sm:flex-wrap sm:items-center sm:gap-x-8">
             <motion.a variants={reduce ? still : stage.item} viewport={CONTACT_VIEWPORT} href={contact.linkedin} target="_blank" rel="noopener noreferrer" className={footerLink}>
               LinkedIn <ArrowUpRight className="h-3.5 w-3.5" />
             </motion.a>

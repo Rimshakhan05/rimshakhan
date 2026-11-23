@@ -33,6 +33,8 @@ use the editor.
 - Portfolio copy lives in `src/content/portfolio.ts`; section components in `src/components/portfolio/` only render it — keeps text edits in one place.
 - The hero "video" is a code-rendered CSS keyframe loop (`HeroMotion.tsx` + `.hero-*` keyframes in `src/styles.css`) sharing one `--hero-cycle` duration — keeps scenes in sync without a heavy video file.
 - Cursor modes are opt-in via `data-cursor="default|text|card"` (+ `data-cursor-color`, `data-cursor-label`) on elements; explicit default overrides a parent's hover mode — add attributes rather than editing the cursor.
+- Touch feedback uses a separate passive touch-listener layer with motion values; never prevent default gestures or enable Contact's magnetic drag on coarse pointers, so native page scrolling stays intact.
+- Responsive type uses container-relative bounded sizes and sticky stages use dynamic viewport height; stable small-viewport scroll tracks retain deterministic deck segments during browser toolbar changes.
 - Scroll reveals use framer-motion variants from `src/components/portfolio/motion.ts`, one transition style per section; put `whileInView` on an unclipped wrapper when the animated element uses clip-path — a fully clipped element never reports as in view.
 - Profile and Work section shells stay stationary in normal flow with separate stacking layers; animate only interior content with no perspective or polygon shutter at their shared boundary to avoid observer jitter.
 - Selected Work uses the canonical `stackedProjects` sequence and a sticky viewport driven directly by `useScroll`/`useTransform`; only the active card is interactive, and reduced motion becomes a normal-flow list — keeps reverse scrolling deterministic and keyboard focus out of hidden cards.
