@@ -231,7 +231,7 @@ export const education = [
     degree: "MSc Arts and Creative Industries Management (Master 1 & 2)",
     school: "KEDGE Business School",
     place: "Paris, France",
-    period: "Since September 2023",
+    period: "September 2023 – April 2025",
   },
   {
     degree: "Bachelors of Arts in Multimedia and Mass Communications",
