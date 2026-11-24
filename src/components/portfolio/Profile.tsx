@@ -32,11 +32,9 @@ export function Profile() {
           <motion.p variants={rise} initial="hidden" whileInView="show" viewport={VIEW} className="eyebrow mb-6">
             <span className="text-foreground">01</span> — Profile
           </motion.p>
+          <motion.div initial="hidden" whileInView="show" viewport={VIEW}>
           <motion.div
-            initial={{ clipPath: "inset(100% 0% 0% 0%)" }}
-            whileInView={{ clipPath: "inset(0% 0% 0% 0%)" }}
-            viewport={VIEW}
-            transition={{ duration: 0.75, ease: EASE }}
+            variants={{ hidden: { clipPath: "inset(100% 0% 0% 0%)" }, show: { clipPath: "inset(0% 0% 0% 0%)", transition: { duration: 0.75, ease: EASE } } }}
             className="relative mx-auto aspect-[3/4] w-full max-w-md overflow-hidden bg-muted"
             data-cursor="card"
             data-cursor-color="pink"
@@ -49,6 +47,7 @@ export function Profile() {
               style={{ y, scale }}
               className="profile-portrait h-full w-full object-cover object-top"
             />
+          </motion.div>
           </motion.div>
         </div>
 
