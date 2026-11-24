@@ -1,172 +1,131 @@
 import newspaper from "@/assets/japan_newspaper_feature.jpg.asset.json";
 import hulaHoop from "@/assets/hula_hoop_record_2012.png.asset.json";
 import { beyondTheBrief, storyCopy } from "@/content/portfolio";
-import { EditorialFrame } from "./EditorialFrame";
-import { useRef, type ReactNode } from "react";
-import {
-  motion,
-  useReducedMotion,
-  useScroll,
-  useTransform,
-  type MotionValue,
-  type Variants,
-} from "framer-motion";
-import { SplitText } from "./Reveal";
-import { EASE_EXPO, VIEWPORT, iris } from "./motion";
+import { useEffect, useRef, useState } from "react";
+import { motion, useScroll, useTransform, type MotionValue } from "framer-motion";
 
-/** Glides in from one side, then drifts vertically against the scroll (opposite per side). */
-function Glide({
-  from,
-  children,
-  className,
-}: {
-  from: "left" | "right";
-  children: ReactNode;
-  className?: string;
-}) {
-  const ref = useRef<HTMLDivElement>(null);
-  const reduce = useReducedMotion();
-  const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end start"] });
-  const y = useTransform(scrollYProgress, [0, 1], from === "left" ? [36, -36] : [-36, 36]);
+type Card = { id: string; label: string; img: string; alt: string; pos: string; stats: string[]; story: string[] };
+
+const cards: Card[] = [
+  {
+    id: "japan", label: storyCopy.flip.japan, img: newspaper.url, pos: "object-center",
+    alt: "Japanese newspaper article featuring Rimsha with her high school table tennis teammates",
+    stats: storyCopy.flip.japanStats, story: beyondTheBrief.tableTennis,
+  },
+  {
+    id: "hula", label: storyCopy.flip.hula, img: hulaHoop.url, pos: "object-[50%_60%]",
+    alt: "Young Rimsha hula-hooping during her ten-hour India Book of Records attempt in 2012",
+    stats: storyCopy.flip.hulaStats, story: [beyondTheBrief.hulaHoop],
+  },
+];
+
+function useReduced() {
+  const [r, setR] = useState(false);
+  useEffect(() => {
+    const m = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const on = () => setR(m.matches);
+    on(); m.addEventListener("change", on);
+    return () => m.removeEventListener("change", on);
+  }, []);
+  return r;
+}
+
+function FlipCard({ card, reduced }: { card: Card; reduced: boolean }) {
+  const [flipped, setFlipped] = useState(false);
   return (
-    <motion.div
-      ref={ref}
-      variants={from === "left" ? iris.fromLeft : iris.fromRight}
-      initial="hidden"
-      whileInView="show"
-      viewport={VIEWPORT}
-      className={className}
+    <button
+      type="button"
+      data-cursor="default"
+      aria-pressed={flipped}
+      aria-label={`${card.label} — ${flipped ? storyCopy.flip.back : storyCopy.flip.front}`}
+      onClick={() => setFlipped((f) => !f)}
+      className="beyond-flip block w-full text-left outline-none focus-visible:ring-2 focus-visible:ring-signature"
     >
-      <motion.div style={reduce ? {} : { y }}>{children}</motion.div>
-    </motion.div>
+      <motion.div
+        className="relative h-full w-full [transform-style:preserve-3d]"
+        animate={{ rotateY: flipped ? 180 : 0 }}
+        transition={reduced ? { duration: 0 } : { type: "spring", stiffness: 220, damping: 24 }}
+      >
+        <div className="absolute inset-0 overflow-hidden bg-muted [backface-visibility:hidden]" aria-hidden={flipped}>
+          <img src={card.img} alt={card.alt} loading="lazy" className={`h-full w-full object-cover [filter:none] ${card.pos}`} />
+          <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-3 bg-gradient-to-t from-foreground/80 to-transparent p-4 pt-16 text-background sm:p-6">
+            <p className="font-heavy text-lg leading-tight sm:text-2xl">{card.label}</p>
+            <p className="shrink-0 font-mono text-[0.6rem] uppercase tracking-[0.18em]">{storyCopy.flip.front}</p>
+          </div>
+        </div>
+        <div
+          className="absolute inset-0 flex flex-col overflow-y-auto bg-foreground p-5 text-background [backface-visibility:hidden] [transform:rotateY(180deg)] sm:p-8"
+          aria-hidden={!flipped}
+        >
+          <p className="font-mono text-[0.6rem] uppercase tracking-[0.18em] text-signature">{card.label}</p>
+          <ul className="mt-3 flex flex-wrap gap-2">
+            {card.stats.map((s) => (
+              <li key={s} className="border border-signature px-2 py-1 font-mono text-[0.6rem] uppercase tracking-[0.12em] sm:text-xs">{s}</li>
+            ))}
+          </ul>
+          <div className="mt-4 space-y-3 text-[0.8rem] leading-relaxed sm:text-sm md:text-[0.95rem]">
+            {card.story.map((p) => <p key={p}>{p}</p>)}
+          </div>
+          <p className="mt-auto pt-4 font-mono text-[0.6rem] uppercase tracking-[0.18em] text-background/70">{storyCopy.flip.back}</p>
+        </div>
+      </motion.div>
+    </button>
   );
 }
 
-function Rise({
-  children,
-  className,
-  delay = 0,
-}: {
-  children: ReactNode;
-  className?: string;
-  delay?: number;
-}) {
-  const variants: Variants = {
-    hidden: iris.rise.hidden,
-    show: { y: 0, opacity: 1, transition: { duration: 0.9, delay: 0.15 + delay, ease: EASE_EXPO } },
-  };
+function StackedCard({ card, i, p, reduced }: { card: Card; i: number; p: MotionValue<number>; reduced: boolean }) {
+  const enter = i === 0 ? [0.05, 0.35] : [0.45, 0.8];
+  const y = useTransform(p, enter, ["110%", "0%"]);
+  const recedeScale = useTransform(p, [0.45, 0.8], [1, i === 0 ? 0.94 : 1]);
+  const recedeY = useTransform(p, [0.45, 0.8], [0, i === 0 ? -16 : 0]);
   return (
-    <motion.div
-      variants={variants}
-      initial="hidden"
-      whileInView="show"
-      viewport={VIEWPORT}
-      className={className}
-    >
-      {children}
+    <motion.div style={reduced ? {} : { y }} className="absolute inset-0 flex items-center justify-center px-5" >
+      <motion.div style={reduced ? {} : { scale: recedeScale, y: recedeY }} className="beyond-card-size">
+        <FlipCard card={card} reduced={reduced} />
+      </motion.div>
     </motion.div>
   );
-}
-
-/**
- * Centre-out iris tied to scroll: as the section's top travels from the bottom of the
- * screen to the top, a white circle centred on the screen grows until it covers it.
- */
-function useIris(entry: MotionValue<number>, exit: MotionValue<number>, ref: { current: HTMLElement | null }) {
-  return useTransform([entry, exit], (values) => {
-    const entering = Number(values[0] ?? 0);
-    const leaving = Number(values[1] ?? 0);
-    const p = Math.min(entering, 1 - leaving);
-    if (typeof window === "undefined" || p <= 0) return "circle(0px at 50% 0px)";
-    if (p >= 0.999) return "none";
-    const vh = window.innerHeight;
-    const diag = Math.hypot(window.innerWidth, vh);
-    const eased = 1 - Math.pow(1 - p, 2.2);
-    const cy = leaving > 0 ? (ref.current?.offsetHeight ?? vh) + vh * (leaving - 0.5) : vh * (entering - 0.5);
-    return `circle(${(eased * diag * 0.75).toFixed(1)}px at 50% ${cy.toFixed(1)}px)`;
-  });
 }
 
 export function BeyondTheBrief() {
   const ref = useRef<HTMLElement>(null);
-  const reduce = useReducedMotion();
-  const { scrollYProgress: entry } = useScroll({ target: ref, offset: ["start end", "start start"] });
-  const { scrollYProgress: exit } = useScroll({ target: ref, offset: ["end end", "end start"] });
-  const clipPath = useIris(entry, exit, ref);
+  const reduced = useReduced();
+  const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end end"] });
+  const titleOpacity = useTransform(scrollYProgress, [0, 0.2, 0.35], [1, 0.25, 0]);
+  const titleScale = useTransform(scrollYProgress, [0, 0.35], [1, 0.96]);
+  const titleY = useTransform(scrollYProgress, [0, 0.35], [0, -24]);
+
+  const title = (
+    <div className="text-center">
+      <p className="eyebrow mb-5"><span className="text-signature">03</span> — {storyCopy.flip.kicker}</p>
+      <h2 className="display-xl mx-auto max-w-[14ch]">{storyCopy.flip.title}</h2>
+    </div>
+  );
+
+  if (reduced) {
+    return (
+      <section id="beyond" className="relative px-5 py-24 text-foreground sm:px-8 md:py-36">
+        {title}
+        <div className="mt-14 grid justify-items-center gap-10">
+          {cards.map((c) => <div key={c.id} className="beyond-card-size"><FlipCard card={c} reduced /></div>)}
+        </div>
+      </section>
+    );
+  }
+
   return (
-    // The outer section stays unclipped (page black shows around the iris); only the white layer is clipped.
-    <section ref={ref} id="beyond" className="relative text-foreground">
-      <motion.div
-        style={reduce ? {} : { clipPath }}
-        className="editorial-container bg-background px-5 py-24 sm:px-8 md:px-10 md:py-36"
-      >
-        <div className="mb-14 md:mb-20">
-          <p className="eyebrow mb-6">
-            <span className="text-signature">03</span> — Beyond the brief
-          </p>
-          <SplitText as="h2" className="display-xl max-w-[12ch]" text="Beyond the Brief" />
-          <div className="mt-8 h-1 w-24 bg-signature" />
+    <section ref={ref} id="beyond" className="relative h-[320svh] text-foreground">
+      <div className="sticky top-0 h-[100svh] overflow-hidden">
+        <motion.div
+          style={{ opacity: titleOpacity, scale: titleScale, y: titleY }}
+          className="pointer-events-none absolute inset-x-0 top-24 z-0 px-5"
+        >
+          {title}
+        </motion.div>
+        <div className="absolute inset-0 z-10">
+          {cards.map((c, i) => <StackedCard key={c.id} card={c} i={i} p={scrollYProgress} reduced={false} />)}
         </div>
-
-        <div className="grid gap-px bg-border">
-          {/* Item 1 — Table tennis & Japan: photo, stats and full story, all on the page. */}
-          <div className="grid items-center gap-10 bg-background py-10 md:grid-cols-12 md:gap-16">
-            <Glide from="left" className="md:col-span-7">
-              <EditorialFrame index={beyondTheBrief.figures.newspaper.index} meta={beyondTheBrief.figures.newspaper.meta}>
-                <img
-                  src={newspaper.url}
-                  alt="Japanese newspaper article featuring Rimsha with her high school table tennis teammates"
-                  loading="lazy"
-                  className="block h-auto w-full"
-                />
-              </EditorialFrame>
-            </Glide>
-            <div className="grid min-w-0 grid-cols-2 gap-6 md:col-span-5 md:grid-cols-1 md:gap-12">
-              <Rise>
-                <p className="font-heavy text-4xl text-signature sm:text-5xl lg:text-6xl">{storyCopy.japan.stat}</p>
-              </Rise>
-              <Rise delay={0.08}>
-                <p className="font-heavy text-4xl text-signature sm:text-5xl lg:text-6xl">{storyCopy.japan.levels}</p>
-                <p className="mt-4 text-sm text-muted-foreground">{storyCopy.japan.detail}</p>
-              </Rise>
-              <Rise delay={0.16} className="col-span-2 md:col-span-1">
-                <div className="space-y-5">
-                  {beyondTheBrief.tableTennis.map((paragraph) => (
-                    <p key={paragraph} className="max-w-xl text-base leading-relaxed text-foreground/90 md:text-lg">
-                      {paragraph}
-                    </p>
-                  ))}
-                </div>
-              </Rise>
-            </div>
-          </div>
-
-          {/* Item 2 — Hula hoop record: heading, badge, full story and photo, all on the page. */}
-          <div className="grid items-center gap-10 bg-background py-12 md:grid-cols-12 md:gap-16">
-            <div className="min-w-0 md:col-span-7">
-              <Rise>
-                <p className="mb-8 font-heavy text-3xl text-signature">{storyCopy.record.stat}</p>
-                <h3 className="font-heavy text-4xl leading-tight sm:text-5xl lg:text-6xl">{storyCopy.record.title}</h3>
-              </Rise>
-              <Rise delay={0.12} className="mt-8">
-                <p className="max-w-xl text-base leading-relaxed text-foreground/90 md:text-lg">
-                  {beyondTheBrief.hulaHoop}
-                </p>
-              </Rise>
-            </div>
-            <Glide from="right" className="mx-auto w-full max-w-sm md:col-span-5">
-              <EditorialFrame index={beyondTheBrief.figures.hulaHoop.index} meta={beyondTheBrief.figures.hulaHoop.meta} frameClassName="aspect-[3/4]">
-                <img
-                  src={hulaHoop.url}
-                  alt="Young Rimsha hula-hooping during her ten-hour India Book of Records attempt in 2012"
-                  loading="lazy"
-                  className="h-full w-full object-cover object-[50%_60%]"
-                />
-              </EditorialFrame>
-            </Glide>
-          </div>
-        </div>
-      </motion.div>
+      </div>
     </section>
   );
 }

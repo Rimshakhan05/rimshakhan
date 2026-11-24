@@ -329,4 +329,14 @@ export const storyCopy = {
   back: "Back to Beyond the Brief",
   japan: { title: "Elite table tennis", stat: "1 YR", levels: "3 LEVELS", detail: "School, City, Country" },
   record: { title: "India Book of Records · 2012", stat: "10h" },
+  flip: {
+    kicker: "Beyond the brief",
+    title: "A little more of me",
+    front: "Click / Tap to flip ↻",
+    back: "Flip back ↺",
+    japan: "01 · Table Tennis — Japan",
+    hula: "02 · Hula Hoop — India Book of Records",
+    japanStats: ["1 YR in Japan", "Bronze medal", "3 levels: School · City · Country"],
+    hulaStats: ["10 hours continuous", "India Book of Records · 2012"],
+  },
 };
