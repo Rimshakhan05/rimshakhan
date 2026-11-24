@@ -25,7 +25,7 @@ export function Profile() {
     <section
       ref={ref}
       id="profile"
-      className="theme-stone relative z-0 overflow-x-clip bg-background px-5 py-24 text-foreground sm:px-8 md:px-10 md:py-36"
+      className="relative z-0 overflow-x-clip bg-background px-5 py-24 text-foreground sm:px-8 md:px-10 md:py-36"
     >
       <div className="grid min-w-0 gap-12 lg:grid-cols-12 lg:gap-10">
         <div className="min-w-0 lg:col-span-5">

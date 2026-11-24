@@ -95,7 +95,7 @@ export function BeyondTheBrief() {
   const clipPath = useIris(entry, exit, ref);
   return (
     // The outer section stays unclipped (page black shows around the iris); only the white layer is clipped.
-    <section ref={ref} id="beyond" className="theme-light relative text-foreground">
+    <section ref={ref} id="beyond" className="relative text-foreground">
       <motion.div
         style={reduce ? {} : { clipPath }}
         className="editorial-container bg-background px-5 py-24 sm:px-8 md:px-10 md:py-36"

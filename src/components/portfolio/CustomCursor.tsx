@@ -33,7 +33,7 @@ const POPS: Pop[] = ["pink", "yellow", "red"];
 
 /** Light islands (white / stone sections) flip the cursor to dark ink. */
 type Tone = "dark" | "light";
-const LIGHT_SECTIONS = ".theme-light, .theme-stone";
+const LIGHT_SECTIONS = '.theme-light, html[data-page-tone="light"] main';
 
 // translate3d keeps the follower on the compositor; -50% centres it on the pointer.
 const centred = ({ x, y, scale }: { x?: unknown; y?: unknown; scale?: unknown }) =>

@@ -6,6 +6,7 @@ import { Profile } from "@/components/portfolio/Profile";
 import { SelectedWork } from "@/components/portfolio/SelectedWork";
 import { BeyondTheBrief } from "@/components/portfolio/BeyondTheBrief";
 import { Skills } from "@/components/portfolio/Skills";
+import { PageTone } from "@/components/portfolio/PageTone";
 import { ContactFooter } from "@/components/portfolio/ContactFooter";
 
 const title = "Rimsha Khan — Communications & Brand Strategy";
@@ -29,7 +30,7 @@ export const Route = createFileRoute("/")({
 function Index() {
   return (
     <MotionConfig reducedMotion="user">
-      <main className="overflow-x-clip bg-background text-foreground">
+      <PageTone>
         <SiteNav />
         <Hero />
         <Profile />
@@ -37,7 +38,7 @@ function Index() {
         <BeyondTheBrief />
         <Skills />
         <ContactFooter />
-      </main>
+      </PageTone>
     </MotionConfig>
   );
 }

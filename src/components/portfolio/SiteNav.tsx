@@ -8,7 +8,7 @@ const links = [
 export function SiteNav() {
   return (
     <header className="fixed inset-x-0 top-0 z-50 mix-blend-difference">
-      <nav className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3 px-5 py-3 text-foreground sm:flex sm:justify-between sm:px-8 md:px-10">
+      <nav className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3 px-5 py-3 site-nav-ink sm:flex sm:justify-between sm:px-8 md:px-10">
         <a href="#top" className="min-w-0 truncate py-3 font-heavy text-base sm:text-lg md:text-xl">
           RIMSHA KHAN
         </a>

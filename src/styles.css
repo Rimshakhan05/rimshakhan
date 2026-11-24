@@ -142,6 +142,9 @@
   color-scheme: light;
 }
 
+/* Nav uses difference blending, so its ink stays fixed white whatever the page tone. */
+.site-nav-ink { color: #ffffff; }
+
 /* ---------- Typography ---------- */
 @utility font-heavy {
   font-family: var(--font-display);
