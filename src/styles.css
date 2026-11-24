@@ -520,9 +520,6 @@
 }
 
 /* Beyond the Brief flip cards: bounded by width and viewport height so they fit the sticky stage. */
-.beyond-card-size { width: min(100%, 36rem, calc((100svh - 9rem) * 0.8)); }
-.beyond-flip { aspect-ratio: 4 / 5; perspective: 1200px; -webkit-tap-highlight-color: transparent; }
+.beyond-flip { perspective: 1200px; -webkit-tap-highlight-color: transparent; }
 @media (min-width: 640px) {
-  .beyond-card-size { width: min(100%, 36rem, calc((100svh - 9rem) * 1.333)); }
-  .beyond-flip { aspect-ratio: 4 / 3; }
 }

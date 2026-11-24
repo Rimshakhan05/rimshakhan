@@ -35,6 +35,7 @@ function FlipCard({ card, reduced }: { card: Card; reduced: boolean }) {
   return (
     <button
       type="button"
+      style={{ height: "100%" }}
       data-cursor="default"
       aria-pressed={flipped}
       aria-label={`${card.label} — ${flipped ? storyCopy.flip.back : storyCopy.flip.front}`}
@@ -54,7 +55,7 @@ function FlipCard({ card, reduced }: { card: Card; reduced: boolean }) {
           </div>
         </div>
         <div
-          className="absolute inset-0 flex flex-col overflow-y-auto bg-foreground p-5 text-background [backface-visibility:hidden] [transform:rotateY(180deg)] sm:p-8"
+          className="absolute inset-0 flex flex-col overflow-y-auto bg-foreground p-6 text-background [backface-visibility:hidden] [transform:rotateY(180deg)] sm:p-8"
           aria-hidden={!flipped}
         >
           <p className="font-mono text-[0.6rem] uppercase tracking-[0.18em] text-signature">{card.label}</p>
@@ -73,15 +74,32 @@ function FlipCard({ card, reduced }: { card: Card; reduced: boolean }) {
   );
 }
 
-function StackedCard({ card, i, p, reduced }: { card: Card; i: number; p: MotionValue<number>; reduced: boolean }) {
-  const enter = i === 0 ? [0.05, 0.35] : [0.45, 0.8];
-  const y = useTransform(p, enter, ["110%", "0%"]);
-  const recedeScale = useTransform(p, [0.45, 0.8], [1, i === 0 ? 0.94 : 1]);
-  const recedeY = useTransform(p, [0.45, 0.8], [0, i === 0 ? -16 : 0]);
+function FloatCard({ card, i, p, reduced }: { card: Card; i: number; p: MotionValue<number>; reduced: boolean }) {
+  const left = i === 0;
+  const [hover, setHover] = useState(false);
+  const par = useTransform(p, [0, 1], left ? [40, -40] : [-30, 50]);
+  const enterFrom = left ? { x: -40, y: 70, rotate: -3, opacity: 0 } : { x: 40, y: 110, rotate: 3, opacity: 0 };
+  const enterTo = { x: 0, y: 0, rotate: left ? -1 : 1, opacity: 1 };
   return (
-    <motion.div style={reduced ? {} : { y }} className="absolute inset-0 flex items-center justify-center px-5" >
-      <motion.div style={reduced ? {} : { scale: recedeScale, y: recedeY }} className="beyond-card-size">
-        <FlipCard card={card} reduced={reduced} />
+    <motion.div
+      style={reduced ? {} : { y: par }}
+      className={`relative mx-auto w-full max-w-md md:mx-0 md:max-w-none md:w-[48%] lg:w-[49%] ${left ? "md:mr-auto" : "md:ml-auto md:mt-28"}`}
+    >
+      <motion.div
+        initial={reduced ? false : enterFrom}
+        whileInView={enterTo}
+        viewport={{ once: false, amount: 0.15 }}
+        transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1], delay: left ? 0 : 0.12 }}
+      >
+        <motion.div
+          onHoverStart={() => setHover(true)}
+          onHoverEnd={() => setHover(false)}
+          animate={reduced || hover ? { y: 0 } : { y: [0, -10, 0] }}
+          transition={reduced || hover ? { duration: 0.4 } : { duration: left ? 4.5 : 5.2, repeat: Infinity, ease: "easeInOut" }}
+          className="aspect-[4/5] min-h-[420px] sm:min-h-[480px] md:min-h-[540px] lg:min-h-[600px]"
+        >
+          <FlipCard card={card} reduced={reduced} />
+        </motion.div>
       </motion.div>
     </motion.div>
   );
@@ -90,41 +108,20 @@ function StackedCard({ card, i, p, reduced }: { card: Card; i: number; p: Motion
 export function BeyondTheBrief() {
   const ref = useRef<HTMLElement>(null);
   const reduced = useReduced();
-  const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end end"] });
-  const titleOpacity = useTransform(scrollYProgress, [0, 0.2, 0.35], [1, 0.25, 0]);
-  const titleScale = useTransform(scrollYProgress, [0, 0.35], [1, 0.96]);
-  const titleY = useTransform(scrollYProgress, [0, 0.35], [0, -24]);
-
-  const title = (
-    <div className="text-center">
-      <p className="eyebrow mb-5"><span className="text-signature">03</span> — {storyCopy.flip.kicker}</p>
-      <h2 className="display-xl mx-auto max-w-[14ch]">{storyCopy.flip.title}</h2>
-    </div>
-  );
-
-  if (reduced) {
-    return (
-      <section id="beyond" className="relative px-5 py-24 text-foreground sm:px-8 md:py-36">
-        {title}
-        <div className="mt-14 grid justify-items-center gap-10">
-          {cards.map((c) => <div key={c.id} className="beyond-card-size"><FlipCard card={c} reduced /></div>)}
-        </div>
-      </section>
-    );
-  }
+  const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end start"] });
+  const titleOpacity = useTransform(scrollYProgress, [0.15, 0.4], [1, 0.18]);
+  const titleScale = useTransform(scrollYProgress, [0.15, 0.4], [1, 0.96]);
 
   return (
-    <section ref={ref} id="beyond" className="relative h-[320svh] text-foreground">
-      <div className="sticky top-0 h-[100svh] overflow-hidden">
-        <motion.div
-          style={{ opacity: titleOpacity, scale: titleScale, y: titleY }}
-          className="pointer-events-none absolute inset-x-0 top-24 z-0 px-5"
-        >
-          {title}
+    <section ref={ref} id="beyond" className="relative pb-28 pt-24 text-foreground md:pb-40 md:pt-32">
+      <div className="sticky top-28 z-0 h-0 pointer-events-none px-5">
+        <motion.div style={reduced ? {} : { opacity: titleOpacity, scale: titleScale }} className="text-center">
+          <p className="eyebrow mb-5"><span className="text-signature">03</span> — {storyCopy.flip.kicker}</p>
+          <h2 className="display-xl mx-auto max-w-[14ch]">{storyCopy.flip.title}</h2>
         </motion.div>
-        <div className="absolute inset-0 z-10">
-          {cards.map((c, i) => <StackedCard key={c.id} card={c} i={i} p={scrollYProgress} reduced={false} />)}
-        </div>
+      </div>
+      <div className="relative z-10 mx-auto flex max-w-7xl flex-col gap-10 px-6 pt-[60svh] md:flex-row md:items-start md:gap-0 lg:px-12">
+        {cards.map((c, i) => <FloatCard key={c.id} card={c} i={i} p={scrollYProgress} reduced={reduced} />)}
       </div>
     </section>
   );
