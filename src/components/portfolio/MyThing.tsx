@@ -1,77 +1,89 @@
-import { motion } from "framer-motion";
-import { capabilities, type CapabilityIcon } from "@/content/portfolio";
-import { SplitText } from "./Reveal";
-import { VIEWPORT } from "./motion";
+import { useEffect, useRef, useState } from "react";
+import { motion, useScroll, useSpring, useTransform, type MotionValue } from "framer-motion";
+import { capabilities, capabilityHeading } from "@/content/portfolio";
+import { CapabilitySticker } from "./CapabilitySticker";
+import { ROADMAP_CURVES, milestoneWindow } from "./roadmap";
 
-const ease = [0.22, 1, 0.36, 1] as const;
-
-function Glyph({ kind }: { kind: CapabilityIcon }) {
-  const s = { fill: "none", stroke: "currentColor", strokeWidth: 3 } as const;
-  const r = "var(--signature)";
+function Milestone({ index, progress, reachedAt, reduced }: {
+  index: number; progress: MotionValue<number>; reachedAt: number; reduced: boolean;
+}) {
+  const opacity = useTransform(progress, milestoneWindow(reachedAt), [0.35, 1]);
+  const scale = useTransform(progress, milestoneWindow(reachedAt), [0.85, 1]);
+  const rotate = useTransform(progress, milestoneWindow(reachedAt), [-12, 0]);
+  const capability = capabilities[index];
+  if (!capability) return null;
   return (
-    <svg viewBox="0 0 48 48" className="h-full w-full" aria-hidden>
-      {kind === "target" && (<><circle cx="24" cy="24" r="20" {...s} /><circle cx="24" cy="24" r="11" {...s} /><circle cx="24" cy="24" r="4" fill={r} /></>)}
-      {kind === "orbit" && (<><circle cx="24" cy="24" r="18" {...s} /><ellipse cx="24" cy="24" rx="18" ry="7" {...s} className="origin-center animate-[spin_6s_linear_infinite]" style={{ transformBox: "fill-box" }} /><circle cx="42" cy="24" r="4" fill={r} /></>)}
-      {kind === "nodes" && (<><path d="M10 34 24 12 38 34Z" {...s} /><circle cx="10" cy="34" r="5" fill={r} /><circle cx="24" cy="12" r="5" fill="currentColor" /><circle cx="38" cy="34" r="5" fill="currentColor" /></>)}
-      {kind === "eye" && (<><path d="M4 24c8-12 32-12 40 0-8 12-32 12-40 0Z" {...s} /><circle cx="24" cy="24" r="7" fill={r} /></>)}
-      {kind === "diamond" && (<><path d="M24 4 42 20 24 44 6 20Z" {...s} /><path d="M6 20h36M24 4v40" {...s} strokeWidth={1.5} /><circle cx="24" cy="20" r="4" fill={r} /></>)}
-      {kind === "radar" && (<><path d="M8 40V8M8 40h32" {...s} /><path d="M14 32l8-10 6 6 10-14" {...s} stroke={r} /></>)}
-    </svg>
+    <li className={`thing-milestone thing-milestone-${index}`}>
+      <motion.h3 className="thing-title" style={reduced ? {} : { opacity, scale }}>
+        <span>{capability.first}</span>
+        <motion.span className="thing-sticker" style={reduced ? {} : { rotate }}
+          whileHover={reduced ? {} : { scale: 1.12, rotate: 8 }}
+          whileTap={reduced ? {} : { scale: 1.12, rotate: 8 }}>
+          <CapabilitySticker kind={capability.icon} />
+        </motion.span>
+        <span>{capability.second}</span>
+      </motion.h3>
+    </li>
   );
 }
 
 export function MyThing() {
+  const track = useRef<HTMLDivElement>(null);
+  const [reduced, setReduced] = useState(false);
+  const [mobile, setMobile] = useState(false);
+  const [stops, setStops] = useState<number[]>([]);
+  const { scrollYProgress } = useScroll({ target: track, offset: ["start 0.75", "end 0.7"] });
+  const progress = useSpring(scrollYProgress, { stiffness: 180, damping: 30, restDelta: 0.0001 });
+  const curves = mobile ? ROADMAP_CURVES.mobile : ROADMAP_CURVES.desktop;
+  const path = `${curves.start} ${curves.segments.join(" ")}`;
+
+  useEffect(() => {
+    const media = window.matchMedia("(max-width: 767px)");
+    const preference = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const update = () => {
+      setMobile(media.matches);
+      setReduced(preference.matches);
+    };
+    update();
+    media.addEventListener("change", update);
+    preference.addEventListener("change", update);
+    return () => {
+      media.removeEventListener("change", update);
+      preference.removeEventListener("change", update);
+    };
+  }, []);
+
+  useEffect(() => {
+    const measure = document.createElementNS("http://www.w3.org/2000/svg", "path");
+    measure.setAttribute("d", path);
+    const total = measure.getTotalLength();
+    setStops(curves.segments.map((_, i) => {
+      measure.setAttribute("d", `${curves.start} ${curves.segments.slice(0, i + 1).join(" ")}`);
+      return measure.getTotalLength() / total;
+    }));
+  }, [curves, path]);
+
   return (
-    <section id="thing" className="relative overflow-x-clip py-24 md:py-36">
-      <div className="mb-14 px-6 md:mb-20 md:px-10">
-        <p className="eyebrow mb-6">Skills &amp; Capabilities</p>
-        <SplitText as="h2" className="display-xl uppercase" text="This is my thing" />
-      </div>
-      <div className="relative px-6 md:px-10">
-        <motion.span
-          aria-hidden
-          className="absolute left-6 top-0 h-full w-px origin-top bg-signature md:left-10"
-          initial={{ scaleY: 0 }}
-          whileInView={{ scaleY: 1 }}
-          viewport={{ once: false, amount: 0.1 }}
-          transition={{ duration: 1.6, ease }}
-        />
-        <ol>
-          {capabilities.map((c, i) => (
-            <motion.li
-              key={c.first}
-              initial="hidden"
-              whileInView="show"
-              whileHover="hover"
-              whileTap="hover"
-              viewport={VIEWPORT}
-              variants={{ hidden: { y: 28, opacity: 0 }, show: { y: 0, opacity: 1, transition: { duration: 0.6, ease, delay: 0.05 } } }}
-              className="group relative border-b border-border py-8 pl-8 md:py-12 md:pl-14"
-            >
-              <span className="absolute left-0 top-1/2 h-2.5 w-2.5 -translate-x-[4.5px] -translate-y-1/2 rounded-full bg-foreground transition-colors group-hover:bg-signature" />
-              <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between md:gap-10">
-                <h3 className="flex flex-wrap items-center gap-x-3 font-heavy uppercase leading-[0.9] tracking-tight text-[clamp(2.25rem,8vw,6.5rem)] md:gap-x-5">
-                  <span>{c.first}</span>
-                  <motion.span
-                    className="inline-flex h-[0.8em] w-[0.8em] shrink-0"
-                    variants={{
-                      hidden: { scale: 0, rotate: -20 },
-                      show: { scale: 1, rotate: 0, transition: { type: "spring", stiffness: 260, damping: 14, delay: 0.2 } },
-                      hover: { scale: 1.2, rotate: 12, transition: { type: "spring", stiffness: 300, damping: 12 } },
-                    }}
-                  >
-                    <Glyph kind={c.icon} />
-                  </motion.span>
-                  <span>{c.second}</span>
-                </h3>
-                <p className="max-w-sm text-base text-muted-foreground md:text-lg">
-                  <span className="mr-2 font-mono text-xs text-signature">{String(i + 1).padStart(2, "0")}</span>
-                  {c.text}
-                </p>
-              </div>
-              <span className="absolute bottom-[-1px] left-0 h-px w-full origin-left scale-x-0 bg-foreground transition-transform duration-500 group-hover:scale-x-100" />
-            </motion.li>
-          ))}
+    <section id="thing" className="thing-section relative overflow-x-clip py-24 md:py-36" data-cursor="default">
+      <motion.h2 className="thing-heading font-heavy uppercase" initial={false}
+        whileInView={{ opacity: 1 }} viewport={{ once: false, amount: 0.15 }}>
+        {capabilityHeading.map((line) => <span key={line}>{line}</span>)}
+      </motion.h2>
+      <div ref={track} className="thing-roadmap">
+        <svg className="thing-trail" viewBox={mobile ? "0 0 360 1800" : "0 0 1200 1800"}
+          preserveAspectRatio="none" fill="none" aria-hidden="true">
+          <path d={path} className="thing-trail-track" strokeWidth="6" strokeLinecap="round" vectorEffect="non-scaling-stroke" />
+          <motion.path d={path} className="thing-trail-fill" strokeWidth="6" strokeLinecap="round"
+            vectorEffect="non-scaling-stroke" style={{ pathLength: reduced ? 1 : progress }} />
+          <g transform={mobile ? "translate(280 40)" : "translate(1020 40)"}>
+            <ellipse cy="7" rx="20" ry="18" className="thing-pin-shadow" strokeWidth="3" />
+            <circle r="20" className="thing-pin" strokeWidth="3" />
+            <path d="M-10-6c2-6 8-8 13-6" className="thing-pin-highlight" strokeWidth="3" strokeLinecap="round" />
+          </g>
+        </svg>
+        <ol className="thing-milestones">
+          {capabilities.map((c, index) => <Milestone key={c.first} index={index}
+            progress={progress} reachedAt={stops[index] ?? (index + 1) / capabilities.length} reduced={reduced} />)}
         </ol>
       </div>
     </section>

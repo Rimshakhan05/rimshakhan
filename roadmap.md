@@ -1,4 +1,6 @@
 # Portfolio updates
+- [x] Replace the skills list with a responsive winding trail, title-only stickers, and synchronized reversible scroll fill.
+- [x] Verify all six milestones, phone/tablet layouts, and surrounding colour transitions.
 - [x] Adapt red touch feedback, project badges, natural portrait colors, and mobile/tablet layouts.
 - [x] Verify touch scrolling, all five projects, video playback, dialogs, and footer across phone/tablet/desktop widths.
 - [x] Continuous manual-entry hero loop and playback cue.

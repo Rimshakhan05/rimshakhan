@@ -395,6 +395,71 @@
   animation-play-state: paused;
 }
 
+/* ---------- Winding competency trail ---------- */
+.thing-section {
+  --roadmap-red: #ef4444;
+  --roadmap-track: rgba(239, 68, 68, 0.25);
+  --sticker-paper: #ffffff;
+  --sticker-ink: #0a0a0a;
+  container-type: inline-size;
+}
+.thing-heading {
+  display: flex;
+  flex-direction: column;
+  padding-inline: 2.5rem;
+  font-size: clamp(3rem, 10cqi, 9rem);
+  font-stretch: 75%;
+  letter-spacing: 0;
+}
+.thing-roadmap { position: relative; height: 1800px; margin-top: 2rem; }
+.thing-trail { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+.thing-trail-track { stroke: var(--roadmap-track); }
+.thing-trail-fill, .thing-sticker-red-line { stroke: var(--roadmap-red); }
+.thing-pin { fill: var(--roadmap-red); stroke: var(--sticker-paper); }
+.thing-pin-shadow { fill: var(--sticker-ink); stroke: var(--roadmap-red); }
+.thing-pin-highlight { stroke: var(--sticker-paper); }
+.thing-milestones { position: absolute; inset: 0; list-style: none; margin: 0; padding: 0; }
+.thing-milestone { position: absolute; width: 68%; transform: translate(-50%, -50%); container-type: inline-size; }
+.thing-milestone-0 { left: 63.333%; top: 13.889%; }
+.thing-milestone-1 { left: 34.167%; top: 28.889%; }
+.thing-milestone-2 { left: 63.333%; top: 43.889%; }
+.thing-milestone-3 { left: 33.333%; top: 58.889%; }
+.thing-milestone-4 { left: 65%; top: 73.889%; }
+.thing-milestone-5 { left: 41.667%; top: 88.889%; }
+.thing-title {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.18em;
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-stretch: 70%;
+  font-size: clamp(1rem, 5.5cqi, 4.5rem);
+  line-height: 1;
+  letter-spacing: 0;
+  text-transform: uppercase;
+  white-space: nowrap;
+  will-change: transform, opacity;
+}
+.thing-title > span:not(.thing-sticker) { background: var(--background); padding-block: 0.12em; }
+.thing-sticker { display: inline-flex; flex: 0 0 auto; width: 1.7em; height: 1.7em; }
+.thing-sticker-shadow { fill: var(--sticker-ink); stroke: var(--roadmap-red); }
+.thing-sticker-paper { fill: var(--sticker-paper); stroke: var(--sticker-ink); }
+.thing-sticker-red { fill: var(--roadmap-red); stroke: var(--sticker-ink); }
+.thing-sticker-ink { stroke: var(--sticker-ink); }
+.thing-sticker-solid { fill: var(--sticker-ink); }
+@media (max-width: 767px) {
+  .thing-heading { padding-inline: 1.25rem; font-size: 3.75rem; }
+  .thing-roadmap { height: 1560px; margin-inline: 1.25rem; }
+  .thing-milestone { left: 50%; width: 100%; }
+  .thing-title { font-size: clamp(1rem, 5.5cqi, 2rem); gap: 0.14em; }
+  .thing-sticker { width: 1.8em; height: 1.8em; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .thing-title { will-change: auto; }
+}
+
 /* ---------- Misc motion ---------- */
 /* Full-stage deck: the track owns scroll distance; only interior cards transform. */
 .work-scroll-track { height: 720svh; }
