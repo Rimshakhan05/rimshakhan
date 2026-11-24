@@ -14,9 +14,9 @@ function Milestone({ index, progress, reachedAt, reduced }: {
   if (!capability) return null;
   return (
     <li className={`thing-milestone thing-milestone-${index}`}>
-      <motion.h3 className="thing-title" style={reduced ? {} : { opacity, scale }}>
+      <motion.h3 className="thing-title" style={reduced ? { opacity: 1, scale: 1 } : { opacity, scale }}>
         <span>{capability.first}</span>
-        <motion.span className="thing-sticker" style={reduced ? {} : { rotate }}
+        <motion.span className="thing-sticker" style={reduced ? { rotate: 0 } : { rotate }}
           whileHover={reduced ? {} : { scale: 1.12, rotate: 8 }}
           whileTap={reduced ? {} : { scale: 1.12, rotate: 8 }}>
           <CapabilitySticker kind={capability.icon} />
