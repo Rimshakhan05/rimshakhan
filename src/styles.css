@@ -397,7 +397,7 @@
 
 /* ---------- Misc motion ---------- */
 /* Full-stage deck: the track owns scroll distance; only interior cards transform. */
-.work-scroll-track { height: 600svh; }
+.work-scroll-track { height: 720svh; }
 .work-sticky-stage {
   position: sticky;
   top: 0;

@@ -1,5 +1,6 @@
 import nescafeCampaign from "@/assets/nescafe_gold_campaign.png.asset.json";
 import womensForumPhoto from "@/assets/womens_forum_global_meeting.png.asset.json";
+import vivaTechPhoto from "@/assets/vivatech_volunteer_captain.png.asset.json";
 import cvFile from "@/assets/Rimsha_Khan_CV.pdf.asset.json";
 import nescafeVideo from "@/assets/nescafe_video.jpg.asset.json";
 import renaultVideo from "@/assets/renault_video.jpg.asset.json";
@@ -132,6 +133,29 @@ export const workIndex: {
     },
   },
   {
+    client: "VivaTech",
+    org: "VivaTech",
+    role: "Volunteer Captain",
+    period: "Jun 2026 · 1 mo",
+    place: "Science and Technology",
+    pop: "yellow",
+    points: [
+      "Led and coordinated a team of volunteers during Europe's leading technology and startup event, ensuring smooth execution of daily operations.",
+      "Managed volunteer assignments, schedules, and on-site logistics across event activities.",
+      "Served as a key point of contact between event organizers, staff, and volunteers to maintain effective communication and problem resolution.",
+      "Assisted in crowd management, attendee support, and operational coordination for high-profile speakers, exhibitors, and guests.",
+      "Facilitated a positive experience for thousands of attendees by ensuring efficient event flow and volunteer engagement.",
+    ],
+    media: {
+      fig: "FIG 04 — VIVATECH",
+      src: vivaTechPhoto.url,
+      alt: "Rimsha volunteering at VivaTech, holding the giant yellow VivaTech foam finger and a “Download our app” sign",
+      caption: "VivaTech — Volunteer Captain",
+      label: "VIVATECH 2026",
+      orientation: "portrait",
+    },
+  },
+  {
     client: "Ketto",
     org: "Ketto",
     role: "PR & Communications Intern",
@@ -179,6 +203,7 @@ export type VisualProject = {
 
 const nestleEurope = workIndex.find((item) => item.client === "Nestlé Europe & Global Zones");
 const womensForum = workIndex.find((item) => item.client === "Women's Forum");
+const vivaTech = workIndex.find((item) => item.client === "VivaTech");
 export const visualProjects: VisualProject[] = [
   ...(nestleEurope ? [{
     id: "nescafe", title: "Nescafé Gold", client: nestleEurope.client,
@@ -199,11 +224,17 @@ export const visualProjects: VisualProject[] = [
     preview: womensForumPhoto.url, alt: womensForum.media?.alt ?? womensForum.client,
     missions: womensForum.points.map((text) => ({ text })),
   }] : []),
+  ...(vivaTech ? [{
+    id: "vivatech", title: vivaTech.client, client: "Paris",
+    org: vivaTech.org, role: vivaTech.role, period: vivaTech.period, place: vivaTech.place,
+    preview: vivaTechPhoto.url, alt: vivaTech.media?.alt ?? vivaTech.client,
+    missions: vivaTech.points.map((text) => ({ text })),
+  }] : []),
 ];
 
 /** One canonical sequence for the scroll deck and its detail panels. */
 export const stackedProjects: VisualProject[] = [
-  ...["renault", "nescafe", "womens-forum"].flatMap((id) => {
+  ...["renault", "nescafe", "womens-forum", "vivatech"].flatMap((id) => {
     const project = visualProjects.find((item) => item.id === id);
     return project ? [project] : [];
   }),

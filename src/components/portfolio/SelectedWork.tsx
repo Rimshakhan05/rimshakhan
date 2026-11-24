@@ -64,7 +64,7 @@ function FlashCard({ project, index, progress, active, reduced, playbackEnabled,
           </span>
         )}
         <span className="grid shrink-0 grid-cols-[minmax(0,1fr)_auto] items-center gap-3 border-t border-border pt-3 font-mono text-[0.65rem] uppercase text-muted-foreground">
-          <span className="min-w-0">{project.role}<span className="touch-project-badge mt-2 items-center gap-2 text-signature">VIEW PROJECT <ArrowUpRight className="h-3 w-3" /></span></span><span className="shrink-0 text-foreground">{String(index + 1).padStart(2, "0")} / 05</span>
+          <span className="min-w-0">{project.role}<span className="touch-project-badge mt-2 items-center gap-2 text-signature">VIEW PROJECT <ArrowUpRight className="h-3 w-3" /></span></span><span className="shrink-0 text-foreground">{String(index + 1).padStart(2, "0")} / 06</span>
         </span>
       </Button>
     </motion.article>
@@ -100,7 +100,7 @@ export function SelectedWork() {
       <div ref={stageRef} className="work-sticky-stage">
         <div className="work-stage-heading grid grid-cols-[minmax(0,1fr)_auto] items-end gap-4">
           <h2 className="work-section-title min-w-0 font-heavy leading-none tracking-normal" data-cursor="text">Selected Work</h2>
-          <span className="shrink-0 font-mono text-xs text-muted-foreground" aria-label="Current project" aria-live="polite">{String(active + 1).padStart(2, "0")} / 05</span>
+          <span className="shrink-0 font-mono text-xs text-muted-foreground" aria-label="Current project" aria-live="polite">{String(active + 1).padStart(2, "0")} / 06</span>
         </div>
         <div className="work-deck-stage">
           {stackedProjects.map((item, index) => <FlashCard key={item.id} project={item} index={index} progress={scrollYProgress}
