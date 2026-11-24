@@ -5,6 +5,7 @@ import { Hero } from "@/components/portfolio/Hero";
 import { Profile } from "@/components/portfolio/Profile";
 import { SelectedWork } from "@/components/portfolio/SelectedWork";
 import { BeyondTheBrief } from "@/components/portfolio/BeyondTheBrief";
+import { MyThing } from "@/components/portfolio/MyThing";
 import { Skills } from "@/components/portfolio/Skills";
 import { PageTone } from "@/components/portfolio/PageTone";
 import { ContactFooter } from "@/components/portfolio/ContactFooter";
@@ -36,6 +37,7 @@ function Index() {
         <Profile />
         <SelectedWork />
         <BeyondTheBrief />
+        <MyThing />
         <Skills />
         <ContactFooter />
       </PageTone>

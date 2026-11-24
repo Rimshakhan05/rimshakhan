@@ -4,8 +4,9 @@ export const SECTION_TONES = [
   ["profile", 1],
   ["work", 0],
   ["beyond", 1],
+  ["thing", 0],
   ["skills", 0],
-  ["contact", 0],
+  ["contact", 1],
 ] as const;
 
 export const TONE_SPRING = { stiffness: 120, damping: 24 } as const;

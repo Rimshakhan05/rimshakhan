@@ -340,3 +340,13 @@ export const storyCopy = {
     hulaStats: ["10 hours continuous", "India Book of Records · 2012"],
   },
 };
+
+export type CapabilityIcon = "target" | "orbit" | "nodes" | "eye" | "diamond" | "radar";
+export const capabilities: { first: string; second: string; icon: CapabilityIcon; text: string }[] = [
+  { first: "Brand", second: "Strategy", icon: "target", text: "We find the cultural angle, positioning, and clear reason audiences should care." },
+  { first: "360°", second: "Campaigns", icon: "orbit", text: "Taking international integrated toolkits from initial agency brief to multi-market delivery." },
+  { first: "Account", second: "Coordination", icon: "nodes", text: "Aligning Creative, Digital, CRM, and client stakeholders to keep every moving part on track." },
+  { first: "Creative", second: "Direction", icon: "eye", text: "Shaping cohesive visual storytelling, retail POSM touchpoints, and sharp brand experiences." },
+  { first: "Luxury", second: "Branding", icon: "diamond", text: "Crafting elevated brand narratives rooted in heritage, desirability, and precision." },
+  { first: "Market", second: "Benchmarking", icon: "radar", text: "Translating automotive, luxury, and cross-industry trends into actionable strategic insights." },
+];

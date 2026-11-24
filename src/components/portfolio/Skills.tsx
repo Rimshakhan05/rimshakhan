@@ -1,4 +1,4 @@
-import { competencies, languages, popBg, tools } from "@/content/portfolio";
+import { languages, popBg, tools } from "@/content/portfolio";
 import { cn } from "@/lib/utils";
 import { motion } from "framer-motion";
 import { SplitText } from "./Reveal";
@@ -19,9 +19,9 @@ export function Skills() {
       <motion.div variants={blind.section} style={{ transformPerspective: 1200, transformOrigin: "50% 0%" }} className="bg-background py-24 md:py-36">
         <motion.div variants={blind.block} {...inView} className="mb-14 px-6 md:mb-20 md:px-10">
           <motion.p variants={blind.pill} className="eyebrow mb-6">
-            04 — Toolkit
+            05 — Toolkit
           </motion.p>
-          <SplitText as="h2" className="display-xl" text="Stack & Skills" />
+          <SplitText as="h2" className="display-xl" text="Toolkit" />
         </motion.div>
 
         {/* Tools marquee */}
@@ -45,7 +45,7 @@ export function Skills() {
           </div>
         </motion.div>
 
-        <div className="grid gap-px bg-border md:grid-cols-3">
+        <div className="grid gap-px bg-border md:grid-cols-2">
           <motion.div variants={blind.block} {...inView} className="bg-background p-6 md:p-10">
             <motion.p variants={blind.pill} className="eyebrow mb-8">
               Tools &amp; platforms
@@ -58,28 +58,6 @@ export function Skills() {
                   className="rounded-full border border-border px-4 py-2 text-sm transition-colors hover:bg-foreground hover:text-background"
                 >
                   {t}
-                </motion.li>
-              ))}
-            </ul>
-          </motion.div>
-
-          <motion.div variants={blind.block} {...inView} className="bg-background p-6 md:p-10">
-            <motion.p variants={blind.pill} className="eyebrow mb-8">
-              Core competencies
-            </motion.p>
-            <ul className="divide-y divide-hairline">
-              {competencies.map((c, i) => (
-                <motion.li
-                  variants={blind.pill}
-                  key={c}
-                  className="group flex items-center justify-between py-3"
-                >
-                  <span className="text-foreground transition-transform duration-500 ease-expo group-hover:translate-x-1">
-                    {c}
-                  </span>
-                  <span className="font-mono text-xs text-muted-foreground">
-                    {String(i + 1).padStart(2, "0")}
-                  </span>
                 </motion.li>
               ))}
             </ul>

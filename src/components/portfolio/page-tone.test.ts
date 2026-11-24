@@ -15,3 +15,11 @@ describe("page tone", () => {
     expect(toneAt(5000, bands, 200)).toBe(0);
   });
 });
+
+import { SECTION_TONES } from "./page-tone";
+describe("section order", () => {
+  it("makes This Is My Thing and Toolkit black, Contact white", () => {
+    const m = Object.fromEntries(SECTION_TONES);
+    expect(m["thing"]).toBe(0); expect(m["skills"]).toBe(0); expect(m["contact"]).toBe(1);
+  });
+});
