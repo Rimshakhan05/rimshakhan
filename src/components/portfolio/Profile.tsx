@@ -1,6 +1,6 @@
 import { useRef } from "react";
 import { motion, useScroll, useTransform, type Variants } from "framer-motion";
-import portrait from "@/assets/rimsha_graduation.png.asset.json";
+import portrait from "@/assets/rimsha_graduation.jpg.asset.json";
 import { education } from "@/content/portfolio";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
