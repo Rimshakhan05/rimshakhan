@@ -423,10 +423,11 @@
   .hero-greet { font-size: 3rem; }
   .hero-greet-label { margin-top: 0.25rem; }
 }
-@media (prefers-reduced-motion: reduce) {
-  .hero-motion * { animation: none !important; }
-  .hero-greetings, .hero-geometric, .hero-flower, .hero-emblem, .hero-phrase:not([data-step="2"]) { display: none; }
-  .hero-phrase[data-step="2"] { opacity: 1; }
+/* Mobile: GPU-only layers, no per-node blur, every stage plays like desktop. */
+.hero-particle, .hero-marquee-track, .hero-disperse, .hero-corner-circle, .hero-flower, .hero-emblem, .hero-hindi-letter, .hero-phrase { will-change: transform, opacity; backface-visibility: hidden; }
+@media (max-width: 767px) {
+  .hero-phrase { filter: none !important; max-width: 90vw; }
+  .hero-greet { font-size: clamp(2.6rem, 13vw, 4.5rem); }
 }
 
 /* ---------- Intro progress bar (same clock as the hero keyframes) ---------- */
@@ -534,7 +535,7 @@
   .work-sticky-stage { padding-inline: 2rem; }
 }
 .hero-stage, .editorial-container, #profile, #skills { container-type: inline-size; }
-.hero-stage { height: 100dvh; }
+.hero-stage { height: 100dvh; min-height: 100dvh; }
 .work-section-title { font-size: clamp(1.75rem, 4cqi, 3rem); }
 .work-project-title { font-size: clamp(1.75rem, 5cqi, 3.75rem); overflow-wrap: anywhere; }
 .contact-display { font-size: clamp(2.25rem, 8cqi, 6rem); }

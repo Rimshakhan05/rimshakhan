@@ -102,8 +102,8 @@ function FlowerMorph() {
             className="hero-corner-circle"
             style={{
               "--petal-color": BLOOM[(x + 1) / 2 + (y + 1)],
-              "--corner-x": `${x * 55}cqw`,
-              "--corner-y": `${y * 55}dvh`,
+              "--corner-x": `${x * 45}vw`,
+              "--corner-y": `${y * 45}dvh`,
               "--petal-x": x < 0 ? "0%" : "44%",
               "--petal-y": y < 0 ? "0%" : "44%",
             } as CSSProperties}
