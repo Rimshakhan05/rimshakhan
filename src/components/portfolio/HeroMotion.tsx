@@ -50,13 +50,44 @@ function GeometricTracks() {
 
 const BLOOM = ["var(--bloom-1)", "var(--bloom-2)", "var(--bloom-3)", "var(--bloom-4)", "var(--bloom-5)", "var(--hero-ink)"];
 
+function Dispersing({ text }: { text: string }) {
+  const chars = Array.from(text);
+  let n = 0;
+  return (
+    <>
+      {text.split(" ").map((word, wi) => (
+        <span key={wi}>
+          {wi > 0 ? " " : null}
+          <span className="hero-phrase-word">
+            {Array.from(word).map((ch) => {
+              const k = n++;
+              const angle = (k / chars.length) * Math.PI * 2 + (k % 3) * 0.7;
+              const dist = 28 + (k % 4) * 8;
+              const sign = k % 2 ? 1 : -1;
+              return (
+                <span key={k} className="hero-disperse" style={{
+                  "--dx": `${(Math.cos(angle) * dist).toFixed(1)}cqw`,
+                  "--dy": `${(Math.sin(angle) * dist * 0.9).toFixed(1)}dvh`,
+                  "--dr": `${sign * (15 + (k * 7) % 31)}deg`,
+                } as CSSProperties}>{ch}</span>
+              );
+            })}
+          </span>
+        </span>
+      ))}
+    </>
+  );
+}
+
 function TaglineSequence() {
+  const last = heroTaglines.length - 1;
   return (
     <div className="hero-lockup">
       {heroTaglines.map((line, i) => (
-        <p key={line} data-step={i} className="hero-phrase">{line}</p>
+        <p key={line} data-step={i} className="hero-phrase">
+          {i === last ? <Dispersing text={`\u201C${line}\u201D`} /> : line}
+        </p>
       ))}
-      <p data-step={heroTaglines.length} className="hero-phrase hero-phrase-full">{heroTaglines.join(" ")}</p>
     </div>
   );
 }
