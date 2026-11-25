@@ -4,6 +4,7 @@ import {
   Link,
   createRootRouteWithContext,
   useRouter,
+  useRouterState,
   HeadContent,
   Scripts,
   type ErrorComponentProps,
@@ -13,6 +14,7 @@ import { useEffect, type ReactNode } from "react";
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { CustomCursor } from "../components/portfolio/CustomCursor";
+import { initializePageScroll } from "../lib/initial-scroll";
 
 function NotFoundComponent() {
   return (
@@ -126,6 +128,9 @@ function RootShell({ children }: { children: ReactNode }) {
 
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
+  const pathname = useRouterState({ select: (state) => state.location.pathname });
+  // Path changes reset the page; intentional same-page anchors do not.
+  useEffect(() => initializePageScroll(), [pathname]);
 
   return (
     <QueryClientProvider client={queryClient}>

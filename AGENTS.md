@@ -30,6 +30,7 @@ use the editor.
 <!-- LOVABLE:END -->
 
 ## Project rules
+- Fresh opens, reloads, cached reopens, and pathname changes reset scroll after hydration; router restoration/hash replay stay disabled while native clicked anchors remain untouched — prevents stale Contact URLs from bypassing the Hero.
 - Portfolio copy lives in `src/content/portfolio.ts`; section components in `src/components/portfolio/` only render it — keeps text edits in one place.
 - The hero "video" is a code-rendered CSS keyframe loop (`HeroMotion.tsx` + `.hero-*` keyframes in `src/styles.css`) sharing one `--hero-cycle` duration — keeps scenes in sync without a heavy video file.
 - Cursor modes are opt-in via `data-cursor="default|text|card"` (+ `data-cursor-color`, `data-cursor-label`) on elements; explicit default overrides a parent's hover mode — add attributes rather than editing the cursor.
