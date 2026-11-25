@@ -1,143 +1,148 @@
 import type { CSSProperties } from "react";
-import { heroGreetings } from "@/content/portfolio";
-import { Shape, type ShapeKind } from "./GeoShape";
+import { heroGreetings, heroTaglines } from "@/content/portfolio";
+import { HeroGlyph, type HeroGlyphKind } from "./HeroGlyph";
 
-const LINES = ["THE WORK", "OF RIMSHA"];
-const ROWS = 8;
-const COLS = 12;
-const ORDER: ShapeKind[] = ["petal", "ring", "dots", "square"];
-// Multicolour bloom; red is a minor accent (1 slot in 13).
-const BLOOM_COLORS = [
-  "text-pop-pink",
-  "text-pop-yellow",
-  "text-pop-green",
-  "text-pop-orange",
-  "text-pop-violet",
-  "text-pop-cyan",
-  "text-pop-pink",
-  "text-pop-yellow",
-  "text-pop-green",
-  "text-pop-orange",
-  "text-pop-violet",
-  "text-pop-cyan",
-  "text-pop-red",
-];
+const MOTIFS: HeroGlyphKind[] = ["flower", "ring", "cross", "circle"];
 const GREET_FONT: Record<(typeof heroGreetings)[number]["font"], string> = {
   en: "greet-en",
   ja: "greet-ja",
   hi: "greet-hi",
   fr: "greet-fr",
 };
-const GREET_DOT = ["bg-pop-pink", "bg-pop-yellow", "bg-pop-green", "bg-pop-cyan"];
+
+function GeometricTracks() {
+  return (
+    <div className="hero-geometric">
+      {[0, 1].map((row) => (
+        <div key={row} className="hero-marquee-window">
+          <div className="hero-marquee-track" data-row={row}>
+            {[0, 1].map((copy) => (
+              <div key={copy} className="hero-marquee-set">
+                {Array.from({ length: 12 }, (_, i) => {
+                  const kind = MOTIFS[(i + row) % MOTIFS.length];
+                  if (!kind) return null;
+                  const direction = (i + row) % 2 === 0 ? 1 : -1;
+                  return (
+                    <div
+                      key={i}
+                      className={`hero-particle ${i % 3 === row ? "text-hero-ink" : "text-hero-accent"}`}
+                      style={{
+                        "--flight-x": `${direction * (12 + i % 5 * 9)}cqw`,
+                        "--flight-y": `${direction * (14 + i % 4 * 8)}dvh`,
+                        "--particle-scale": 0.6 + i % 4 * 0.2,
+                        "--particle-opacity": 0.65 + i % 3 * 0.15,
+                        "--particle-phase": (i * 3 + row * 2) % 9,
+                      } as CSSProperties}
+                    >
+                      <div className="hero-particle-pulse"><HeroGlyph kind={kind} /></div>
+                    </div>
+                  );
+                })}
+              </div>
+            ))}
+          </div>
+        </div>
+      ))}
+    </div>
+  );
+}
+
+function KineticLockup() {
+  return (
+    <div className="hero-lockup">
+      {heroTaglines.map((line, li) => (
+        <p key={line} className="hero-lockup-line">
+          {line.split(" ").map((word, wi) => (
+            <span key={wi}>
+              {wi > 0 ? " " : null}
+              <span className="hero-lockup-word">
+                {Array.from(word).map((letter, ci) => (
+                  <span key={ci} className="hero-type-letter" style={{ "--letter-phase": (wi + ci + li) % 7 } as CSSProperties}>
+                    <span className="hero-type-sans">{letter}</span>
+                    <span className="hero-type-serif">{letter}</span>
+                  </span>
+                ))}
+              </span>
+            </span>
+          ))}
+        </p>
+      ))}
+    </div>
+  );
+}
+
+function FlowerMorph() {
+  return (
+    <>
+      <div className="hero-flower">
+        {[-1, 1].flatMap((y) => [-1, 1].map((x) => (
+          <div
+            key={`${x}-${y}`}
+            className="hero-corner-circle"
+            style={{
+              "--corner-x": `${x * 55}cqw`,
+              "--corner-y": `${y * 55}dvh`,
+              "--petal-x": x < 0 ? "0%" : "44%",
+              "--petal-y": y < 0 ? "0%" : "44%",
+            } as CSSProperties}
+          >
+            <span className="hero-inner-dot" />
+          </div>
+        )))}
+      </div>
+      <svg viewBox="0 0 160 160" className="hero-emblem" aria-hidden="true">
+        <circle cx="80" cy="80" r="30" fill="none" stroke="currentColor" strokeWidth="10" />
+        <circle cx="80" cy="80" r="10" className="text-hero-ink" fill="currentColor" />
+        {[[80, 15], [145, 80], [80, 145], [15, 80]].map(([cx, cy], i) => (
+          <circle key={i} cx={cx} cy={cy} r="10" fill="currentColor" />
+        ))}
+        {[[26, 26], [118, 26], [26, 118], [118, 118]].map(([x, y], i) => (
+          <rect key={i} x={x} y={y} width="16" height="16" className="text-hero-ink" fill="currentColor" />
+        ))}
+      </svg>
+    </>
+  );
+}
 
 export function HeroMotion({ paused }: { paused: boolean }) {
   return (
     <div
-      className="hero-motion pointer-events-none absolute inset-0 overflow-hidden bg-background"
+      className="hero-motion pointer-events-none absolute inset-0 overflow-hidden"
       data-paused={paused}
       aria-hidden="true"
     >
-      {/* Scene 0 — multilingual greeting */}
-      <div className="absolute inset-0 grid place-items-center text-foreground">
-        {heroGreetings.map((g, i) => (
-          <div key={g.lang} className="flex flex-col items-center [grid-area:1/1]">
-            <div className="overflow-hidden px-[0.12em] py-[0.08em]">
-              <span
-                lang={g.lang}
-                className={`hero-greet block ${GREET_FONT[g.font]}`}
-                style={{ "--i": i } as CSSProperties}
-              >
-                {g.text}
-              </span>
-            </div>
-            <span
-              className="hero-greet-label eyebrow mt-5 flex items-center gap-2"
-              style={{ "--i": i } as CSSProperties}
-            >
-              <span className={`h-1.5 w-1.5 rounded-full ${GREET_DOT[i]}`} />
-              {g.label}
-            </span>
-          </div>
-        ))}
-      </div>
-
-      {/* Scene 2 — geometric bloom */}
-      <div className="absolute left-1/2 top-1/2 flex w-[150vmax] -translate-x-1/2 -translate-y-1/2 -rotate-[14deg] flex-col">
-        {Array.from({ length: ROWS }).map((_, r) => (
-          <div
-            key={r}
-            className="hero-row flex"
-            style={{ "--dir": r % 2 === 0 ? 1 : -1 } as CSSProperties}
-          >
-            {Array.from({ length: COLS }).map((_, c) => {
-              const kind = ORDER[(r + c * 3) % 4] as ShapeKind;
-              return (
-                <div key={c} className="aspect-square w-[12.5vmax] p-[1.4vmax]">
-                  <div
-                    className={`hero-shape h-full w-full ${BLOOM_COLORS[(r * 5 + c * 7) % BLOOM_COLORS.length]}`}
-                    style={{ "--d": r + c } as CSSProperties}
-                  >
-                    <Shape kind={kind} />
-                  </div>
-                </div>
-              );
-            })}
-          </div>
-        ))}
-      </div>
-
-      {/* Scene 1 — title split */}
-      <div className="absolute inset-0 flex flex-col items-center justify-center text-center">
-        {LINES.map((line, li) => {
-          const chars = line.split("");
-          const mid = (chars.length - 1) / 2;
-          return (
-            <div key={line} className="display-hero whitespace-pre text-foreground">
-              {chars.map((ch, ci) => {
-                const off = ci - mid;
-                const style = {
-                  "--i": ci + li * 4,
-                  "--dx": `${off * 9}vw`,
-                  "--dy": `${(li === 0 ? -1 : 1) * (8 + Math.abs(off) * 3)}vh`,
-                  "--rot": `${off * 7}deg`,
-                } as CSSProperties;
-                return (
-                  <span key={ci} className="hero-letter" style={style}>
-                    {ch === " " ? "\u00A0" : ch}
-                  </span>
-                );
-              })}
-            </div>
-          );
-        })}
-      </div>
-
-      {/* Scene 3 — final line + badge */}
-      <div className="absolute inset-0 flex flex-col items-center justify-center gap-[5vh] px-6 text-center">
-        <p className="hero-final display-xl max-w-[16ch] uppercase text-foreground">
-          The part you don’t see in the brief
-        </p>
-        <svg viewBox="0 0 120 120" className="h-[14vh] w-[14vh]">
-          {[
-            { cx: 60, cy: 26, k: "text-pop-pink" },
-            { cx: 94, cy: 60, k: "text-pop-yellow" },
-            { cx: 60, cy: 94, k: "text-pop-green" },
-            { cx: 26, cy: 60, k: "text-pop-violet" },
-            { cx: 60, cy: 60, k: null },
-          ].map((d, i) => (
-            <circle
-              key={i}
-              cx={d.cx}
-              cy={d.cy}
-              r={d.k ? 20 : 9}
-              fill="currentColor"
-              className={`hero-badge-dot ${d.k ?? "text-foreground"}`}
-              style={
-                { "--i": i, transformBox: "fill-box", transformOrigin: "center" } as CSSProperties
-              }
-            />
-          ))}
-        </svg>
+      <div className="hero-scene-frame">
+        <div className="hero-greetings">
+          {heroGreetings.map((g, i) => {
+            // Segment by grapheme, never by code unit: Hindi vowel marks stay attached.
+            const graphemes = g.lang === "hi"
+              ? Array.from(new Intl.Segmenter("hi", { granularity: "grapheme" }).segment(g.text), (part) => part.segment)
+              : [];
+            return (
+              <div key={g.lang} className="hero-greeting" style={{ "--i": i } as CSSProperties}>
+                <span lang={g.lang} className={`hero-greet ${GREET_FONT[g.font]} ${g.lang === "hi" ? "hero-greet-hindi" : ""}`}>
+                  {g.lang === "hi" ? graphemes.map((part, ci) => {
+                    const offset = ci - (graphemes.length - 1) / 2;
+                    return (
+                      <span key={ci} className="hero-hindi-letter" style={{
+                        "--split-x": `${offset * 22}cqw`,
+                        "--split-y": `${(ci % 2 ? -1 : 1) * 24}dvh`,
+                        "--split-rotate": `${offset * 28}deg`,
+                      } as CSSProperties}>{part}</span>
+                    );
+                  }) : g.text}
+                </span>
+                <span className="hero-greet-label eyebrow mt-4 inline-flex items-center gap-2">
+                  <span className="h-1.5 w-1.5 rounded-full bg-hero-accent" />
+                  {g.label}
+                </span>
+              </div>
+            );
+          })}
+        </div>
+        <GeometricTracks />
+        <KineticLockup />
+        <FlowerMorph />
       </div>
     </div>
   );

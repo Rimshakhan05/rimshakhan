@@ -1,4 +1,5 @@
 # Portfolio updates
+- [x] Replace the Hero title with the five-stage multilingual/geometric loop and verify playback, looping, and phone layouts.
 - [x] Reset fresh opens/reloads to Hero and verify intentional anchors and Back to the top on desktop/mobile.
 - [x] Replace the skills list with a responsive winding trail, title-only stickers, and synchronized reversible scroll fill.
 - [x] Verify all six milestones, phone/tablet layouts, and surrounding colour transitions.

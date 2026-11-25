@@ -9,12 +9,11 @@ export function Hero() {
     <section
       id="top"
       data-cursor="text"
-      className="hero-stage relative h-[100svh] min-h-[560px] w-full overflow-hidden"
+      className="hero-stage relative h-[100dvh] w-full overflow-x-clip overflow-y-hidden"
     >
       <HeroMotion paused={paused} />
-      <div className="pointer-events-none absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-background via-background/60 to-transparent" />
 
-      <div className="absolute inset-x-0 bottom-0 grid grid-cols-[minmax(0,1fr)_auto] items-end gap-4 px-5 pb-8 sm:px-8 md:px-10 md:pb-10">
+      <div className="hero-caption absolute inset-x-0 bottom-0 grid grid-cols-[minmax(0,1fr)_auto] items-end gap-4 px-5 pb-8 sm:px-8 md:px-10 md:pb-10">
         <div className="min-w-0 max-w-2xl">
           <p className="eyebrow mb-3">Portfolio — Paris</p>
           <h1 className="text-2xl font-semibold leading-[1.15] tracking-tight text-foreground sm:text-3xl md:text-4xl lg:text-5xl">
@@ -34,7 +33,7 @@ export function Hero() {
       </div>
 
       <div className="absolute inset-x-0 bottom-0 h-[3px] bg-hairline" aria-hidden="true">
-        <div className="intro-progress h-full origin-left bg-signature" data-paused={paused} />
+        <div className="intro-progress h-full origin-left bg-hero-accent" data-paused={paused} />
       </div>
     </section>
   );

@@ -48,6 +48,9 @@
   --color-pop-cyan: var(--pop-cyan);
   --color-hairline: var(--hairline);
   --color-signature: var(--signature);
+  --color-hero-accent: var(--hero-accent);
+  --color-hero-ground: var(--hero-ground);
+  --color-hero-ink: var(--hero-ink);
 }
 
 :root {
@@ -86,6 +89,9 @@
 
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
   --hero-cycle: 10s;
+  --hero-ground: oklch(0.1448 0 0); /* #0a0a0a */
+  --hero-ink: oklch(1 0 0); /* #ffffff */
+  --hero-accent: oklch(0.6368 0.2078 25.3313); /* #ef4444 */
   --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
   --ease-in-expo: cubic-bezier(0.7, 0, 0.84, 0);
 }
@@ -277,109 +283,160 @@
   }
 }
 
-/* ---------- Hero motion piece ---------- */
+/* ---------- Hero motion piece: one 10-second clock, five seamless stages ---------- */
+.hero-stage {
+  --background: var(--hero-ground);
+  --foreground: var(--hero-ink);
+  --hero-motif-size: clamp(3rem, 9cqi, 8rem);
+  container-type: inline-size;
+  background: var(--hero-ground);
+  color: var(--hero-ink);
+}
+.hero-motion { background: var(--hero-ground); color: var(--hero-ink); }
 .hero-motion * {
   animation-duration: var(--hero-cycle);
   animation-iteration-count: infinite;
   animation-fill-mode: both;
   animation-timing-function: var(--ease-out-expo);
 }
-.hero-motion[data-paused="true"] * {
-  animation-play-state: paused;
-}
-
-/* Timeline (10s cycle): greetings 0–2s → title 2–3.5s → bloom 3.4–6.4s (3s) → final line 6.4–10s. */
-
-/* Scene 0 — "Hello" in four languages, 0.5s slot each (1/20 of the cycle). */
-.hero-greet {
-  animation-name: hero-greet;
-  animation-delay: calc(var(--i) * var(--hero-cycle) / 20);
-}
+.hero-motion[data-paused="true"] * { animation-play-state: paused; }
+.hero-scene-frame { position: absolute; inset: 4rem 0 14rem; }
+.hero-caption { background: var(--hero-ground); }
+.hero-greetings { position: absolute; inset: 0; display: grid; place-items: center; }
+.hero-greeting { grid-area: 1 / 1; text-align: center; width: 100%; }
+.hero-greet { display: block; padding: 0.12em; animation-name: hero-greet; }
+.hero-greet-label { animation-name: hero-greet-label; }
+/* Every greeting slot starts on the same clock. */
+.hero-greet, .hero-greet-label { animation-delay: calc(var(--i) * var(--hero-cycle) * 0.06); }
 @keyframes hero-greet {
-  0% { transform: translateY(110%) skewY(8deg); }
-  1.3% { transform: none; }
-  3.9% { transform: none; animation-timing-function: var(--ease-in-expo); }
-  5% { transform: translateY(-110%) skewY(-6deg); }
-  100% { transform: translateY(-110%); }
-}
-.hero-greet-label {
-  animation-name: hero-greet-label;
-  animation-delay: calc(var(--i) * var(--hero-cycle) / 20);
+  0% { opacity: 0; transform: translateY(0.4em) skewY(7deg); }
+  1.4%, 4.8% { opacity: 1; transform: none; }
+  6%, 100% { opacity: 0; transform: translateY(-0.45em) skewY(-5deg); }
 }
 @keyframes hero-greet-label {
   0% { opacity: 0; transform: translateY(0.6em); }
-  1.5% { opacity: 1; transform: none; }
-  4% { opacity: 1; transform: none; }
-  4.8%, 100% { opacity: 0; }
+  1.4%, 4.8% { opacity: 1; transform: none; }
+  6%, 100% { opacity: 0; transform: translateY(-0.6em); }
 }
-
-.hero-letter {
-  display: inline-block;
-  animation-name: hero-shatter;
-  animation-delay: calc(var(--i) * 25ms);
+.hero-greet-hindi { animation-name: hero-hindi; animation-delay: 0s; }
+.hero-hindi-letter { display: inline-block; animation-name: hero-hindi-split; }
+@keyframes hero-hindi {
+  0%, 18% { opacity: 0; transform: translateY(0.4em); }
+  19.4%, 24% { opacity: 1; transform: none; }
+  25%, 100% { opacity: 0; }
 }
-@keyframes hero-shatter {
-  0%, 20% { opacity: 0; transform: translateY(0.4em); filter: blur(6px); }
-  23.5% { opacity: 1; transform: none; filter: blur(0); }
-  29% { opacity: 1; transform: none; filter: blur(0); }
-  34% {
-    opacity: 0;
-    transform: translate(var(--dx), var(--dy)) rotate(var(--rot));
-    filter: blur(10px);
-  }
-  100% { opacity: 0; transform: translate(var(--dx), var(--dy)); }
+@keyframes hero-hindi-split {
+  0%, 21.5% { transform: none; opacity: 1; }
+  25%, 100% { transform: translate3d(var(--split-x), var(--split-y), 0) rotate(var(--split-rotate)) scale(1.8); opacity: 0; }
 }
-
-.hero-row {
-  animation-name: hero-row-drift;
-  animation-timing-function: linear;
+/* Each particle lands in its marquee slot; duplicate sets keep both tracks filled. */
+.hero-geometric { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center; gap: 1rem; animation-name: hero-geometric; }
+.hero-marquee-window { width: 100%; overflow: visible; }
+.hero-marquee-track { display: flex; width: max-content; animation-name: hero-track-left; animation-timing-function: linear; }
+.hero-marquee-track[data-row="1"] { animation-name: hero-track-right; }
+.hero-marquee-set { display: flex; flex: 0 0 auto; }
+.hero-particle { width: var(--hero-motif-size); height: var(--hero-motif-size); margin-inline: calc(var(--hero-motif-size) * 0.14); flex: 0 0 auto; animation-name: hero-particle; animation-delay: calc(var(--particle-phase) * 12ms); }
+.hero-particle-pulse { width: 100%; height: 100%; animation-name: hero-pulse; animation-delay: calc(var(--particle-phase) * 12ms); }
+@keyframes hero-geometric {
+  0%, 22% { opacity: 0; }
+  24%, 57% { opacity: 1; }
+  61%, 100% { opacity: 0; }
 }
-@keyframes hero-row-drift {
-  0%, 34% { transform: translateX(calc(var(--dir) * -6vmax)); }
-  64%, 100% { transform: translateX(calc(var(--dir) * 6vmax)); }
+@keyframes hero-particle {
+  0%, 22% { opacity: 0; transform: translate3d(var(--flight-x), var(--flight-y), 0) scale(0) rotate(-140deg); }
+  27% { opacity: var(--particle-opacity); transform: translate3d(calc(var(--flight-x) * 0.65), calc(var(--flight-y) * 0.65), 0) scale(var(--particle-scale)) rotate(-55deg); }
+  37% { opacity: 1; transform: translate3d(calc(var(--flight-x) * 0.18), calc(var(--flight-y) * 0.18), 0) scale(0.8) rotate(45deg); }
+  44%, 57% { opacity: 1; transform: none; }
+  61%, 100% { opacity: 0; transform: scale(0.25) rotate(90deg); }
 }
-
-/* 3s burst: 34%–60.8% of the cycle plus up to ~0.32s of stagger. */
-.hero-shape {
-  animation-name: hero-bloom;
-  animation-delay: calc(var(--d) * 18ms);
+@keyframes hero-track-left {
+  0%, 22% { transform: translateX(-12%); }
+  44% { transform: translateX(-24%); }
+  61%, 100% { transform: translateX(-50%); }
 }
-@keyframes hero-bloom {
-  0%, 34% { transform: scale(0) rotate(-90deg); opacity: 0; animation-timing-function: var(--ease-spring); }
-  40% { transform: scale(1) rotate(0deg); opacity: 1; animation-timing-function: var(--ease-spring); }
-  46% { transform: scale(0.7) rotate(60deg); animation-timing-function: var(--ease-spring); }
-  52% { transform: scale(1.05) rotate(120deg); }
-  57% { transform: scale(1) rotate(180deg); opacity: 1; animation-timing-function: var(--ease-in-expo); }
-  60.8% { transform: scale(0) rotate(240deg); opacity: 0; }
-  100% { transform: scale(0); opacity: 0; }
+@keyframes hero-track-right {
+  0%, 22% { transform: translateX(-38%); }
+  44% { transform: translateX(-26%); }
+  61%, 100% { transform: translateX(0); }
 }
-
-.hero-final {
-  animation-name: hero-final;
+@keyframes hero-pulse {
+  0%, 44% { transform: scale(1); }
+  47% { transform: scale(0.82) rotate(-8deg); }
+  50% { transform: scale(1) rotate(0); }
+  53% { transform: scale(0.82) rotate(8deg); }
+  57%, 100% { transform: scale(1); }
 }
-@keyframes hero-final {
-  0%, 63% { opacity: 0; transform: translateY(0.5em); filter: blur(8px); }
-  67% { opacity: 1; transform: none; filter: blur(0); }
-  96% { opacity: 1; transform: none; filter: blur(0); }
-  100% { opacity: 0; filter: blur(6px); }
+.hero-lockup { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 1.75rem; padding-inline: 1.25rem; text-align: center; animation-name: hero-lockup; }
+.hero-lockup-line { font-family: var(--font-display); font-weight: 900; font-stretch: 85%; font-size: clamp(1.25rem, 5cqi, 4.75rem); line-height: 1.04; max-width: 19ch; text-wrap: balance; letter-spacing: 0; }
+.hero-lockup-line + .hero-lockup-line { color: var(--hero-accent); }
+.hero-lockup-word { display: inline-block; white-space: nowrap; }
+.hero-type-letter { position: relative; display: inline-block; }
+.hero-type-sans { animation-name: hero-type-sans; }
+.hero-type-serif { position: absolute; inset: 0; font-family: "Instrument Serif", Georgia, serif; font-style: italic; font-weight: 400; animation-name: hero-type-serif; }
+.hero-type-sans, .hero-type-serif { animation-delay: calc(var(--letter-phase) * 20ms); }
+@keyframes hero-lockup {
+  0%, 59% { opacity: 0; transform: translateY(2rem) scale(0.96); }
+  63%, 76% { opacity: 1; transform: none; }
+  79%, 100% { opacity: 0; transform: translateY(-1rem) scale(0.98); }
 }
-
-.hero-badge-dot {
-  animation-name: hero-badge;
-  animation-delay: calc(var(--i) * 70ms);
+@keyframes hero-type-sans {
+  0%, 62% { opacity: 1; }
+  62.1%, 64% { opacity: 0; }
+  64.1%, 66% { opacity: 1; }
+  66.1%, 68% { opacity: 0; }
+  68.1%, 100% { opacity: 1; }
 }
-@keyframes hero-badge {
-  0%, 66% { transform: scale(0); opacity: 0; animation-timing-function: var(--ease-spring); }
-  70% { transform: scale(1); opacity: 1; }
-  96% { transform: scale(1); opacity: 1; }
-  100% { transform: scale(0); opacity: 0; }
+@keyframes hero-type-serif {
+  0%, 62% { opacity: 0; }
+  62.1%, 64% { opacity: 1; }
+  64.1%, 66% { opacity: 0; }
+  66.1%, 68% { opacity: 1; }
+  68.1%, 100% { opacity: 0; }
 }
-
+.hero-flower { --flower-size: min(65cqi, 34dvh, 22rem); position: absolute; width: var(--flower-size); height: var(--flower-size); left: 50%; top: 50%; margin-left: calc(var(--flower-size) / -2); margin-top: calc(var(--flower-size) / -2); animation-name: hero-flower; }
+.hero-corner-circle { position: absolute; width: 56%; height: 56%; border-radius: 50%; background: var(--hero-accent); left: var(--petal-x); top: var(--petal-y); animation-name: hero-corner; }
+.hero-inner-dot { position: absolute; width: 10%; height: 10%; border-radius: 50%; background: var(--hero-ink); left: 45%; top: 45%; animation-name: hero-inner-dot; }
+@keyframes hero-corner {
+  0%, 77% { opacity: 0; transform: translate3d(var(--corner-x), var(--corner-y), 0) scale(2.4); }
+  79% { opacity: 1; transform: translate3d(var(--corner-x), var(--corner-y), 0) scale(2.4); }
+  87%, 100% { opacity: 1; transform: none; }
+}
+@keyframes hero-flower {
+  0%, 87% { opacity: 1; transform: rotate(0) scale(1); }
+  92% { opacity: 1; transform: rotate(135deg) scale(0.55); }
+  95%, 100% { opacity: 0; transform: rotate(180deg) scale(0.3); }
+}
+@keyframes hero-inner-dot {
+  0%, 85% { opacity: 0; transform: scale(0); }
+  88%, 100% { opacity: 1; transform: scale(1); }
+}
+.hero-emblem { position: absolute; width: min(40cqi, 22dvh, 14rem); aspect-ratio: 1; left: 50%; top: 50%; animation-name: hero-emblem; color: var(--hero-accent); }
+@keyframes hero-emblem {
+  0%, 91% { opacity: 0; transform: translate(-50%, -50%) rotate(-45deg) scale(0.5); }
+  95%, 97% { opacity: 1; transform: translate(-50%, -50%) rotate(0) scale(1); }
+  100% { opacity: 0; transform: translate(-50%, -50%) rotate(45deg) scale(0.4); }
+}
+@media (max-width: 639px) {
+  .hero-scene-frame { inset: 4rem 0 13rem; }
+  .hero-lockup { gap: 1.4rem; }
+  .hero-lockup-line { font-size: 1.6rem; }
+  .hero-caption h1 { font-size: 1.4rem; }
+  .hero-geometric { gap: 0.7rem; }
+}
+@media (max-height: 600px) {
+  .hero-scene-frame { inset: 3.5rem 0 9rem; }
+  .hero-caption { padding-bottom: 1rem; }
+  .hero-caption h1 { font-size: 1.15rem; }
+  .hero-caption .eyebrow { margin-bottom: 0.5rem; }
+  .hero-lockup { gap: 0.75rem; }
+  .hero-lockup-line { font-size: 1.25rem; }
+  .hero-greet { font-size: 3rem; }
+  .hero-greet-label { margin-top: 0.25rem; }
+}
 @media (prefers-reduced-motion: reduce) {
   .hero-motion * { animation: none !important; }
-  .hero-letter, .hero-shape, .hero-greet-label { opacity: 0; }
-  .hero-greet { transform: translateY(110%); }
-  .hero-final, .hero-badge-dot { opacity: 1; transform: none; }
+  .hero-greetings, .hero-geometric, .hero-flower, .hero-emblem, .hero-type-serif { display: none; }
+  .hero-lockup { opacity: 1; transform: none; }
 }
 
 /* ---------- Intro progress bar (same clock as the hero keyframes) ---------- */

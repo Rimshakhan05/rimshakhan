@@ -32,7 +32,7 @@ use the editor.
 ## Project rules
 - Fresh opens, reloads, cached reopens, and pathname changes reset scroll after hydration; router restoration/hash replay stay disabled while native clicked anchors remain untouched — prevents stale Contact URLs from bypassing the Hero.
 - Portfolio copy lives in `src/content/portfolio.ts`; section components in `src/components/portfolio/` only render it — keeps text edits in one place.
-- The hero "video" is a code-rendered CSS keyframe loop (`HeroMotion.tsx` + `.hero-*` keyframes in `src/styles.css`) sharing one `--hero-cycle` duration — keeps scenes in sync without a heavy video file.
+- The hero uses scoped palette tokens and a code-rendered five-stage CSS loop with one `--hero-cycle` clock; greeting slots, particle-to-marquee tracks, lockup, and flower/emblem all share it — keeps pause and seamless replay synchronized without video files.
 - Cursor modes are opt-in via `data-cursor="default|text|card"` (+ `data-cursor-color`, `data-cursor-label`) on elements; explicit default overrides a parent's hover mode — add attributes rather than editing the cursor.
 - Touch feedback uses a separate passive touch-listener layer with motion values; never prevent default gestures or enable Contact's magnetic drag on coarse pointers, so native page scrolling stays intact.
 - Responsive type uses container-relative bounded sizes and sticky stages use dynamic viewport height; stable small-viewport scroll tracks retain deterministic deck segments during browser toolbar changes.
