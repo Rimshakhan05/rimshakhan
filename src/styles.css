@@ -628,7 +628,6 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .intro-progress { animation: none; transform: scaleX(1); }
   html { scroll-behavior: auto; }
 }
 
