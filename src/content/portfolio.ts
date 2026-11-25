@@ -31,8 +31,9 @@ export const heroGreetings = [
 ] as const;
 
 export const heroTaglines = [
-  "THE MOMENTS WHEN MY BRAIN IS BRAINING",
-  "THE PART YOU DON’T SEE IN THE BRIEF",
+  "Featuring",
+  "The moments",
+  "When my brain is braining",
 ] as const;
 
 export const featuredRole = {

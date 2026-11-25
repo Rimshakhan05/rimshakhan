@@ -25,8 +25,9 @@ function GeometricTracks() {
                   return (
                     <div
                       key={i}
-                      className={`hero-particle ${i % 3 === row ? "text-hero-ink" : "text-hero-accent"}`}
+                      className="hero-particle"
                       style={{
+                        color: BLOOM[(i + row * 2) % BLOOM.length],
                         "--flight-x": `${direction * (12 + i % 5 * 9)}cqw`,
                         "--flight-y": `${direction * (14 + i % 4 * 8)}dvh`,
                         "--particle-scale": 0.6 + i % 4 * 0.2,
@@ -47,26 +48,15 @@ function GeometricTracks() {
   );
 }
 
-function KineticLockup() {
+const BLOOM = ["var(--bloom-1)", "var(--bloom-2)", "var(--bloom-3)", "var(--bloom-4)", "var(--bloom-5)", "var(--hero-ink)"];
+
+function TaglineSequence() {
   return (
     <div className="hero-lockup">
-      {heroTaglines.map((line, li) => (
-        <p key={line} className="hero-lockup-line">
-          {line.split(" ").map((word, wi) => (
-            <span key={wi}>
-              {wi > 0 ? " " : null}
-              <span className="hero-lockup-word">
-                {Array.from(word).map((letter, ci) => (
-                  <span key={ci} className="hero-type-letter" style={{ "--letter-phase": (wi + ci + li) % 7 } as CSSProperties}>
-                    <span className="hero-type-sans">{letter}</span>
-                    <span className="hero-type-serif">{letter}</span>
-                  </span>
-                ))}
-              </span>
-            </span>
-          ))}
-        </p>
+      {heroTaglines.map((line, i) => (
+        <p key={line} data-step={i} className="hero-phrase">{line}</p>
       ))}
+      <p data-step={heroTaglines.length} className="hero-phrase hero-phrase-full">{heroTaglines.join(" ")}</p>
     </div>
   );
 }
@@ -80,6 +70,7 @@ function FlowerMorph() {
             key={`${x}-${y}`}
             className="hero-corner-circle"
             style={{
+              "--petal-color": BLOOM[(x + 1) / 2 + (y + 1)],
               "--corner-x": `${x * 55}cqw`,
               "--corner-y": `${y * 55}dvh`,
               "--petal-x": x < 0 ? "0%" : "44%",
@@ -94,10 +85,10 @@ function FlowerMorph() {
         <circle cx="80" cy="80" r="30" fill="none" stroke="currentColor" strokeWidth="10" />
         <circle cx="80" cy="80" r="10" className="text-hero-ink" fill="currentColor" />
         {[[80, 15], [145, 80], [80, 145], [15, 80]].map(([cx, cy], i) => (
-          <circle key={i} cx={cx} cy={cy} r="10" fill="currentColor" />
+          <circle key={i} cx={cx} cy={cy} r="10" fill={BLOOM[(i + 1) % 5]} />
         ))}
         {[[26, 26], [118, 26], [26, 118], [118, 118]].map(([x, y], i) => (
-          <rect key={i} x={x} y={y} width="16" height="16" className="text-hero-ink" fill="currentColor" />
+          <rect key={i} x={x} y={y} width="16" height="16" fill={BLOOM[(i + 3) % 5]} />
         ))}
       </svg>
     </>
@@ -141,7 +132,7 @@ export function HeroMotion({ paused }: { paused: boolean }) {
           })}
         </div>
         <GeometricTracks />
-        <KineticLockup />
+        <TaglineSequence />
         <FlowerMorph />
       </div>
     </div>
