@@ -19,6 +19,22 @@ const stagger = (each: number, delayChildren = 0): Variants => ({
   show: { transition: { staggerChildren: each, delayChildren } },
 });
 
+/** Portrait tiles converge once; their stationary observer never watches clipped pixels. */
+export const PROFILE_ASSEMBLY_VIEWPORT = { once: true, amount: 0.35 } as const;
+export const profileAssembly = {
+  tiles: stagger(0.04),
+  tile: {
+    hidden: (i: number) => ({
+      x: `${[ -24, 12, 23, -19, 11, 24, -22, -12, 20 ][i] ?? 12}%`,
+      y: `${[ -16, -18, -12, 10, -9, 12, 18, 14, 16 ][i] ?? 10}%`,
+      rotate: [ -7, 5, 9, -5, 4, -8, 6, -9, 7 ][i] ?? 4,
+      scale: 0.9,
+      opacity: 0,
+    }),
+    show: { x: "0%", y: "0%", rotate: 0, scale: 1, opacity: 1, transition: { duration: 1.65, ease: [0.22, 1, 0.36, 1] } },
+  } satisfies Variants,
+};
+
 /** Profile content rises inside a stationary section; no perspective at the Work boundary. */
 export const curtain = {
   section: {

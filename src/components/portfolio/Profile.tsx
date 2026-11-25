@@ -1,7 +1,7 @@
-import { useRef } from "react";
-import { motion, useScroll, useTransform, type Variants } from "framer-motion";
-import portrait from "@/assets/rimsha_graduation.jpg.asset.json";
+import { motion, type Variants } from "framer-motion";
 import { education } from "@/content/portfolio";
+import { PortraitAssembly } from "./PortraitAssembly";
+import { PROFILE_ASSEMBLY_VIEWPORT } from "./motion";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 const VIEW = { once: false, amount: 0.15 } as const;
@@ -16,46 +16,24 @@ const rule: Variants = {
 };
 
 export function Profile() {
-  const ref = useRef<HTMLElement>(null);
-  const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end start"] });
-  const y = useTransform(scrollYProgress, [0, 1], [-20, 20]);
-  const scale = useTransform(scrollYProgress, [0, 0.5], [1.06, 1]);
-
   return (
     <section
-      ref={ref}
       id="profile"
       className="relative z-0 overflow-x-clip bg-background px-5 py-24 text-foreground sm:px-8 md:px-10 md:py-36"
     >
-      <div className="grid min-w-0 gap-12 lg:grid-cols-12 lg:gap-10">
+      <div className="grid min-w-0 gap-12 md:grid-cols-2 lg:grid-cols-12 lg:gap-10">
         <div className="min-w-0 lg:col-span-5">
           <motion.p variants={rise} initial="hidden" whileInView="show" viewport={VIEW} className="eyebrow mb-6">
             <span className="text-foreground">01</span> — Profile
           </motion.p>
-          <motion.div initial="hidden" whileInView="show" viewport={VIEW}>
-          <motion.div
-            variants={{ hidden: { clipPath: "inset(100% 0% 0% 0%)" }, show: { clipPath: "inset(0% 0% 0% 0%)", transition: { duration: 0.75, ease: EASE } } }}
-            className="relative mx-auto aspect-[3/4] w-full max-w-md overflow-hidden bg-muted"
-            data-cursor="card"
-            data-cursor-color="pink"
-            data-cursor-label="HELLO, I’M RIMSHA"
-          >
-            <motion.img
-              src={portrait.url}
-              alt="Rimsha Khan at her graduation, raising her cap"
-              loading="lazy"
-              style={{ y, scale }}
-              className="profile-portrait h-full w-full object-cover object-top"
-            />
-          </motion.div>
-          </motion.div>
+          <PortraitAssembly />
         </div>
 
         <motion.div
           variants={list}
           initial="hidden"
           whileInView="show"
-          viewport={VIEW}
+          viewport={PROFILE_ASSEMBLY_VIEWPORT}
           className="flex min-w-0 flex-col justify-center lg:col-span-7 lg:pl-10"
         >
           <motion.h2 variants={rise} className="display-lg mb-10">Education</motion.h2>

@@ -1,7 +1,14 @@
 import { describe, expect, it } from "vitest";
-import { ELASTIC_SPRING, SECTION_VIEWPORT, VIEWPORT, WORK_VIEWPORT, WORK_TRANSITION, workEntrance } from "./motion";
+import { ELASTIC_SPRING, SECTION_VIEWPORT, VIEWPORT, WORK_VIEWPORT, WORK_TRANSITION, workEntrance, PROFILE_ASSEMBLY_VIEWPORT, profileAssembly } from "./motion";
 
 describe("Repeated section motion", () => {
+  it("locks the portrait after its first entrance at 35% visibility", () => {
+    expect(PROFILE_ASSEMBLY_VIEWPORT).toEqual({ once: true, amount: 0.35 });
+  });
+  it("converges portrait tiles in 1.65 seconds with a 0.04-second stagger", () => {
+    expect(profileAssembly.tile.show).toMatchObject({ x: "0%", y: "0%", rotate: 0, scale: 1, opacity: 1, transition: { duration: 1.65, ease: [0.22, 1, 0.36, 1] } });
+    expect(profileAssembly.tiles["show"]).toMatchObject({ transition: { staggerChildren: 0.04 } });
+  });
   it("replays element entrances on every scroll pass at 20% visibility", () => {
     expect(VIEWPORT.once).toBe(false);
     expect(VIEWPORT.amount).toBe(0.2);

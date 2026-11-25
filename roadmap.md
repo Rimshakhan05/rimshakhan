@@ -28,3 +28,4 @@
 - [x] Upgrade Contact with a reversible curtain, monochrome bloom, masked words, and footer cascade.
 - [x] Verify Contact replay, hover interactions, back-to-top, and desktop/mobile layouts.- [x] Morph the whole page black/white with scroll across every section.
 - [x] Add the updated static CV, prominent Resume action, and quick download; verify desktop/mobile opening and return-to-top.
+- [x] Assemble the Profile portrait once from nine tiles beside unchanged Education; verify permanent lock and phone/tablet layouts.
