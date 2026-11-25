@@ -645,3 +645,6 @@
 .beyond-flip { perspective: 1200px; -webkit-tap-highlight-color: transparent; }
 @media (min-width: 640px) {
 }
+
+/* Contact anchor words: black letters on a signature-red underline accent. */
+.contact-anchor { background: linear-gradient(var(--signature), var(--signature)) left 92% / 100% 0.07em no-repeat; }

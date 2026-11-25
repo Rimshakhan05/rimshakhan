@@ -1,9 +1,9 @@
-import { useEffect, useRef, useState, type PointerEvent } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import {
   motion,
-  useMotionValue,
+  useAnimationControls,
+  type LegacyAnimationControls as AnimationControls,
   useScroll,
-  useSpring,
   useTransform,
   type MotionValue,
   type Variants,
@@ -34,65 +34,90 @@ const still: Variants = {
 
 const MOTIF: ShapeKind[] = ["petal", "ring", "dots", "square"];
 
-/** Separate scroll, mask and magnetic layers keep every transform independent. */
+const ANCHORS = new Set(["BRIEF", "STRATEGY"]);
+const PLAY_SPRING = { type: "spring", stiffness: 320, damping: 14 } as const;
+/** Deterministic per-letter tilt so server and client render identically. */
+const tilt = (n: number) => ((Math.sin(n * 12.9898) * 43758.5453) % 1) * 10;
+
+const charVariants: Variants = {
+  hidden: (n: number) => ({ y: 40, opacity: 0, rotate: tilt(n), scaleY: 1.25 }),
+  show: { y: 0, opacity: 1, rotate: 0, scaleY: 1, transition: { type: "spring", stiffness: 260, damping: 16 } },
+};
+
+function Letter({ ch, n, anchor, reduce, register }: {
+  ch: string; n: number; anchor: boolean; reduce: boolean; register: (n: number, c: AnimationControls) => void;
+}) {
+  const controls = useAnimationControls();
+  useEffect(() => register(n, controls), [n, controls, register]);
+  return (
+    <motion.span custom={n} variants={reduce ? still : charVariants} className="inline-block origin-bottom">
+      <motion.span data-char={n} animate={controls} className="inline-block origin-bottom">
+        {anchor && !reduce ? (
+          <motion.span className="inline-block origin-bottom"
+            animate={{ y: [0, -5, 0], rotate: [-3, 3, -3], scaleY: [1, 1.08, 1] }}
+            transition={{ duration: 2.4, repeat: Infinity, ease: "easeInOut", delay: (n % 9) * 0.12 }}>
+            {ch}
+          </motion.span>
+        ) : ch}
+      </motion.span>
+    </motion.span>
+  );
+}
+
+/** Character-split headline: elastic entrance, ambient anchor words, and letter "play" on hover/touch. */
 function KineticLine({ text, drift }: { text: string; drift: MotionValue<number> }) {
   const reduce = useContactReducedMotion();
-  const [fine, setFine] = useState(false);
-  useEffect(() => {
-    const query = window.matchMedia("(hover: hover) and (pointer: fine)");
-    const update = () => setFine(query.matches);
-    update();
-    query.addEventListener("change", update);
-    return () => query.removeEventListener("change", update);
-  }, []);
-  const mx = useMotionValue(0);
-  const my = useMotionValue(0);
-  const spring = { stiffness: 150, damping: 15, mass: 0.6 };
-  const x = useSpring(mx, spring);
-  const y = useSpring(my, spring);
-  const rotateY = useTransform(x, [-24, 24], [-5, 5]);
-  const rotateX = useTransform(y, [-14, 14], [6, -6]);
-  const onMove = (e: PointerEvent<HTMLDivElement>) => {
-    if (reduce || e.pointerType !== "mouse") return;
-    const r = e.currentTarget.getBoundingClientRect();
-    mx.set(((e.clientX - r.left) / r.width - 0.5) * 24);
-    my.set(((e.clientY - r.top) / r.height - 0.5) * 14);
-  };
-  const reset = () => { mx.set(0); my.set(0); };
+  const controls = useRef(new Map<number, AnimationControls>());
+  const last = useRef(-1);
+  const register = useCallback((n: number, c: AnimationControls) => { controls.current.set(n, c); }, []);
 
+  const play = (n: number) => {
+    if (reduce || n === last.current) return;
+    last.current = n;
+    [n - 1, n, n + 1].forEach((k) => {
+      const c = controls.current.get(k);
+      if (!c) return;
+      const main = k === n;
+      const dir = k % 2 ? 1 : -1;
+      void c.start({ y: main ? -12 : -5, scaleY: main ? 1.18 : 1.07, scaleX: main ? 0.92 : 0.97, rotate: (main ? 8 : 3) * dir, color: "#ef4444", transition: PLAY_SPRING })
+        .then(() => c.start({ y: 0, scaleY: 1, scaleX: 1, rotate: 0, color: "#0a0a0a", transition: PLAY_SPRING, transitionEnd: { color: "" } }));
+    });
+  };
+  const hit = (x: number, y: number) => {
+    const el = document.elementFromPoint(x, y)?.closest<HTMLElement>("[data-char]");
+    if (el) play(Number(el.dataset["char"]));
+  };
+
+  let n = 0;
   return (
-    <motion.div
-      initial={reduce ? false : "hidden"}
-      whileInView="show"
-      {...(reduce ? { animate: "show" } : {})}
-      viewport={CONTACT_VIEWPORT}
-      variants={reduce ? still : stage.words}
-      className="max-w-full"
-    >
-      <motion.div style={{ x: reduce ? 0 : drift }} viewport={CONTACT_VIEWPORT}>
-        <motion.div
-          drag={reduce || !fine ? false : "x"}
-          dragSnapToOrigin
-          dragElastic={0.2}
-          dragTransition={{ bounceStiffness: 260, bounceDamping: 12 }}
-          onPointerMove={onMove}
-          onPointerLeave={reset}
-          data-cursor="text"
-          style={reduce ? {} : { x, y, rotateX, rotateY, transformPerspective: 800 }}
-          whileHover={{ scale: reduce ? 1 : 1.01 }}
-          viewport={CONTACT_VIEWPORT}
-          transition={{ type: "spring", stiffness: 200, damping: 18 }}
-          className="contact-display flex w-fit max-w-full select-none flex-wrap gap-x-[0.22em] font-heavy uppercase leading-[0.98] tracking-normal text-foreground"
-          aria-label={`${text}.`}
-        >
-          {text.split(" ").map((word, i, words) => (
-            <span key={`${word}-${i}`} className="-my-[0.12em] overflow-hidden py-[0.12em]" aria-hidden="true">
-              <motion.span variants={reduce ? still : stage.word} viewport={CONTACT_VIEWPORT} className="inline-block origin-bottom-left">
-                {word}{i === words.length - 1 ? "." : ""}
-              </motion.span>
+    <motion.div style={{ x: reduce ? 0 : drift }} className="max-w-full">
+      <motion.div
+        initial={reduce ? false : "hidden"}
+        whileInView="show"
+        {...(reduce ? { animate: "show" } : {})}
+        viewport={{ once: false, amount: 0.2 }}
+        transition={{ staggerChildren: 0.025 }}
+        variants={{ hidden: {}, show: { transition: { staggerChildren: 0.025 } } }}
+        onPointerMove={(e) => { if (e.pointerType === "mouse") hit(e.clientX, e.clientY); }}
+        onPointerLeave={() => { last.current = -1; }}
+        onTouchStart={(e) => { const t = e.touches[0]; if (t) hit(t.clientX, t.clientY); }}
+        onTouchMove={(e) => { const t = e.touches[0]; if (t) hit(t.clientX, t.clientY); }}
+        onTouchEnd={() => { last.current = -1; }}
+        data-cursor="text"
+        className="contact-display flex w-fit max-w-full select-none flex-wrap gap-x-[0.22em] font-heavy uppercase leading-[0.98] tracking-normal text-foreground"
+        aria-label={`${text}.`}
+      >
+        {text.split(" ").map((word, i, words) => {
+          const clean = word.replace(/[^A-Z']/gi, "").toUpperCase();
+          const anchor = ANCHORS.has(clean);
+          const chars = [...word + (i === words.length - 1 ? "." : "")];
+          return (
+            <span key={`${word}-${i}`} aria-hidden="true"
+              className={cn("inline-block whitespace-nowrap", anchor && "contact-anchor")}>
+              {chars.map((ch) => { const k = n++; return <Letter key={k} ch={ch} n={k} anchor={anchor && ch !== "."} reduce={reduce} register={register} />; })}
             </span>
-          ))}
-        </motion.div>
+          );
+        })}
       </motion.div>
     </motion.div>
   );
