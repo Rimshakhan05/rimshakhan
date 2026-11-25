@@ -8,7 +8,7 @@ import {
   type MotionValue,
   type Variants,
 } from "framer-motion";
-import { ArrowUp, ArrowUpRight, Check, Copy } from "lucide-react";
+import { ArrowUp, ArrowUpRight, Check, Copy, Download } from "lucide-react";
 import { contact } from "@/content/portfolio";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
@@ -210,9 +210,18 @@ export function ContactFooter() {
             <motion.a variants={reduce ? still : stage.item} viewport={CONTACT_VIEWPORT} href={contact.linkedin} target="_blank" rel="noopener noreferrer" className={footerLink}>
               LinkedIn <ArrowUpRight className="h-3.5 w-3.5" />
             </motion.a>
-            <motion.a variants={reduce ? still : stage.item} viewport={CONTACT_VIEWPORT} href={contact.cv} target="_blank" rel="noreferrer" className={footerLink}>
-              Resume / CV <ArrowUpRight className="h-3.5 w-3.5" />
-            </motion.a>
+            <motion.div variants={reduce ? still : stage.item} viewport={CONTACT_VIEWPORT} className="flex items-center gap-3">
+              <Button asChild variant="ghost" className="link-underline group min-h-11 rounded-none border-b border-foreground px-3 font-mono text-sm font-semibold uppercase tracking-normal text-foreground hover:bg-transparent hover:text-signature active:text-signature">
+                <a href={contact.cv} target="_blank" rel="noopener noreferrer" data-cursor="default">
+                  {contact.resumeLabel} <ArrowUpRight className="transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+                </a>
+              </Button>
+              <Button asChild variant="ghost" size="icon" className="min-h-11 min-w-11 rounded-none text-foreground hover:bg-transparent hover:text-signature active:text-signature">
+                <a href={contact.cv} download="Rimsha_Khan_CV.pdf" aria-label={contact.resumeDownloadLabel} title={contact.resumeDownloadLabel} data-cursor="default">
+                  <Download />
+                </a>
+              </Button>
+            </motion.div>
             <motion.span variants={reduce ? still : stage.item} viewport={CONTACT_VIEWPORT} className="font-mono text-xs text-muted-foreground">© {new Date().getFullYear()} Rimsha Khan</motion.span>
           </motion.div>
           <motion.div variants={reduce ? still : stage.item} viewport={CONTACT_VIEWPORT} initial="rest" whileHover="hover" animate="rest" className="self-start sm:self-auto">

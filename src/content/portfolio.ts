@@ -1,7 +1,6 @@
 import nescafeCampaign from "@/assets/nescafe_gold_campaign.png.asset.json";
 import womensForumPhoto from "@/assets/womens_forum_global_meeting.png.asset.json";
 import vivaTechPhoto from "@/assets/vivatech_volunteer_captain.png.asset.json";
-import cvFile from "@/assets/Rimsha_Khan_CV.pdf.asset.json";
 import nescafeVideo from "@/assets/nescafe_video.jpg.asset.json";
 import renaultVideo from "@/assets/renault_video.jpg.asset.json";
 import nescafeFilm from "@/assets/nescafe_gold_campaign.mp4.asset.json";
@@ -10,7 +9,9 @@ import renaultFilm from "@/assets/renault_twingo_campaign.mp4.asset.json";
 export const contact = {
   email: "rimsha05khan@gmail.com",
   linkedin: "https://www.linkedin.com/in/rimsha-khan-/",
-  cv: cvFile.url,
+  cv: "/Rimsha_Khan_CV.pdf",
+  resumeLabel: "Resume",
+  resumeDownloadLabel: "Download CV",
   location: "Paris, France",
   /** Oversized stacked statement; each line ends in a coloured full stop. */
   statement: [
