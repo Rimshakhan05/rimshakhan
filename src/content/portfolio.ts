@@ -258,6 +258,16 @@ export const stackedProjects: VisualProject[] = [
 
 export const projectCopy = { back: "Back to Selected Work", missions: "Key missions", watch: "Watch on YouTube" };
 
+export const workRailCopy = { discover: "View project", previous: "Previous project", next: "Next project" };
+export const projectTags: Record<string, string[]> = {
+  renault: ["strategy", "campaign"],
+  nescafe: ["campaign", "insights"],
+  "womens-forum": ["luxury", "events"],
+  vivatech: ["technology", "leadership"],
+  ketto: ["PR", "fundraising"],
+  "nestle-asia": ["insights", "communication"],
+};
+
 export const education = [
   {
     degree: "MBA - International Communication (Luxury & Brand Management) - Alternance Track",

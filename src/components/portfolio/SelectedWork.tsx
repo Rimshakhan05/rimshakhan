@@ -1,88 +1,71 @@
 import { useEffect, useRef, useState } from "react";
-import { motion, useInView, useMotionValueEvent, useScroll, useTransform, type MotionValue } from "framer-motion";
-import { ArrowUpRight } from "lucide-react";
-import { stackedProjects, type VisualProject } from "@/content/portfolio";
+import { motion, useInView } from "framer-motion";
+import { ArrowLeft, ArrowRight } from "lucide-react";
+import type { VisualProject } from "@/content/portfolio";
 import { useContent } from "@/lib/i18n";
 import { Button } from "@/components/ui/button";
 import { ProjectView } from "./ProjectView";
-import { activeDeckIndex, deckWindow } from "./deck";
-import { cn } from "@/lib/utils";
+import { activeRailIndex, nextRailIndex, railPosition } from "./work-rail";
 import { controlPreview, shouldPlayPreview } from "./preview-video";
 
-function FlashCard({ project, index, progress, active, reduced, playbackEnabled, onOpen }: {
-  project: VisualProject; index: number; progress: MotionValue<number>; active: boolean;
-  reduced: boolean; playbackEnabled: boolean; onOpen: (project: VisualProject, trigger: HTMLButtonElement) => void;
+function PortraitCard({ project, index, count, active, playbackEnabled, onOpen }: {
+  project: VisualProject; index: number; count: number; active: boolean;
+  playbackEnabled: boolean; onOpen: (project: VisualProject, trigger: HTMLButtonElement) => void;
 }) {
+  const { ui, workRailCopy, projectTags } = useContent();
+  const cardRef = useRef<HTMLElement | null>(null);
   const videoRef = useRef<HTMLVideoElement | null>(null);
+  const visible = useInView(cardRef, { amount: 0.4 });
   useEffect(() => {
     const video = videoRef.current;
     if (!video) return;
-    controlPreview(video, active && playbackEnabled);
+    controlPreview(video, active && visible && playbackEnabled);
     return () => video.pause();
-  }, [active, playbackEnabled, project.videoSrc]);
-  const { ui } = useContent();
-  const count = stackedProjects.length;
-  const window = deckWindow(index, count);
-  // The first card is already seated as the stage enters the viewport.
-  const stops = index === 0
-    ? [0, window.exitStart, window.exitEnd, 1]
-    : [0, window.enterStart, window.enterEnd, window.exitStart, window.exitEnd, 1];
-  const y = useTransform(progress, stops, index === 0 ? ["0%", "0%", "-6%", "-6%"] : ["110%", "110%", "0%", "0%", "-6%", "-6%"]);
-  const scale = useTransform(progress, stops, index === 0 ? [1, 1, 0.92, 0.92] : [1, 1, 1, 1, 0.92, 0.92]);
-  const opacity = useTransform(progress, stops, index === 0 ? [1, 1, 0.35, 0.35] : [0, 0, 1, 1, 0.35, 0.35]);
+  }, [active, visible, playbackEnabled]);
   return (
-    <motion.article className={cn("work-flash-card", project.editorial && "work-flash-editorial")}
-      style={reduced ? {} : { y, scale, opacity, zIndex: index + 1 }}
-      data-project={project.id} aria-hidden={!active && !reduced} inert={!active && !reduced}>
+    <article ref={cardRef} className="work-portrait-card" data-project={project.id} data-active={active}>
+      <div className="mb-3 flex items-center justify-between border-t border-border pt-3 font-mono text-xs text-muted-foreground">
+        <span className={active ? "text-foreground" : ""}>{String(index + 1).padStart(2, "0")} / {String(count).padStart(2, "0")}</span>
+        <span className="work-active-dot" aria-hidden="true" />
+      </div>
       <Button variant="ghost" type="button" aria-label={`${ui.view} ${project.title} ${ui.project}`.trim()} aria-haspopup="dialog"
         onClick={(event) => onOpen(project, event.currentTarget)}
         data-cursor="card" data-cursor-color="red" data-cursor-label={ui.viewProject}
-        className="group flex h-full w-full flex-col items-stretch justify-between gap-4 whitespace-normal rounded-none border-t border-border bg-background p-0 pt-4 text-left text-foreground hover:bg-background hover:text-foreground">
-        <span className="grid shrink-0 grid-cols-[minmax(0,1fr)_auto] items-start gap-4 sm:flex sm:justify-between">
-          <span className="min-w-0">
-            <span className="block font-mono text-[0.65rem] uppercase text-muted-foreground">{project.org} · {project.period} · {project.place}</span>
-            <span className="work-project-title mt-2 block font-heavy leading-none tracking-normal">{project.title}</span>
-          </span>
-          <ArrowUpRight className="mt-2 h-7 w-7 shrink-0 transition-transform group-hover:-translate-y-1 group-hover:translate-x-1" />
-        </span>
-        {project.editorial ? (
-          <span className="work-editorial-body">
-            <span className="block max-w-3xl font-heavy text-2xl leading-tight tracking-normal sm:text-4xl lg:text-5xl">{project.role}</span>
-            <span className="mt-5 grid max-w-3xl gap-3 sm:mt-8 sm:gap-5">
-              {project.missions.map((mission, i) => <span key={mission.text} className="grid grid-cols-[1.5rem_minmax(0,1fr)] gap-3 text-sm leading-relaxed sm:text-lg">
-                <span className="font-mono text-xs text-signature">{String(i + 1).padStart(2, "0")}</span><span>{mission.text}</span>
-              </span>)}
+        className="group flex h-auto w-full flex-col items-stretch justify-start gap-0 whitespace-normal rounded-none p-0 text-left text-foreground hover:bg-transparent hover:text-foreground">
+        <span className="work-portrait-frame">
+          {project.videoSrc ? (
+            <video ref={videoRef} src={project.videoSrc} poster={project.preview} muted loop playsInline preload="metadata"
+              aria-hidden="true" tabIndex={-1} className="work-portrait-media pointer-events-none" />
+          ) : project.editorial ? (
+            <span className="work-editorial-cover">
+              <span className="font-mono text-xs uppercase text-muted-foreground">{project.org}</span>
+              <span className="work-editorial-name font-heavy">{project.title}</span>
+              <span className="work-editorial-number font-heavy" aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>
+              <span className="font-mono text-xs uppercase text-muted-foreground">{project.place} · {project.period}</span>
             </span>
-          </span>
-        ) : (
-          <span className="work-flash-media">
-            <span className="relative block min-h-0 min-w-0 overflow-hidden">
-              {project.videoSrc ? (
-                <video ref={videoRef} src={project.videoSrc} poster={project.preview} muted loop playsInline preload="auto" controls={false}
-                  aria-hidden="true" tabIndex={-1} className="pointer-events-none h-full w-full border-0 object-cover" />
-              ) : <img src={project.preview} alt={project.alt} loading="eager" className="h-full w-full object-contain" />}
-              <span className="pointer-events-auto absolute inset-0 cursor-none" aria-hidden="true" />
-            </span>
-          </span>
-        )}
-        <span className="grid shrink-0 grid-cols-[minmax(0,1fr)_auto] items-center gap-3 border-t border-border pt-3 font-mono text-[0.65rem] uppercase text-muted-foreground">
-          <span className="min-w-0">{project.role}<span className="touch-project-badge mt-2 items-center gap-2 text-signature">{ui.viewProject} <ArrowUpRight className="h-3 w-3" /></span></span><span className="shrink-0 text-foreground">{String(index + 1).padStart(2, "0")} / 06</span>
+          ) : <img src={project.preview} alt={project.alt} draggable={false} loading="lazy" className="work-portrait-media" />}
         </span>
+        <span className="mt-5 block font-heavy text-2xl leading-tight sm:text-3xl">{project.title}</span>
+        <span className="mt-2 block min-h-12 text-sm leading-relaxed text-muted-foreground">{project.role}</span>
+        <span className="mt-3 flex flex-wrap gap-2">
+          {(projectTags[project.id] ?? []).map((tag) => <span key={tag} className="rounded-full border border-border px-2.5 py-1 font-mono text-[0.65rem] text-muted-foreground">#{tag}</span>)}
+        </span>
+        <span className="mt-5 flex min-h-11 items-center gap-3 border-b border-border pb-3 text-sm">{workRailCopy.discover}<ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" /></span>
       </Button>
-    </motion.article>
+    </article>
   );
 }
 
 export function SelectedWork() {
   const content = useContent();
-  const trackRef = useRef<HTMLElement | null>(null);
-  const stageRef = useRef<HTMLDivElement | null>(null);
-  const onScreen = useInView(stageRef, { amount: 0.25 });
+  const railRef = useRef<HTMLDivElement | null>(null);
   const triggerRef = useRef<HTMLButtonElement | null>(null);
+  const dragging = useRef<{ x: number; scroll: number; moved: boolean } | null>(null);
+  const suppressClick = useRef(false);
   const [project, setProject] = useState<VisualProject | null>(null);
   const [active, setActive] = useState(0);
-  const [reduced, setReduced] = useState(false);
   const [pageVisible, setPageVisible] = useState(true);
+  const count = content.stackedProjects.length;
   useEffect(() => {
     const update = () => setPageVisible(document.visibilityState === "visible");
     update();
@@ -90,29 +73,70 @@ export function SelectedWork() {
     return () => document.removeEventListener("visibilitychange", update);
   }, []);
   useEffect(() => {
-    const preference = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const update = () => setReduced(preference.matches);
-    update();
-    preference.addEventListener("change", update);
-    return () => preference.removeEventListener("change", update);
+    const rail = railRef.current;
+    if (!rail) return;
+    const move = (event: MouseEvent) => {
+      const drag = dragging.current;
+      if (!drag) return;
+      const delta = event.clientX - drag.x;
+      if (Math.abs(delta) > 6) {
+        drag.moved = true;
+        suppressClick.current = true;
+        rail.dataset['dragging'] = "true";
+      }
+      if (drag.moved) { event.preventDefault(); rail.scrollLeft = drag.scroll - delta; }
+    };
+    const finish = () => {
+      const drag = dragging.current;
+      dragging.current = null;
+      delete rail.dataset['dragging'];
+      if (drag?.moved) {
+        const offsets = Array.from(rail.children).map((item) => (item as HTMLElement).offsetLeft);
+        rail.scrollTo({ left: railPosition(offsets, activeRailIndex(rail.scrollLeft, offsets)), behavior: "smooth" });
+      }
+    };
+    window.addEventListener("mousemove", move);
+    window.addEventListener("mouseup", finish);
+    window.addEventListener("blur", finish);
+    return () => {
+      window.removeEventListener("mousemove", move);
+      window.removeEventListener("mouseup", finish);
+      window.removeEventListener("blur", finish);
+    };
   }, []);
-  const { scrollYProgress } = useScroll({ target: trackRef, offset: ["start start", "end end"] });
-  useMotionValueEvent(scrollYProgress, "change", (value) => setActive(activeDeckIndex(value, stackedProjects.length)));
+  const navigate = (direction: number) => {
+    const rail = railRef.current;
+    if (!rail) return;
+    suppressClick.current = false;
+    const offsets = Array.from(rail.children).map((item) => (item as HTMLElement).offsetLeft);
+    const next = nextRailIndex(activeRailIndex(rail.scrollLeft, offsets), direction, count);
+    rail.scrollTo({ left: railPosition(offsets, next), behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth" });
+  };
   return (
-    <section id="work" ref={trackRef} className="work-scroll-track relative z-10 border-t border-border bg-background" data-reduced={reduced}>
-      <div ref={stageRef} className="work-sticky-stage">
-        <div className="work-stage-heading grid grid-cols-[minmax(0,1fr)_auto] items-end gap-4">
-          <h2 className="work-section-title min-w-0 font-heavy leading-none tracking-normal" data-cursor="text">{content.ui.work}</h2>
-          <span className="shrink-0 font-mono text-xs text-muted-foreground" aria-label={content.ui.current} aria-live="polite">{String(active + 1).padStart(2, "0")} / 06</span>
+    <section id="work" className="work-section relative z-10 border-t border-border bg-background">
+      <div className="work-rail-heading flex flex-wrap items-end justify-between gap-5">
+        <h2 className="work-section-title min-w-0 font-heavy leading-none" data-cursor="text">{content.ui.work}</h2>
+        <div className="flex items-center gap-3" data-cursor="default">
+          <span className="mr-2 font-mono text-xs text-muted-foreground" aria-label={content.ui.current} aria-live="polite">{String(active + 1).padStart(2, "0")} / {String(count).padStart(2, "0")}</span>
+          <Button variant="outline" size="icon" className="h-11 w-11 rounded-full bg-transparent" aria-label={content.workRailCopy.previous} disabled={active === 0} onClick={() => navigate(-1)}><ArrowLeft /></Button>
+          <Button variant="outline" size="icon" className="h-11 w-11 rounded-full bg-transparent" aria-label={content.workRailCopy.next} disabled={active === count - 1} onClick={() => navigate(1)}><ArrowRight /></Button>
         </div>
-        <div className="work-deck-stage">
-          {content.stackedProjects.map((item, index) => <FlashCard key={item.id} project={item} index={index} progress={scrollYProgress}
-            active={active === index} reduced={reduced}
-            playbackEnabled={shouldPlayPreview(true, onScreen && !reduced, project !== null, pageVisible)}
-            onOpen={(selected, trigger) => { triggerRef.current = trigger; setProject(selected); }} />)}
-        </div>
-        <motion.div style={{ scaleX: scrollYProgress }} className="work-deck-progress h-px origin-left bg-signature" aria-hidden="true" />
       </div>
+      <motion.div ref={railRef} className="work-rail" role="region" aria-label={content.ui.work}
+        onScroll={(event) => {
+          const rail = event.currentTarget;
+          setActive(activeRailIndex(rail.scrollLeft, Array.from(rail.children).map((item) => (item as HTMLElement).offsetLeft)));
+        }}
+        onMouseDown={(event) => {
+          if (event.button !== 0) return;
+          suppressClick.current = false;
+          dragging.current = { x: event.clientX, scroll: event.currentTarget.scrollLeft, moved: false };
+        }}
+        onClickCapture={(event) => { if (suppressClick.current) { event.preventDefault(); event.stopPropagation(); suppressClick.current = false; } }}>
+        {content.stackedProjects.map((item, index) => <PortraitCard key={item.id} project={item} index={index} count={count}
+          active={active === index} playbackEnabled={shouldPlayPreview(true, true, project !== null, pageVisible)}
+          onOpen={(selected, trigger) => { triggerRef.current = trigger; setProject(selected); }} />)}
+      </motion.div>
       <ProjectView project={project && (content.stackedProjects.find((p) => p.id === project.id) ?? project)} onClose={() => setProject(null)} onReturnFocus={() => triggerRef.current?.focus({ preventScroll: true })} />
     </section>
   );

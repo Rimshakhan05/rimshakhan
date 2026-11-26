@@ -509,31 +509,26 @@
 }
 
 /* ---------- Misc motion ---------- */
-/* Full-stage deck: the track owns scroll distance; only interior cards transform. */
-.work-scroll-track { height: 720svh; }
-.work-sticky-stage {
-  position: sticky;
-  top: 0;
-  height: 100dvh;
-  container-type: inline-size;
-  display: flex;
-  flex-direction: column;
-  overflow: hidden;
-  padding: 5rem 1.25rem max(1.25rem, env(safe-area-inset-bottom));
-  gap: 1.25rem;
-}
-.work-stage-heading { flex: 0 0 auto; }
-.work-deck-stage { position: relative; flex: 1; min-height: 0; overflow: hidden; }
-.work-flash-card { position: absolute; inset: 0; transform-origin: center top; will-change: transform, opacity; }
-.work-flash-media { display: grid; flex: 1; min-height: 0; overflow: hidden; }
-.work-editorial-body { display: block; margin-block: auto; padding-block: 1rem; }
-.work-deck-progress { flex-shrink: 0; }
-@media (min-width: 768px) {
-  .work-sticky-stage { padding: 5.5rem 2.5rem 1.5rem; gap: 1.5rem; }
-}
-@media (min-width: 640px) and (max-width: 767px) {
-  .work-sticky-stage { padding-inline: 2rem; }
-}
+/* Native portrait rail: horizontal input stays native; vertical page scrolling is never intercepted. */
+.work-section { --work-accent: #ef4444; --work-card-width: 74vw; --work-inset: max(1.5rem, 6vw); --work-gap: 1.25rem; container-type: inline-size; padding-block: 5rem 4rem; }
+.work-rail-heading { padding-inline: var(--work-inset); margin-bottom: 2rem; }
+.work-rail { position: relative; display: flex; gap: var(--work-gap); overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth; scroll-padding-inline: var(--work-inset); padding: 0 var(--work-inset) 1rem; scrollbar-width: none; -webkit-overflow-scrolling: touch; touch-action: pan-x pan-y; }
+.work-rail::after { content: ""; flex: 0 0 max(0px, calc(100cqi - var(--work-card-width) - 2 * var(--work-inset) - var(--work-gap))); }
+.work-rail::-webkit-scrollbar { display: none; }
+.work-rail[data-dragging="true"] { scroll-snap-type: none; scroll-behavior: auto; user-select: none; }
+.work-portrait-card { flex: 0 0 var(--work-card-width); min-width: 0; scroll-snap-align: start; container-type: inline-size; }
+.work-active-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--work-accent); opacity: 0.25; transition: opacity 0.35s; }
+.work-portrait-card[data-active="true"] .work-active-dot { opacity: 1; }
+.work-portrait-frame { position: relative; display: block; width: 100%; aspect-ratio: 3 / 4; border-radius: 1rem; overflow: hidden; transform: scale(0.94); transform-origin: center; opacity: 0.75; transition: transform 0.5s var(--ease-out-expo), opacity 0.5s, outline-color 0.5s; outline: 1px solid transparent; outline-offset: -1px; }
+.work-portrait-card[data-active="true"] .work-portrait-frame { transform: scale(1); opacity: 1; outline-color: var(--work-accent); }
+.work-portrait-media { display: block; height: 100%; width: 100%; object-fit: cover; border: 0; }
+.work-editorial-cover { display: flex; flex-direction: column; justify-content: space-between; height: 100%; padding: 1.5rem; background: var(--muted); }
+.work-editorial-name { display: block; font-size: clamp(2rem, 16cqi, 4rem); line-height: 1; overflow-wrap: anywhere; }
+.work-editorial-number { display: block; font-size: clamp(4rem, 38cqi, 9rem); color: var(--work-accent); }
+@media (min-width: 640px) { .work-section { --work-card-width: 340px; } }
+@media (min-width: 768px) { .work-section { --work-card-width: 380px; --work-gap: 2rem; } }
+@media (min-width: 1024px) { .work-section { --work-card-width: 420px; } }
+@media (prefers-reduced-motion: reduce) { .work-rail { scroll-behavior: auto; } .work-portrait-frame, .work-active-dot { transition: none; } }
 .hero-stage, .editorial-container, #profile, #skills { container-type: inline-size; }
 .hero-stage { height: 100dvh; min-height: 100dvh; }
 .work-section-title { font-size: clamp(1.75rem, 4cqi, 3rem); }
@@ -549,16 +544,6 @@
   .touch-project-badge { display: flex; width: fit-content; }
   #contact a, #contact button { min-height: 44px; }
 }
-@media (max-height: 600px) and (prefers-reduced-motion: no-preference) {
-  .work-sticky-stage { padding-top: 4.5rem; gap: 0.75rem; }
-  .work-flash-editorial .work-editorial-body { overflow-y: auto; overscroll-behavior: contain; margin-block: 0; min-height: 0; }
-}
-/* Reduced motion keeps all five projects accessible without a long pinned sequence. */
-.work-scroll-track[data-reduced="true"] { height: auto; }
-.work-scroll-track[data-reduced="true"] .work-sticky-stage { position: relative; height: auto; overflow: visible; }
-.work-scroll-track[data-reduced="true"] .work-deck-stage { display: grid; gap: 3rem; overflow: visible; }
-.work-scroll-track[data-reduced="true"] .work-flash-card { position: relative; height: 75svh; will-change: auto; }
-
 @keyframes scroll-cue {
   0% { transform: scaleY(0); transform-origin: top; }
   45% { transform: scaleY(1); transform-origin: top; }

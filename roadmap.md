@@ -30,3 +30,5 @@
 - [x] Add the updated static CV, prominent Resume action, and quick download; verify desktop/mobile opening and return-to-top.
 - [x] Assemble the Profile portrait once from nine tiles beside unchanged Education; verify permanent lock and phone/tablet layouts.
 - [x] Upgrade to 25 far-flying portrait tiles and verify repeated entries from Hero and Selected Work on phones and laptop.
+- [x] Replace the six-project sticky deck with a native portrait rail, translated captions/tags, swipe/drag and arrow controls.
+- [x] Verify all projects, active-only videos, details/return, and unblocked vertical scrolling at laptop and 375–430px widths.

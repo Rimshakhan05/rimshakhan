@@ -81,6 +81,16 @@ export const stackedProjects: VisualProject[] = en.stackedProjects.map((p) => ({
 
 export const projectCopy = { back: "Retour aux projets", missions: "Missions clés", watch: "Voir sur YouTube" };
 
+export const workRailCopy = { discover: "Découvrir", previous: "Projet précédent", next: "Projet suivant" };
+export const projectTags: Record<string, string[]> = {
+  renault: ["stratégie", "campagne"],
+  nescafe: ["campagne", "insights"],
+  "womens-forum": ["luxe", "événements"],
+  vivatech: ["technologie", "leadership"],
+  ketto: ["RP", "collecte de fonds"],
+  "nestle-asia": ["insights", "communication"],
+};
+
 export const beyondTheBrief = {
   ...en.beyondTheBrief,
   tableTennis: [
