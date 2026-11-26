@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { motion, useScroll, useSpring, useTransform, type MotionValue } from "framer-motion";
-import { capabilities, capabilityHeading } from "@/content/portfolio";
+import { useContent } from "@/lib/i18n";
 import { CapabilitySticker } from "./CapabilitySticker";
 import { ROADMAP_CURVES, milestoneWindow } from "./roadmap";
 
@@ -10,6 +10,7 @@ function Milestone({ index, progress, reachedAt, reduced }: {
   const opacity = useTransform(progress, milestoneWindow(reachedAt), [0.35, 1]);
   const scale = useTransform(progress, milestoneWindow(reachedAt), [0.85, 1]);
   const rotate = useTransform(progress, milestoneWindow(reachedAt), [-12, 0]);
+  const { capabilities } = useContent();
   const capability = capabilities[index];
   if (!capability) return null;
   return (
@@ -28,6 +29,7 @@ function Milestone({ index, progress, reachedAt, reduced }: {
 }
 
 export function MyThing() {
+  const { capabilities, capabilityHeading } = useContent();
   const track = useRef<HTMLDivElement>(null);
   const [reduced, setReduced] = useState(false);
   const [mobile, setMobile] = useState(false);
@@ -82,7 +84,7 @@ export function MyThing() {
           </g>
         </svg>
         <ol className="thing-milestones">
-          {capabilities.map((c, index) => <Milestone key={c.first} index={index}
+          {capabilities.map((c, index) => <Milestone key={c.icon} index={index}
             progress={progress} reachedAt={stops[index] ?? (index + 1) / capabilities.length} reduced={reduced} />)}
         </ol>
       </div>

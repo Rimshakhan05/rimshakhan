@@ -8,6 +8,7 @@ import { BeyondTheBrief } from "@/components/portfolio/BeyondTheBrief";
 import { MyThing } from "@/components/portfolio/MyThing";
 import { Skills } from "@/components/portfolio/Skills";
 import { PageTone } from "@/components/portfolio/PageTone";
+import { LanguageProvider } from "@/lib/i18n";
 import { ContactFooter } from "@/components/portfolio/ContactFooter";
 
 const title = "Rimsha Khan — Communications & Brand Strategy";
@@ -30,6 +31,7 @@ export const Route = createFileRoute("/")({
 
 function Index() {
   return (
+    <LanguageProvider>
     <MotionConfig reducedMotion="user">
       <PageTone>
         <SiteNav />
@@ -42,5 +44,6 @@ function Index() {
         <ContactFooter />
       </PageTone>
     </MotionConfig>
+    </LanguageProvider>
   );
 }

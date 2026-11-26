@@ -9,7 +9,7 @@ import {
   type Variants,
 } from "framer-motion";
 import { ArrowUp, ArrowUpRight, Check, Copy, Download } from "lucide-react";
-import { contact } from "@/content/portfolio";
+import { useContent } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 import { Shape, type ShapeKind } from "./GeoShape";
@@ -34,7 +34,7 @@ const still: Variants = {
 
 const MOTIF: ShapeKind[] = ["petal", "ring", "dots", "square"];
 
-const ANCHORS = new Set(["BRIEF", "STRATEGY"]);
+const ANCHORS = new Set(["BRIEF", "STRATEGY", "STRATÉGIE"]);
 const PLAY_SPRING = { type: "spring", stiffness: 320, damping: 14 } as const;
 /** Deterministic per-letter tilt so server and client render identically. */
 const tilt = (n: number) => ((Math.sin(n * 12.9898) * 43758.5453) % 1) * 10;
@@ -108,7 +108,7 @@ function KineticLine({ text, drift }: { text: string; drift: MotionValue<number>
         aria-label={`${text}.`}
       >
         {text.split(" ").map((word, i, words) => {
-          const clean = word.replace(/[^A-Z']/gi, "").toUpperCase();
+          const clean = word.replace(/[^\p{L}']/gu, "").toUpperCase();
           const anchor = ANCHORS.has(clean);
           const chars = [...word + (i === words.length - 1 ? "." : "")];
           return (
@@ -124,6 +124,7 @@ function KineticLine({ text, drift }: { text: string; drift: MotionValue<number>
 }
 
 function CopyEmail() {
+  const { contact, ui } = useContent();
   const [copied, setCopied] = useState(false);
   const copy = async () => {
     try {
@@ -136,11 +137,11 @@ function CopyEmail() {
   };
   return (
     <Button variant="ghost" type="button" onClick={copy}
-      aria-label={copied ? "Email copied" : "Copy email address"}
+      aria-label={copied ? ui.copiedAria : ui.copyAria}
       className="inline-flex items-center gap-1.5 rounded-full border border-border px-3 py-1 font-mono text-[0.65rem] uppercase tracking-[0.16em] text-muted-foreground transition-colors hover:bg-foreground hover:text-background"
     >
       {copied ? <Check className="h-3 w-3" /> : <Copy className="h-3 w-3" />}
-      {copied ? "Copied" : "Copy"}
+      {copied ? ui.copied : ui.copy}
     </Button>
   );
 }
@@ -148,6 +149,7 @@ function CopyEmail() {
 const footerLink = "link-underline inline-flex items-center gap-1.5 font-mono text-xs uppercase tracking-[0.16em] text-foreground transition-colors hover:text-signature focus-visible:text-signature";
 
 export function ContactFooter() {
+  const { contact, ui } = useContent();
   const footer = useRef<HTMLElement>(null);
   const reduce = useContactReducedMotion();
   const { scrollYProgress } = useScroll({
@@ -181,7 +183,7 @@ export function ContactFooter() {
 
         <div className="pt-16 md:pt-24">
           <div className="grid gap-3 md:gap-4">
-            {contact.statement.map((line, i) => <KineticLine key={line.text} text={line.text} drift={i === 0 ? left : right} />)}
+            {contact.statement.map((line, i) => <KineticLine key={`${i}-${line.text}`} text={line.text} drift={i === 0 ? left : right} />)}
           </div>
         </div>
 
@@ -226,7 +228,7 @@ export function ContactFooter() {
           </motion.div>
           <motion.div variants={reduce ? still : stage.item} viewport={CONTACT_VIEWPORT} initial="rest" whileHover="hover" animate="rest" className="self-start sm:self-auto">
             <Button variant="ghost" type="button" onClick={() => window.scrollTo({ top: 0, behavior: reduce ? "instant" : "smooth" })} className={footerLink}>
-              Back to the top
+              {ui.top}
               <motion.span viewport={CONTACT_VIEWPORT} variants={{ rest: { y: 0 }, hover: { y: reduce ? 0 : [0, -5, 0], transition: { duration: 0.45, repeat: reduce ? 0 : Infinity, repeatDelay: 0.15 } } }}>
                 <ArrowUp className="h-3.5 w-3.5" />
               </motion.span>

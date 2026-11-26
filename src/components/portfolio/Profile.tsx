@@ -1,5 +1,5 @@
 import { motion, type Variants } from "framer-motion";
-import { education } from "@/content/portfolio";
+import { useContent } from "@/lib/i18n";
 import { PortraitAssembly } from "./PortraitAssembly";
 import { PROFILE_ASSEMBLY_VIEWPORT } from "./motion";
 
@@ -16,6 +16,7 @@ const rule: Variants = {
 };
 
 export function Profile() {
+  const { education, ui } = useContent();
   return (
     <section
       id="profile"
@@ -24,7 +25,7 @@ export function Profile() {
       <div className="grid min-w-0 gap-12 md:grid-cols-2 lg:grid-cols-12 lg:gap-10">
         <div className="min-w-0 lg:col-span-5">
           <motion.p variants={rise} initial="hidden" whileInView="show" viewport={VIEW} className="eyebrow mb-6">
-            <span className="text-foreground">01</span> — Profile
+            <span className="text-foreground">01</span> — {ui.profile}
           </motion.p>
           <PortraitAssembly />
         </div>
@@ -36,7 +37,7 @@ export function Profile() {
           viewport={PROFILE_ASSEMBLY_VIEWPORT}
           className="flex min-w-0 flex-col justify-center lg:col-span-7 lg:pl-10"
         >
-          <motion.h2 variants={rise} className="display-lg mb-10">Education</motion.h2>
+          <motion.h2 variants={rise} className="display-lg mb-10">{ui.education}</motion.h2>
           <ul>
             {education.map((e) => (
               <motion.li key={e.school} variants={rise} whileHover={{ x: 6 }} className="relative">

@@ -1,4 +1,5 @@
-import { languages, popBg, tools } from "@/content/portfolio";
+import { popBg, tools } from "@/content/portfolio";
+import { useContent } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
 import { motion } from "framer-motion";
 import { SplitText } from "./Reveal";
@@ -7,6 +8,7 @@ import { SECTION_VIEWPORT, VIEWPORT, blind } from "./motion";
 const inView = { initial: "hidden", whileInView: "show", viewport: VIEWPORT } as const;
 
 export function Skills() {
+  const { languages, ui } = useContent();
   return (
     // Observer on the unclipped section; the blind clips the inner layer top-down.
     <motion.section
@@ -19,9 +21,9 @@ export function Skills() {
       <motion.div variants={blind.section} style={{ transformPerspective: 1200, transformOrigin: "50% 0%" }} className="bg-background py-24 md:py-36">
         <motion.div variants={blind.block} {...inView} className="mb-14 px-6 md:mb-20 md:px-10">
           <motion.p variants={blind.pill} className="eyebrow mb-6">
-            05 — Toolkit
+            05 — {ui.toolkit}
           </motion.p>
-          <SplitText as="h2" className="display-xl" text="Toolkit" />
+          <SplitText as="h2" className="display-xl" key={ui.toolkit} text={ui.toolkit} />
         </motion.div>
 
         {/* Tools marquee */}
@@ -48,7 +50,7 @@ export function Skills() {
         <div className="grid gap-px bg-border md:grid-cols-2">
           <motion.div variants={blind.block} {...inView} className="bg-background p-6 md:p-10">
             <motion.p variants={blind.pill} className="eyebrow mb-8">
-              Tools &amp; platforms
+              {ui.toolsLabel}
             </motion.p>
             <ul className="flex flex-wrap gap-2">
               {tools.map((t) => (
@@ -65,11 +67,11 @@ export function Skills() {
 
           <motion.div variants={blind.block} {...inView} className="bg-background p-6 md:p-10">
             <motion.p variants={blind.pill} className="eyebrow mb-8">
-              Languages
+              {ui.languagesLabel}
             </motion.p>
             <ul className="space-y-6">
               {languages.map((l) => (
-                <motion.li variants={blind.pill} key={l.name}>
+                <motion.li variants={blind.pill} key={l.pct + l.level + l.pop + l.name}>
                   <div className="flex items-baseline justify-between">
                     <span className="font-heavy text-2xl">{l.name}</span>
                     <span className="font-mono text-xs text-muted-foreground">{l.level}</span>

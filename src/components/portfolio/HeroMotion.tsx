@@ -1,5 +1,6 @@
 import type { CSSProperties } from "react";
-import { heroGreetings, heroTaglines } from "@/content/portfolio";
+import { heroGreetings } from "@/content/portfolio";
+import { useContent } from "@/lib/i18n";
 import { HeroGlyph, type HeroGlyphKind } from "./HeroGlyph";
 
 const MOTIFS: HeroGlyphKind[] = ["flower", "ring", "cross", "circle"];
@@ -80,6 +81,7 @@ function Dispersing({ text }: { text: string }) {
 }
 
 function TaglineSequence() {
+  const { heroTaglines } = useContent();
   const last = heroTaglines.length - 1;
   return (
     <div className="hero-lockup">

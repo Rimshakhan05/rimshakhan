@@ -1,6 +1,7 @@
 import * as Dialog from "@radix-ui/react-dialog";
 import { motion } from "framer-motion";
-import { projectCopy, type VisualProject } from "@/content/portfolio";
+import type { VisualProject } from "@/content/portfolio";
+import { useContent } from "@/lib/i18n";
 import { EditorialView } from "./EditorialView";
 import { WORK_TEXT_VIEWPORT, workTypography } from "./motion";
 
@@ -9,6 +10,7 @@ export function ProjectView({ project, onClose, onReturnFocus }: {
   onClose: () => void;
   onReturnFocus: () => void;
 }) {
+  const { projectCopy, ui } = useContent();
   return (
     <EditorialView viewKey={project?.id ?? null} onClose={onClose} onReturnFocus={onReturnFocus} back={projectCopy.back} describedBy="project-role">
       {project && (
@@ -16,7 +18,7 @@ export function ProjectView({ project, onClose, onReturnFocus }: {
           {!project.editorial && <div className="min-w-0 space-y-8">
             {project.videoSrc ? (
               <div className="space-y-3" data-cursor="default">
-                <video src={project.videoSrc} poster={project.preview} controls playsInline preload="metadata" aria-label={`${project.title} campaign video`} className="aspect-video w-full object-contain" />
+                <video src={project.videoSrc} poster={project.preview} controls playsInline preload="metadata" aria-label={`${project.title} — ${ui.video}`} className="aspect-video w-full object-contain" />
               </div>
             ) : (
               <img src={project.preview} alt={project.alt} className="mx-auto max-h-[75svh] w-full object-contain object-top" />

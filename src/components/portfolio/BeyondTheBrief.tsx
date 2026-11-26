@@ -1,12 +1,13 @@
 import newspaper from "@/assets/japan_newspaper_feature.jpg.asset.json";
 import hulaHoop from "@/assets/hula_hoop_record_2012.png.asset.json";
-import { beyondTheBrief, storyCopy } from "@/content/portfolio";
+import { useContent } from "@/lib/i18n";
 import { useEffect, useRef, useState } from "react";
 import { motion, useScroll, useTransform, type MotionValue } from "framer-motion";
 
 type Card = { id: string; label: string; img: string; alt: string; pos: string; stats: string[]; story: string[] };
 
-const cards: Card[] = [
+function buildCards({ beyondTheBrief, storyCopy }: ReturnType<typeof useContent>): Card[] {
+  return [
   {
     id: "japan", label: storyCopy.flip.japan, img: newspaper.url, pos: "object-center",
     alt: "Japanese newspaper article featuring Rimsha with her high school table tennis teammates",
@@ -17,7 +18,8 @@ const cards: Card[] = [
     alt: "Young Rimsha hula-hooping during her ten-hour India Book of Records attempt in 2012",
     stats: storyCopy.flip.hulaStats, story: [beyondTheBrief.hulaHoop],
   },
-];
+  ];
+}
 
 function useReduced() {
   const [r, setR] = useState(false);
@@ -32,6 +34,7 @@ function useReduced() {
 
 function FlipCard({ card, reduced }: { card: Card; reduced: boolean }) {
   const [flipped, setFlipped] = useState(false);
+  const { storyCopy } = useContent();
   return (
     <button
       type="button"
@@ -108,6 +111,9 @@ function FloatCard({ card, i, p, reduced }: { card: Card; i: number; p: MotionVa
 export function BeyondTheBrief() {
   const ref = useRef<HTMLElement>(null);
   const reduced = useReduced();
+  const content = useContent();
+  const { storyCopy } = content;
+  const cards = buildCards(content);
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end start"] });
   const titleOpacity = useTransform(scrollYProgress, [0.15, 0.4], [1, 0.18]);
   const titleScale = useTransform(scrollYProgress, [0.15, 0.4], [1, 0.96]);
