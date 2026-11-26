@@ -1,20 +1,25 @@
 import * as Dialog from "@radix-ui/react-dialog";
 import { motion } from "framer-motion";
+import { ArrowLeft, ArrowRight } from "lucide-react";
+import { Button } from "@/components/ui/button";
 import type { VisualProject } from "@/content/portfolio";
 import { useContent } from "@/lib/i18n";
 import { EditorialView } from "./EditorialView";
 import { WORK_TEXT_VIEWPORT, workTypography } from "./motion";
 
-export function ProjectView({ project, onClose, onReturnFocus }: {
+export function ProjectView({ project, onClose, onReturnFocus, onPrevious, onNext }: {
   project: VisualProject | null;
   onClose: () => void;
   onReturnFocus: () => void;
+  onPrevious: (() => void) | null;
+  onNext: (() => void) | null;
 }) {
-  const { projectCopy, ui } = useContent();
+  const { projectCopy, projectCaseStudies, ui } = useContent();
+  const study = project ? projectCaseStudies[project.id] : null;
   return (
-    <EditorialView viewKey={project?.id ?? null} onClose={onClose} onReturnFocus={onReturnFocus} back={projectCopy.back} describedBy="project-role">
+    <EditorialView viewKey={project?.id ?? null} onClose={onClose} onReturnFocus={onReturnFocus} back={projectCopy.close} describedBy="project-role">
       {project && (
-        <div className={project.editorial ? "mx-auto max-w-4xl" : "grid min-w-0 items-start gap-10 lg:grid-cols-2 lg:gap-16"}>
+        <div key={project.id} className={project.editorial ? "mx-auto max-w-4xl" : "grid min-w-0 items-start gap-10 lg:grid-cols-2 lg:gap-16"}>
           {!project.editorial && <div className="min-w-0 space-y-8">
             {project.videoSrc ? (
               <div className="space-y-3" data-cursor="default">
@@ -39,7 +44,11 @@ export function ProjectView({ project, onClose, onReturnFocus }: {
             <motion.p variants={workTypography.headline} className="mt-3 font-mono text-xs uppercase text-muted-foreground">{project.period} · {project.client}</motion.p>
             <motion.span variants={workTypography.rule} aria-hidden="true" className="my-8 block h-px w-full origin-left bg-border" />
             {project.overview && <motion.p variants={workTypography.bullet} className="mb-8 text-lg leading-relaxed text-muted-foreground">{project.overview}</motion.p>}
-            <p className="eyebrow mb-6">{projectCopy.missions}</p>
+            {study && <div className="mb-10 space-y-7">
+              <div><h4 className="eyebrow mb-3">{projectCopy.challenge}</h4><p className="text-base leading-relaxed md:text-lg">{study.challenge}</p></div>
+              <div><h4 className="eyebrow mb-3">{projectCopy.approach}</h4><p className="text-base leading-relaxed md:text-lg">{study.approach}</p></div>
+            </div>}
+            <h4 className="eyebrow mb-6">{projectCopy.missions}</h4>
             <motion.ol initial="hidden" whileInView="show" viewport={WORK_TEXT_VIEWPORT} variants={workTypography.bullets} className="space-y-5">
               {project.missions.map((mission, index) => (
                 <motion.li key={mission.text} variants={workTypography.bullet} className="grid grid-cols-[2rem_minmax(0,1fr)] gap-3 border-b border-border pb-5 last:border-0">
@@ -51,6 +60,10 @@ export function ProjectView({ project, onClose, onReturnFocus }: {
           </motion.div>
         </div>
       )}
+      {project && <nav aria-label={ui.work} className="mt-12 flex flex-wrap items-center justify-between gap-3 border-t border-border pt-5">
+        <Button variant="ghost" disabled={!onPrevious} onClick={() => onPrevious?.()} className="min-h-11 gap-2"><ArrowLeft className="h-4 w-4" />{projectCopy.previous}</Button>
+        <Button variant="ghost" disabled={!onNext} onClick={() => onNext?.()} className="min-h-11 gap-2">{projectCopy.next}<ArrowRight className="h-4 w-4" /></Button>
+      </nav>}
     </EditorialView>
   );
 }

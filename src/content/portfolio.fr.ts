@@ -79,9 +79,17 @@ const projectFr: Record<string, Partial<VisualProject>> = {
 
 export const stackedProjects: VisualProject[] = en.stackedProjects.map((p) => ({ ...p, ...projectFr[p.id] }));
 
-export const projectCopy = { back: "Retour aux projets", missions: "Missions clés", watch: "Voir sur YouTube" };
+export const projectCopy = { back: "Retour aux projets", close: "Fermer", missions: "Exécution & livrables", challenge: "Le défi", approach: "Approche stratégique", previous: "Précédent", next: "Projet suivant", watch: "Voir sur YouTube" };
+export const projectCaseStudies: typeof en.projectCaseStudies = {
+  renault: { challenge: "Assurer une communication internationale cohérente pour la nouvelle Twingo et les gammes VUL, sur plusieurs canaux de campagne.", approach: "Relier le brief à la livraison finale grâce à la coordination des équipes Création, Digital et CRM, éclairée par des benchmarks automobiles et intersectoriels." },
+  nescafe: { challenge: "Garantir la cohérence et le respect des délais des communications de campagne Nestlé sur plus de 20 marchés.", approach: "Coordonner les toolkits 360° internationaux, nourrir le positionnement grâce aux insights consommateurs et à l’analyse concurrentielle, et tirer des optimisations des phases d’A/B testing." },
+  "womens-forum": { challenge: "Accompagner un sommet mondial réunissant délégués internationaux, partenaires VIP et intervenants VVIP dans deux lieux parisiens.", approach: "Coordonner les plannings, la communication et la logistique sur site, tout en produisant photos et vidéos courtes pour les réseaux sociaux et les canaux internes." },
+  vivatech: { challenge: "Assurer la fluidité des opérations quotidiennes et de l’expérience visiteur au plus grand salon tech et startups d’Europe.", approach: "Piloter les affectations et plannings des bénévoles, relier les organisateurs aux équipes sur site, et accompagner les flux et les invités de premier plan." },
+  ketto: { challenge: "Soutenir la communication des collectes de fonds, les relations presse et les récits de marque sur les canaux et événements Ketto.", approach: "Associer relations presse ciblées, contenus LinkedIn et études de cas, avec un soutien à la logistique événementielle et au reporting." },
+  "nestle-asia": { challenge: "Donner à Nestlé une vision claire des retombées médias quotidiennes, de leur tonalité et des tendances du marché.", approach: "Transformer la veille digitale et presse en rapports structurés et présentations client chez Burson, WPP Group." },
+};
 
-export const workRailCopy = { discover: "Découvrir", previous: "Projet précédent", next: "Projet suivant" };
+export const workRailCopy = { discover: "Voir le projet", previous: "Projet précédent", next: "Projet suivant" };
 export const projectTags: Record<string, string[]> = {
   renault: ["stratégie", "campagne"],
   nescafe: ["campagne", "insights"],

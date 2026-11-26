@@ -32,3 +32,7 @@
 - [x] Upgrade to 25 far-flying portrait tiles and verify repeated entries from Hero and Selected Work on phones and laptop.
 - [x] Replace the six-project sticky deck with a native portrait rail, translated captions/tags, swipe/drag and arrow controls.
 - [x] Verify all projects, active-only videos, details/return, and unblocked vertical scrolling at laptop and 375–430px widths.
+
+- [x] Build the scroll-driven six-card playing deck with fan depth, swipe/drag, and arrow controls.
+- [x] Add bilingual full case studies, modal switching and backdrop/keyboard close without losing deck position.
+- [x] Verify scroll release, reversal, video activity and project views at laptop and 375–430px widths.

@@ -256,9 +256,19 @@ export const stackedProjects: VisualProject[] = [
   }),
 ];
 
-export const projectCopy = { back: "Back to Selected Work", missions: "Key missions", watch: "Watch on YouTube" };
+export const projectCopy = { back: "Back to Selected Work", close: "Close", missions: "Execution & deliverables", challenge: "The challenge", approach: "Strategic approach", previous: "Previous", next: "Next project", watch: "Watch on YouTube" };
 
-export const workRailCopy = { discover: "View project", previous: "Previous project", next: "Next project" };
+/** Case-study summaries use only the documented responsibilities and outcomes above. */
+export const projectCaseStudies: Record<string, { challenge: string; approach: string }> = {
+  renault: { challenge: "Deliver consistent international communications for new Twingo and LCV ranges across multiple campaign channels.", approach: "Connect the brief to final delivery through coordinated Creative, Digital and CRM teams, supported by automotive and cross-industry benchmarking." },
+  nescafe: { challenge: "Keep Nestlé campaign communications consistent and on time across more than 20 markets.", approach: "Coordinate international 360° toolkits, use consumer insights and competitive analysis to inform positioning, and turn A/B testing into data-led optimizations." },
+  "womens-forum": { challenge: "Support a global summit with international delegates, VIP partners and VVIP speakers across two Paris venues.", approach: "Coordinate schedules, communications and on-site logistics while capturing photo and short-form video content for social and internal channels." },
+  vivatech: { challenge: "Keep daily operations and the attendee experience running smoothly at Europe’s leading technology and startup event.", approach: "Lead volunteer assignments and schedules, connect organizers with on-site teams, and support crowd flow and high-profile guests." },
+  ketto: { challenge: "Support fundraising communications, media relations and brand storytelling across Ketto’s channels and events.", approach: "Combine targeted journalist outreach with LinkedIn content and brand case studies, alongside event logistics and reporting." },
+  "nestle-asia": { challenge: "Give Nestlé clear visibility into daily media coverage, sentiment and market trends.", approach: "Turn digital and print monitoring into structured coverage reports and client-ready presentations at Burson, WPP Group." },
+};
+
+export const workRailCopy = { discover: "Click to open", previous: "Previous project", next: "Next project" };
 export const projectTags: Record<string, string[]> = {
   renault: ["strategy", "campaign"],
   nescafe: ["campaign", "insights"],
