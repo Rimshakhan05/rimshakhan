@@ -629,3 +629,39 @@
 
 /* Contact anchor words: black letters on a signature-red underline accent. */
 .contact-anchor { background: linear-gradient(var(--signature), var(--signature)) left 92% / 100% 0.07em no-repeat; }
+
+/* Beyond the Brief → This Is My Thing racquet smash (0.75s, GPU transforms only) */
+.smash-stage { position: fixed; inset: 0; z-index: 60; pointer-events: none; overflow: hidden; animation: smash-stage 0.75s linear forwards; }
+.smash-racquet { position: absolute; left: 50%; top: 50%; width: min(34vw, 220px); height: auto; transform-origin: 50% 95%;
+  will-change: transform, opacity; animation: smash-racquet 0.75s cubic-bezier(0.3, 0, 0.2, 1) forwards; }
+.smash-ball { position: absolute; left: 50%; top: 50%; width: 38px; height: 38px; margin: -19px 0 0 -19px; border-radius: 9999px;
+  background: radial-gradient(circle at 32% 28%, #ffffff 0%, #f4f1ea 45%, #d9d4c8 100%); will-change: transform, opacity;
+  animation: smash-ball 0.75s cubic-bezier(0.55, 0, 0.9, 0.4) forwards; }
+.smash-wave { position: absolute; left: 50%; top: 50%; width: 60px; height: 60px; margin: -30px 0 0 -30px; border-radius: 9999px;
+  border: 3px solid #f3281f; opacity: 0; will-change: transform, opacity; animation: smash-wave 0.75s ease-out forwards; }
+@keyframes smash-racquet {
+  0% { transform: translate3d(-75vw, 40vh, 0) rotate(-70deg); opacity: 0; }
+  22% { transform: translate3d(-48vw, 18vh, 0) rotate(-55deg); opacity: 1; }
+  40% { transform: translate3d(-24vw, -12vh, 0) rotate(25deg); opacity: 1; }
+  60% { transform: translate3d(-10vw, -40vh, 0) rotate(55deg); opacity: 0; }
+  100% { opacity: 0; }
+}
+@keyframes smash-ball {
+  0%, 30% { transform: translate3d(8vw, 6vh, 0) scale(0.6); opacity: 0; }
+  38% { transform: translate3d(0, 0, 0) scale(1); opacity: 1; }
+  90% { transform: translate3d(0, 0, 0) scale(70); opacity: 1; }
+  100% { transform: translate3d(0, 0, 0) scale(80); opacity: 0; }
+}
+@keyframes smash-wave {
+  0%, 36% { transform: scale(0.4); opacity: 0; }
+  40% { opacity: 1; }
+  65% { transform: scale(5); opacity: 0; }
+  100% { opacity: 0; }
+}
+@keyframes smash-stage { 0%, 38% { transform: none; } 41% { transform: translate3d(4px, -3px, 0); } 44% { transform: translate3d(-3px, 2px, 0); } 47%, 100% { transform: none; } }
+@media (prefers-reduced-motion: reduce) {
+  .smash-racquet, .smash-wave { display: none; }
+  .smash-ball { animation: smash-fade 0.6s ease forwards; width: 100vmax; height: 100vmax; margin: -50vmax 0 0 -50vmax; }
+  .smash-stage { animation: none; }
+  @keyframes smash-fade { 0%, 100% { opacity: 0; } 50% { opacity: 0.9; } }
+}
