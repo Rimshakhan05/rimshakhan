@@ -121,7 +121,7 @@ export function BeyondTheBrief() {
 
   return (
     <section ref={ref} id="beyond" className="relative pb-28 pt-24 text-foreground md:pb-40 md:pt-32">
-      <SmashTransition />
+      <SmashTransition target={ref} reduced={reduced} />
       <div className="sticky top-28 z-0 h-0 pointer-events-none px-5">
         <motion.div style={reduced ? {} : { opacity: titleOpacity, scale: titleScale }} className="text-center">
           <p className="eyebrow mb-5"><span className="text-signature">03</span> — {storyCopy.flip.kicker}</p>
