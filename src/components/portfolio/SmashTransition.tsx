@@ -1,27 +1,32 @@
 import { useEffect, useRef, useState } from "react";
+import { Paddle } from "./Paddle";
 
-/** One-shot racquet smash played when scrolling down out of Beyond the Brief into This Is My Thing. */
+type Stroke = "fore" | "back";
+
+/** Resting paddle (right) + ball (left) inside Beyond the Brief; a forehand smash plays when scrolling down into
+ *  This Is My Thing and a backhand return volley when scrolling back up. Never locks scroll. */
 export function SmashTransition() {
   const sentinel = useRef<HTMLDivElement>(null);
   const [run, setRun] = useState(0);
-  const [active, setActive] = useState(false);
+  const [stroke, setStroke] = useState<Stroke | null>(null);
 
   useEffect(() => {
     const el = sentinel.current;
     if (!el) return;
-    let armed = true;
+    let side: "above" | "below" = "above";
     let lastY = window.scrollY;
     let goingDown = true;
     const onScroll = () => { const y = window.scrollY; goingDown = y >= lastY; lastY = y; };
     window.addEventListener("scroll", onScroll, { passive: true });
+    const fire = (s: Stroke) => { setRun((r) => r + 1); setStroke(s); };
     const io = new IntersectionObserver(([en]) => {
       if (!en) return;
-      if (en.isIntersecting && armed && goingDown) {
-        armed = false;
-        setRun((r) => r + 1);
-        setActive(true);
-      } else if (!en.isIntersecting && en.boundingClientRect.top > window.innerHeight * 0.5) {
-        armed = true; // scrolled back up above the boundary
+      if (en.isIntersecting) {
+        if (side === "above" && goingDown) fire("fore");
+        side = "below";
+      } else if (en.boundingClientRect.top > window.innerHeight * 0.5) {
+        if (side === "below" && !goingDown) fire("back");
+        side = "above";
       }
     }, { rootMargin: "0px 0px -35% 0px" });
     io.observe(el);
@@ -30,18 +35,18 @@ export function SmashTransition() {
 
   return (
     <>
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-20">
+        <div className={`sticky top-0 h-svh smash-rest ${stroke ? "is-away" : ""}`}>
+          <span className="smash-rest-ball" />
+          <Paddle className="smash-rest-paddle" />
+        </div>
+      </div>
       <div ref={sentinel} aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-0 h-px" />
-      {active && (
-        <div key={run} className="smash-stage" aria-hidden="true" onAnimationEnd={(e) => {
-          if (e.target === e.currentTarget) setActive(false);
+      {stroke && (
+        <div key={run} className={`smash-stage smash-${stroke}`} aria-hidden="true" onAnimationEnd={(e) => {
+          if (e.target === e.currentTarget) setStroke(null);
         }}>
-          <svg className="smash-racquet" viewBox="0 0 120 200">
-            <rect x="52" y="110" width="16" height="80" rx="6" fill="#1a1a1a" />
-            <rect x="52" y="110" width="16" height="14" fill="#f3281f" opacity="0.6" />
-            <ellipse cx="60" cy="62" rx="56" ry="60" fill="#111" />
-            <ellipse cx="60" cy="60" rx="50" ry="54" fill="#f3281f" />
-            <path d="M28 40c6-14 20-22 34-22" stroke="#ffffff" strokeOpacity="0.35" strokeWidth="5" fill="none" strokeLinecap="round" />
-          </svg>
+          <Paddle className="smash-racquet" />
           <span className="smash-wave" />
           <span className="smash-ball" />
         </div>
